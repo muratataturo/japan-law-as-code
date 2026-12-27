@@ -1,5 +1,2188 @@
 [
   {
+    "file": "visitors",
+    "title": "日本で発給した国外免許の除外を削除",
+    "before": "if (p === 'issuedHere') {",
+    "after": "if (false) {",
+    "caught": [
+      "visitdocs-japan"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-japan",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "現地免許を一律に確認待ちとする",
+    "before": "if (p === 'other') {",
+    "after": "if (p === 'foreign') {",
+    "caught": [
+      "visitdocs-swiss",
+      "visitdocs-german",
+      "visitdocs-french",
+      "visitdocs-belgian",
+      "visitdocs-monaco",
+      "visitdocs-taiwan",
+      "visitdocs-support",
+      "visitdocs-self",
+      "visitdocs-language",
+      "visitdocs-taa",
+      "visitdocs-adac",
+      "visitdocs-other"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-swiss",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-german",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-french",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-belgian",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-monaco",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-taiwan",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-support",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-self",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-language",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-taa",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-adac",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-other",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "ウィーン条約様式だけで認める",
+    "before": "if (t !== 'geneva')",
+    "after": "if (t === 'nonparty')",
+    "caught": [
+      "visitdocs-vienna"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-vienna",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "非締約国の国際運転免許証を認める",
+    "before": "if (t !== 'geneva')",
+    "after": "if (t === 'vienna')",
+    "caught": [
+      "visitdocs-nonparty"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-nonparty",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "発給権限の不明を不適合に変える",
+    "before": "if (t === 'unknown')\n        return review",
+    "after": "if (false)\n        return review",
+    "caught": [
+      "visitdocs-unknown-form"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-unknown-form",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "政令外の地域を対象にする",
+    "before": "if (c === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "visitdocs-other"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-other",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "台湾の領事機関名義の訳を確認なしで使う",
+    "before": "(c === 'taiwan' && x === 'consulate')",
+    "after": "false",
+    "caught": [
+      "visitdocs-office"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-office",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "日本語訳の欠落を無視",
+    "before": "x === 'missing' ||",
+    "after": "false ||",
+    "caught": [
+      "visitdocs-language"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-language",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "外国の法定翻訳家だけで認める",
+    "before": "x === 'unlisted' ||",
+    "after": "false ||",
+    "caught": [
+      "visitdocs-self"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-self",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "台湾の機関を他国にも許す",
+    "before": "(x === 'taa' && c !== 'taiwan')",
+    "after": "false",
+    "caught": [
+      "visitdocs-taa"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-taa",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "ドイツの機関を他国にも許す",
+    "before": "(x === 'adac' && c !== 'german')",
+    "after": "false",
+    "caught": [
+      "visitdocs-adac"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-adac",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "現地免許と翻訳文の経路を取り違える",
+    "before": "{ termPaper: 'local' }",
+    "after": "{ termPaper: 'idp' }",
+    "caught": [
+      "visitdocs-swiss",
+      "visitdocs-german",
+      "visitdocs-french",
+      "visitdocs-belgian",
+      "visitdocs-monaco",
+      "visitdocs-taiwan",
+      "visitdocs-support"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-swiss",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-german",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-french",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-belgian",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-monaco",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-taiwan",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      },
+      {
+        "id": "visitdocs-support",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "local",
+            "actual": "idp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "起算できる日がある場合とない場合を逆転",
+    "before": "if (p === 'none')",
+    "after": "if (p === 'known')",
+    "caught": [
+      "visitperiod-earlier",
+      "visitperiod-none",
+      "visitperiod-past",
+      "visitperiod-one-day",
+      "visitperiod-future",
+      "visitperiod-repeat"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-earlier",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-08-05",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-08-04",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-08-04",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-none",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-past",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-04-01",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-03-31",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-04-02",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-04-01",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-04-01",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-future",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "visitperiod-repeat",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "短い出国でも再上陸日で開始し直す",
+    "before": "first = short ? f.lastEffective! : arrival",
+    "after": "first = arrival",
+    "caught": [
+      "visitperiod-earlier",
+      "visitperiod-past",
+      "visitperiod-one-day"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-earlier",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-08-05",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-08-04",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-08-04",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-past",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-04-01",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-03-31",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-04-02",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2026-04-01",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-04-01",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "前回と今回に同日を認める",
+    "before": "if (short && first >= arrival)",
+    "after": "if (short && first > arrival)",
+    "caught": [
+      "visitperiod-repeat"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-repeat",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "上陸から1か月長くする",
+    "before": "const landEnd = lastDay(first, 12)",
+    "after": "const landEnd = lastDay(first, 13)",
+    "caught": [
+      "visitperiod-arrival",
+      "visitperiod-same",
+      "visitperiod-local",
+      "visitperiod-long-local",
+      "visitperiod-no-register",
+      "visitperiod-three",
+      "visitperiod-earlier",
+      "visitperiod-past",
+      "visitperiod-one-day",
+      "visitperiod-leap",
+      "visitperiod-leap-arrival",
+      "visitperiod-local-ended",
+      "visitperiod-old-paper",
+      "visitperiod-post-entry",
+      "visitperiod-post-limit",
+      "visitperiod-post-last",
+      "visitperiod-annex9",
+      "visitperiod-annex9-long"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-same",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-long-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          },
+          {
+            "key": "through",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-no-register",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-three",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-earlier",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2026-08-04",
+            "actual": "2026-09-04"
+          },
+          {
+            "key": "through",
+            "expected": "2026-08-04",
+            "actual": "2026-09-04"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-past",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2026-03-31",
+            "actual": "2026-04-30"
+          },
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": "2026-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "through",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2025-03-02",
+            "actual": "2025-04-02"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2025-02-28",
+            "actual": "2025-03-28"
+          },
+          {
+            "key": "through",
+            "expected": "2025-02-28",
+            "actual": "2025-03-28"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-local-ended",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-old-paper",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-entry",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2027-04-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-limit",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-last",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2027-04-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9-long",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          },
+          {
+            "key": "through",
+            "expected": "2027-05-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "発給による有効期間を11か月とする",
+    "before": "lastDay(paper, 12) : paper",
+    "after": "lastDay(paper, 11) : paper",
+    "caught": [
+      "visitperiod-arrival",
+      "visitperiod-same",
+      "visitperiod-no-register",
+      "visitperiod-three",
+      "visitperiod-earlier",
+      "visitperiod-past",
+      "visitperiod-one-day",
+      "visitperiod-leap",
+      "visitperiod-old-paper",
+      "visitperiod-post-entry",
+      "visitperiod-post-last"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-same",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-31",
+            "actual": "2027-02-28"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2027-02-28"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-no-register",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-three",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-earlier",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-past",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-03-09",
+            "actual": "2027-02-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2025-02-28",
+            "actual": "2025-01-28"
+          },
+          {
+            "key": "through",
+            "expected": "2025-02-28",
+            "actual": "2025-01-28"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-old-paper",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2026-03-31",
+            "actual": "2026-02-28"
+          },
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": "2026-02-28"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-entry",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2027-04-01",
+            "actual": "2027-03-01"
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2027-03-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-last",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2028-03-30",
+            "actual": "2028-02-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "現地免許の満了を無視",
+    "before": "lastDay(paper, 12) : paper",
+    "after": "lastDay(paper, 12) : landEnd",
+    "caught": [
+      "visitperiod-local",
+      "visitperiod-long-local",
+      "visitperiod-leap-arrival",
+      "visitperiod-local-ended",
+      "visitperiod-annex9",
+      "visitperiod-annex9-long"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          },
+          {
+            "key": "through",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-long-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2032-05-02",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2026-11-30",
+            "actual": "2025-02-28"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-local-ended",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2026-05-01",
+            "actual": "2027-05-01"
+          },
+          {
+            "key": "through",
+            "expected": "2026-05-01",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          },
+          {
+            "key": "through",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9-long",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paperEnd",
+            "expected": "2032-05-02",
+            "actual": "2027-05-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "遅い上限日を取る",
+    "before": "landEnd < paperEnd ? landEnd : paperEnd",
+    "after": "landEnd > paperEnd ? landEnd : paperEnd",
+    "caught": [
+      "visitperiod-arrival",
+      "visitperiod-local",
+      "visitperiod-long-local",
+      "visitperiod-no-register",
+      "visitperiod-three",
+      "visitperiod-earlier",
+      "visitperiod-past",
+      "visitperiod-one-day",
+      "visitperiod-leap",
+      "visitperiod-leap-arrival",
+      "visitperiod-local-ended",
+      "visitperiod-old-paper",
+      "visitperiod-post-entry",
+      "visitperiod-post-limit",
+      "visitperiod-post-last",
+      "visitperiod-annex9",
+      "visitperiod-annex9-long"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-long-local",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-05-01",
+            "actual": "2032-05-02"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-no-register",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-three",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-03-09",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-earlier",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-08-04",
+            "actual": "2027-03-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-past",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": "2027-03-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-04-01",
+            "actual": "2027-03-09"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2025-02-28",
+            "actual": "2025-03-02"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-leap-arrival",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2025-02-28",
+            "actual": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-local-ended",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-05-01",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-old-paper",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-03-31",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-entry",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2027-04-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-limit",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-post-last",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": "2028-03-30"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-11-30",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9-long",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2027-05-01",
+            "actual": "2032-05-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "以前の期間の最終日に再上陸しても除外",
+    "before": "if (through < arrival)",
+    "after": "if (through <= arrival)",
+    "caught": [
+      "visitperiod-one-day"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-one-day",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "上陸からの最終日に得た証書を除外",
+    "before": "if (intl && paper > through)",
+    "after": "if (intl && paper >= through)",
+    "caught": [
+      "visitperiod-post-last"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-post-last",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2027-03-31",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2028-03-30",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2027-03-31",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "期間満了後の発給も通過させる",
+    "before": "if (intl && paper > through)",
+    "after": "if (false)",
+    "caught": [
+      "visitperiod-post-limit"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-post-limit",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "附属書9を附属書10の期間へ誘導",
+    "before": "{ termPaper: 'annex9' }",
+    "after": "{termPaper:'idp'}",
+    "caught": [
+      "visitdocs-austrian"
+    ],
+    "differences": [
+      {
+        "id": "visitdocs-austrian",
+        "rule": "visitdocs",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termPaper",
+            "expected": "annex9",
+            "actual": "idp"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "附属書9の発給国の期限を無視",
+    "before": "const intl = t === 'idp'",
+    "after": "const intl = t !== 'local'",
+    "caught": [
+      "visitperiod-annex9",
+      "visitperiod-annex9-long"
+    ],
+    "differences": [
+      {
+        "id": "visitperiod-annex9",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-05-02",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2026-11-30",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2026-11-30",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "visitperiod-annex9-long",
+        "rule": "visitperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-05-02",
+            "actual": null
+          },
+          {
+            "key": "landEnd",
+            "expected": "2027-05-01",
+            "actual": null
+          },
+          {
+            "key": "paperEnd",
+            "expected": "2032-05-02",
+            "actual": null
+          },
+          {
+            "key": "through",
+            "expected": "2027-05-01",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "旅客運送事業での運送の例外を削除",
+    "before": "if (p !== 'private')",
+    "after": "if (p !== 'private' && p !== 'passenger')",
+    "caught": [
+      "visituse-taxi"
+    ],
+    "differences": [
+      {
+        "id": "visituse-taxi",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "旅客用車両の牽引の除外を削除",
+    "before": "if (p !== 'private')",
+    "after": "if (p !== 'private' && p !== 'tow')",
+    "caught": [
+      "visituse-tow"
+    ],
+    "differences": [
+      {
+        "id": "visituse-tow",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "代行運転普通車の除外を削除",
+    "before": "if (p !== 'private')",
+    "after": "if (p !== 'private' && p !== 'agent')",
+    "caught": [
+      "visituse-agent"
+    ],
+    "differences": [
+      {
+        "id": "visituse-agent",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "運転できる車両の限定を削除",
+    "before": "if (m === 'no')",
+    "after": "if (false)",
+    "caught": [
+      "visituse-outside"
+    ],
+    "differences": [
+      {
+        "id": "visituse-outside",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "運転禁止中を不明扱いする",
+    "before": "if (b === 'banned')",
+    "after": "if (false)",
+    "caught": [
+      "visituse-bar"
+    ],
+    "differences": [
+      {
+        "id": "visituse-bar",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "処分の確認が取れなくても携帯だけを見る",
+    "before": "if (b !== 'clear')",
+    "after": "if (false)",
+    "caught": [
+      "visituse-sanctions"
+    ],
+    "differences": [
+      {
+        "id": "visituse-sanctions",
+        "rule": "visituse",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "画像やコピーだけで原本を携帯したとする",
+    "before": "if (v !== 'original')",
+    "after": "if (v === 'missing')",
+    "caught": [
+      "visituse-image"
+    ],
+    "differences": [
+      {
+        "id": "visituse-image",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "visitors",
+    "title": "原本がなくても携帯したとする",
+    "before": "if (v !== 'original')",
+    "after": "if (v === 'copy')",
+    "caught": [
+      "visituse-missing"
+    ],
+    "differences": [
+      {
+        "id": "visituse-missing",
+        "rule": "visituse",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "international",
     "title": "原付・仮免許などを普通免許とみなす",
     "before": "if (c === 'excluded' || c === 'special') {",

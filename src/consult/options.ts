@@ -541,6 +541,36 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
       { value: today === first ? from : today, label: today === first ? '先月1日' : '今日' },
     ]
   }
+  if (
+    f.type === 'date' &&
+    rule.id === 'visitperiod' &&
+    validDate(facts.arrived) &&
+    /^((18|19|20|21)\d{2}|2200)-/.test(facts.arrived)
+  ) {
+    const arrived = facts.arrived
+    const offsets = (values: [number, string][]): Option[] =>
+      values.map(([days, label]) => ({ value: dayAfter(arrived, days), label }))
+    if (key === 'issuedAbroad')
+      return offsets([
+        [0, '上陸と同じ日'],
+        [-1, '上陸の前日'],
+        [-7, '上陸の1週間前'],
+      ])
+    if (key === 'lastEffective')
+      return offsets([
+        [-7, '今回の上陸の1週間前'],
+        [-28, '今回の上陸の4週間前'],
+        [-182, '今回の上陸の26週間前'],
+      ])
+    if (key === 'printedEnd') {
+      const month = dayAfter(arrived.slice(0, 7) + '-01', 31).slice(0, 7)
+      const yearEnd = arrived.slice(0, 4) + '-12-31'
+      const last = dayAfter(month + '-01', -1)
+      return [...new Set([arrived, last, yearEnd, Number(arrived.slice(0, 4)) + 1 + '-12-31'])]
+        .slice(0, 3)
+        .map((value) => ({ value, label: value }))
+    }
+  }
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {
     if (rule.id === 'jobdaily' && key === 'basis') {

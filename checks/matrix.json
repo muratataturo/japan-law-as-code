@@ -1,17 +1,17 @@
 {
-  "engineId": "4634c3790344b71d2ea224dae9426038dd015ff73eb10fa2861fbd464c1dce80",
-  "overall": 11931625,
+  "engineId": "f3b68251251a7ff96347bc79be7cf73adbbdbe8cebfc8589be5867f07e79d294",
+  "overall": 12178800,
   "counts": {
-    "unmet": 2815488,
-    "met": 3517793,
-    "review": 448910,
-    "missing": 28441,
-    "invalid": 338522,
-    "calculated": 4782471
+    "unmet": 2890638,
+    "met": 3518178,
+    "review": 449959,
+    "missing": 29500,
+    "invalid": 338561,
+    "calculated": 4951964
   },
-  "examples": 3619,
-  "exampleDigest": "53a5d3e116064730e865cd48c681198c1a757a367093a458e1e4e150fa2549fd",
-  "scenariosHash": "3df5ff7528f5bcb286c3b3ae1c1da469e13ae4f7ac80a545046f9ab78df25291",
+  "examples": 3691,
+  "exampleDigest": "c182914715c23f35d1ff73a3f21d1102ee4128a679f0213ee1958af4156f3ad7",
+  "scenariosHash": "e37a1b22a3346730b69960d21084a3e17914a26dc04c06488bf5a6f4f8c04d14",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,93 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "visitdocs",
+      "source": "checks/visitors.ts",
+      "method": "発給元と様式、政令の6か国・地域と作成者の対応表を照合。非該当・不明・未入力を区別",
+      "rows": 2983,
+      "counts": {
+        "missing": 799,
+        "unmet": 990,
+        "review": 801,
+        "met": 384,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 595,
+        "review": 1189,
+        "met": 1795,
+        "invalid": 2972
+      },
+      "sequenceHash": "426a9850a4ff9e8b467e570c6e24fcc7346e43846dbb7ea1bf5e759fe132d3b7",
+      "refs": [
+        "traffic.107_2.1",
+        "traffic.107_7.1",
+        "trafficOrder.39_4.1",
+        "trafficOrder.39_5.1"
+      ]
+    },
+    {
+      "rule": "visitperiod",
+      "source": "checks/visitors.ts",
+      "method": "1996〜2032年の全上陸日で、うるう日と発給・再上陸・満了の前日、同日、翌日を独立した暦計算と照合",
+      "rows": 243699,
+      "counts": {
+        "calculated": 169493,
+        "unmet": 73893,
+        "missing": 150,
+        "review": 142,
+        "invalid": 21
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "unmet": 4,
+        "missing": 243271,
+        "review": 243355,
+        "invalid": 243672
+      },
+      "sequenceHash": "c7596510a0ae11f5e091fc1cf93ab32fec54cc8408b11af1ebc5d048b2fba40d",
+      "refs": [
+        "civil.138.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "traffic.107_2.1"
+      ]
+    },
+    {
+      "rule": "visituse",
+      "source": "checks/visitors.ts",
+      "method": "目的・車種・欠格事由・携帯の全組合せを優先順位付きの決定表と照合",
+      "rows": 493,
+      "counts": {
+        "missing": 110,
+        "met": 1,
+        "unmet": 267,
+        "review": 106,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "met": 107,
+        "unmet": 108,
+        "review": 110,
+        "invalid": 482
+      },
+      "sequenceHash": "a00f1aed62eaa30bf4c123d0031d75f19352e447f5cdf957863a80ad1e609708",
+      "refs": [
+        "traffic.107_2.1",
+        "traffic.107_3.1",
+        "traffic.107_5.1",
+        "traffic.107_5.10",
+        "traffic.107_5.2",
+        "traffic.67.1",
+        "traffic.67.2",
+        "traffic.88.1",
+        "traffic.95.2"
       ]
     },
     {

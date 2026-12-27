@@ -1664,6 +1664,94 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'visitdocs': {
+      equal(raw.length, 3)
+      const facts =
+        x === 7
+          ? { visitorPaper: 'international', visitorForm: ['nonparty', 'nonparty', 'vienna', 'geneva'][y] }
+          : {
+              visitorPaper: 'foreign',
+              visitorState: ['swiss', 'german', 'french', 'belgian', 'monaco', 'taiwan', 'other'][x],
+              translator: [
+                'authority',
+                'consulate',
+                'jaf',
+                'zip',
+                'support',
+                'taa',
+                'adac',
+                'unlisted',
+                'missing',
+                'unknown',
+              ][y],
+            }
+      const d = decide(kind, facts)
+      equal(d.status, ['unmet', 'met', 'review'][z])
+      equal(d.values.covers, z === 0 ? 0 : undefined)
+      equal(d.values.termPaper, z === 1 ? (x === 7 ? 'idp' : 'local') : undefined)
+      break
+    }
+    case 'visitperiod': {
+      if (x === 5 || x === 6) {
+        equal(raw.length, 4)
+        const d = decide(kind, {
+          landingKind: 'first',
+          arrived: iso(y),
+          ...(x === 5
+            ? { termPaper: 'annex9', printedEnd: iso(z) }
+            : { termPaper: 'idp', issuedAbroad: iso(z) }),
+        })
+        equal(d.status, u ? 'calculated' : 'unmet')
+        if (x === 5) equal(d.values.through, iso(u))
+        if (!u) equal(d.values.covers, 0)
+        break
+      }
+      if (x === 4) {
+        equal(raw.length, 4)
+        const d = decide(kind, {
+          landingKind: 'listed',
+          continuousAway: y < 3 ? 'short' : 'long',
+          priorLanding: 'none',
+          arrived: iso(z),
+          termPaper: 'local',
+          printedEnd: iso(z + 100),
+        })
+        equal(d.status, u ? 'calculated' : 'unmet')
+        equal(d.values.first, u ? iso(u) : undefined)
+        equal(d.values.covers, u ? undefined : 0)
+        break
+      }
+      equal(raw.length, 8)
+      const [, , , , , landEnd, paperEnd, through] = raw.map(Number)
+      const d = decide(kind, {
+        landingKind: x === 0 ? 'unlisted' : 'listed',
+        continuousAway: x === 1 ? 'long' : 'short',
+        priorLanding: 'known',
+        lastEffective: iso(z),
+        arrived: iso(y),
+        ...(x === 3
+          ? { termPaper: 'local', printedEnd: iso(y + 120) }
+          : { termPaper: 'idp', issuedAbroad: iso(u) }),
+      })
+      equal(d.status, 'calculated')
+      equal(d.values.first, iso(v))
+      equal(d.values.landEnd, iso(landEnd))
+      equal(d.values.paperEnd, iso(paperEnd))
+      equal(d.values.through, iso(through))
+      break
+    }
+    case 'visituse': {
+      equal(raw.length, 5)
+      const d = decide(kind, {
+        drivePurpose: ['private', 'passenger', 'tow', 'agent', 'unknown'][x],
+        markScope: ['yes', 'no', 'unknown'][y],
+        accessBan: ['clear', 'banned', 'other'][z],
+        visitCarry: ['original', 'copy', 'missing', 'unknown'][u],
+      })
+      equal(d.status, ['unmet', 'met', 'review'][v])
+      equal(d.values.covers, v === 2 ? undefined : v)
+      break
+    }
     case 'idpissue': {
       equal(raw.length, 5)
       const domesticClass = ['car', 'medium', 'eight', 'five', 'bike', 'excluded', 'special'][x]
@@ -3417,6 +3505,9 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.visitdocs, 7 * 10 + 4)
+  assert.equal(counts.visitperiod, 11688 * 8 + 6)
+  assert.equal(counts.visituse, 5 * 3 * 3 * 4)
   assert.equal(counts.idpissue, 7 * 4 * 2 * 2)
   assert.equal(counts.idpreturn, 4 * 2 * 2)
   assert.equal(counts.idpphoto, 7 * 7 * 3 * 3 * 3)

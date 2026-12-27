@@ -65,13 +65,9 @@ test('同じ免許の語を含む、別の申請・否定・他の資格を割�
     )
     assert.deepEqual(advice(s), [], s)
   }
-  for (const q of [
-    '国際免許を持っていますが、日本ではいつまで使えますか',
-    '国際免許で日本で車を運転できる？',
-  ]) {
-    assert.deepEqual(selected(q), [])
-    assert.deepEqual(advice(q), ['idp-arrival'])
-  }
+  assert.deepEqual(selected('国際免許を持っていますが、日本ではいつまで使えますか'), ['visitperiod'])
+  assert.deepEqual(selected('国際免許で日本で車を運転できる？'), [])
+  assert.deepEqual(advice('国際免許で日本で車を運転できる？'), ['idp-arrival'])
   assert.deepEqual(advice('海外旅行でレンタカーを借りたい。マイナ免許証だけで大丈夫？'), [
     'idp-abroad',
     'idp-wallet',

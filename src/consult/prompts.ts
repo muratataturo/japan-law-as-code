@@ -442,6 +442,28 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  visitdocs: {
+    visitorPaper: 'どの証書を日本で使いますか？',
+    visitorForm: '国際運転免許証の発給元と様式を確認できましたか？',
+    visitorState: '現地の免許を発給したのはどの国・地域ですか？',
+    translator: '日本語訳を作成したのはどの機関ですか？',
+  },
+  visitperiod: {
+    landingKind: '今回、日本へ上陸するまでの状況を教えてください。',
+    continuousAway: '直前に日本を出てから、今回の上陸まで3か月以上ですか？',
+    priorLanding: '以前の起算できる上陸日を確認できますか？',
+    arrived: '今回、日本に上陸した日はいつですか？',
+    lastEffective: '以前の起算できる上陸日はいつですか？',
+    termPaper: 'どの証書の期限を確認しますか？',
+    issuedAbroad: 'その国際運転免許証はいつ発給されましたか？',
+    printedEnd: '発給国・地域が定めた免許の有効最終日はいつですか？',
+  },
+  visituse: {
+    drivePurpose: '日本ではどのような目的で運転しますか？',
+    markScope: 'この車両は証書の指定する範囲内ですか？',
+    accessBan: '運転禁止など、日本での処分は確認できましたか？',
+    visitCarry: '運転するとき、何を携帯しますか？',
+  },
   idpissue: {
     domesticClass: '今お持ちの日本の免許はどれですか？',
     domesticState: '申請するとき、日本の免許は有効で、免許停止を受けていませんか？',

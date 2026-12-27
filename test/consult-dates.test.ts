@@ -73,6 +73,24 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
     [
+      'visitperiod',
+      '住民登録ありで出国確認を受けて2か月で帰国。前の起算日は2025年8月5日。今回の上陸日は2026年4月1日、附属書10の国際免許の発給日は2026年3月10日。日本を運転できるのはいつまで？',
+      {
+        landingKind: 'listed',
+        continuousAway: 'short',
+        priorLanding: 'known',
+        lastEffective: '2025-08-05',
+        arrived: '2026-04-01',
+        termPaper: 'idp',
+        issuedAbroad: '2026-03-10',
+      },
+    ],
+    [
+      'visitperiod',
+      '台湾の免許と日本語訳で2026年5月2日に初めて日本に上陸。免許の有効期限は2026年11月30日。いつまで運転できる？',
+      { landingKind: 'first', arrived: '2026-05-02', termPaper: 'local', printedEnd: '2026-11-30' },
+    ],
+    [
       'ticketdays',
       '青切符の告知日は令和8年12月28日です。仮納付の期限は？',
       { paper: 'blue', toldOn: '2026-12-28' },
@@ -316,7 +334,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 107)
+  assert.equal(checked.size, 111)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

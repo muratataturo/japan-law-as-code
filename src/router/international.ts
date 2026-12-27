@@ -1,7 +1,8 @@
+import { visitorIds, visitorRequest } from './visitors.ts'
 import type { InternationalGuide } from '../consult/international-guides.ts'
 import type { Clarification } from '../consult/clarify.ts'
 
-export const internationalIds = new Set(['idpissue', 'idpreturn', 'idpphoto'])
+export const internationalIds = new Set(['idpissue', 'idpreturn', 'idpphoto', ...visitorIds])
 const normalize = (text: string) => text.normalize('NFKC').replace(/\s+/g, '')
 const abroad = /国外(?:運転)?免許|海外(?:運転)?免許|国際(?:運転)?免許|国際運転許可証/
 const trip =
@@ -27,8 +28,11 @@ export function internationalRequest(input: string) {
   const rules = new Map<string, string>()
   const guides = new Set<InternationalGuide>()
   const answer = { rules, guides }
-  if (input.length > 420 || !side(input.normalize('NFKC').replace(/\s/g, ''))) return answer
+  if (input.length > 420) return answer
   const q = normalize(input)
+  const visit = visitorRequest(q)
+  if (visit) return visit
+  if (!side(q)) return answer
   if (
     !other.test(q) &&
     !skip.test(q) &&

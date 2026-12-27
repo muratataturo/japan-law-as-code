@@ -2302,6 +2302,375 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const visitorExamples: ConsultExample[] = [
+  {
+    question: 'ドイツの免許とADACの翻訳文で日本を運転する場合、必要な書類と運転期間は？',
+    expected: ['visitdocs', 'visitperiod'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'german', translator: 'adac' },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: 'local',
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+    },
+  },
+  {
+    question: '台湾の免許で日本を運転。日本語訳は必要ですか。いつまで運転できますか？',
+    expected: ['visitdocs', 'visitperiod'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'taiwan', translator: null },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: 'local',
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+    },
+  },
+  {
+    question: 'フランスの免許で日本を走るには、翻訳文が必要？私用のレンタカーで原本の携帯は？',
+    expected: ['visitdocs', 'visituse'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'french', translator: null },
+      visituse: { drivePurpose: 'private', markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question: 'ウィーン条約の様式だけの国際免許で日本を運転できますか。タクシーで乗客を運べますか。',
+    expected: ['visitdocs', 'visituse'],
+    fields: {
+      visitdocs: {
+        visitorPaper: 'international',
+        visitorForm: 'vienna',
+        visitorState: null,
+        translator: null,
+      },
+      visituse: { drivePurpose: 'passenger', markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      'フランスの運転免許証にドイツ自動車連盟の日本語訳をつけた。日本で使う翻訳文と携帯の条件を知りたい',
+    expected: ['visitdocs', 'visituse'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'french', translator: 'adac' },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question: 'ベルギーの免許とJAFの訳文で日本を運転できる？運転代行で顧客の普通車を運転してもいい？',
+    expected: ['visitdocs', 'visituse'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'belgian', translator: 'jaf' },
+      visituse: { drivePurpose: 'agent', markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question: 'スイスの免許で日本を走るとき、翻訳文の条件と期限は？免許の有効期限は2026年11月30日です。',
+    expected: ['visitdocs', 'visitperiod'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'swiss', translator: null },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: 'local',
+        issuedAbroad: null,
+        printedEnd: '2026-11-30',
+      },
+    },
+  },
+  {
+    question:
+      '初来日で上陸日が2026年4月1日、国際免許の発給日が2026年3月10日。日本でいつまで運転できる？携帯は必要？',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: 'first',
+        continuousAway: null,
+        priorLanding: null,
+        arrived: '2026-04-01',
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: '2026-03-10',
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      '国際免許の発給日は2026年4月1日、上陸日は2026年4月1日。日本でいつまで運転できる？車両の条件は？',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: '2026-04-01',
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: '2026-04-01',
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question: '住民票があり出国確認を受けて2か月で帰国。国際免許で日本を運転できる期間と携帯の条件を知りたい',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: 'listed',
+        continuousAway: 'short',
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      '住民登録ありで再入国許可を得て2ヶ月で再入国。国際免許で日本で運転するときの期間と携帯を確認したい',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: 'listed',
+        continuousAway: 'short',
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      '住民登録ありで出国確認を受けて3か月で帰国。国際免許は日本でいつまで有効？タクシーで乗客を乗せられる？',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: 'listed',
+        continuousAway: 'long',
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: 'passenger', markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      '国際運転免許証で日本でいつまで運転できる？旅行でレンタカーを借りたらスマホの写真だけでも良い？',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: 'private', markScope: null, accessBan: null, visitCarry: 'copy' },
+    },
+  },
+  {
+    question:
+      '台湾の免許と日本語訳で2026年5月2日に初めて日本に上陸。免許の有効期限は2026年11月30日。いつまで運転できる？免許の原本を忘れたら？',
+    expected: ['visitperiod', 'visituse'],
+    fields: {
+      visitperiod: {
+        landingKind: 'first',
+        continuousAway: null,
+        priorLanding: null,
+        arrived: '2026-05-02',
+        lastEffective: null,
+        termPaper: 'local',
+        issuedAbroad: null,
+        printedEnd: '2026-11-30',
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: 'missing' },
+    },
+  },
+  {
+    question: '国際運転免許証の日本での有効期限と年収5000万円の税金を教えて',
+    expected: ['visitperiod', 'salary'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '日本発給の国外運転免許証を日本でも使えますか？年収5000万のそれぞれの税金について教えて',
+    expected: ['visitdocs', 'salary'],
+    fields: {
+      visitdocs: { visitorPaper: 'issuedHere', visitorForm: null, visitorState: null, translator: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '英国の国際免許は日本で使える？離職時29歳、賃金日額17000円なら基本手当はいくら？',
+    expected: ['visitdocs', 'jobdaily'],
+    fields: {
+      visitdocs: { visitorPaper: 'international', visitorForm: null, visitorState: null, translator: null },
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 29,
+        statedWage: 17000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question:
+      '台湾の免許で日本を運転したい。日本語訳なしでもいい？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    expected: ['visitdocs', 'rejob'],
+    fields: {
+      visitdocs: {
+        visitorPaper: 'foreign',
+        visitorForm: null,
+        visitorState: 'taiwan',
+        translator: 'missing',
+      },
+      rejob: { applicability: null, jobDaily: 4000, benefitDays: 90, daysLeft: 90, lossAge: null },
+    },
+  },
+  {
+    question: '日本で外国の国際免許で顧客の普通車を代行運転できる？年収5000万の税金は？',
+    expected: ['visituse', 'salary'],
+    fields: { visituse: { drivePurpose: 'agent', markScope: null, accessBan: null, visitCarry: null } },
+    gross: 50000000,
+  },
+  {
+    question: '国際免許の発給日は2024年2月29日。日本で運転できる期間は？年収5000万の税金も教えて。',
+    expected: ['visitperiod', 'salary'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: '2024-02-29',
+        printedEnd: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '外国免許で日本を運転するとき、証書の種類と上陸後の運転期間と携帯の条件を確認したい',
+    expected: ['visitdocs', 'visitperiod', 'visituse'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: null, translator: null },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question: '国際免許で日本で運転するとき、有効な様式、運転できる期間と用途の制限を確認したい',
+    expected: ['visitdocs', 'visitperiod', 'visituse'],
+    fields: {
+      visitdocs: { visitorPaper: 'international', visitorForm: null, visitorState: null, translator: null },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+    },
+  },
+  {
+    question:
+      '台湾の免許と台湾日本関係協会の日本語訳で日本を運転する場合、必要な書類と期限は？年収5000万の税金も知りたい',
+    expected: ['visitdocs', 'visitperiod', 'salary'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'taiwan', translator: 'taa' },
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: 'local',
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '国際免許で日本でいつまで運転できる？携帯は必要？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    expected: ['visitperiod', 'visituse', 'rejob'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      visituse: { drivePurpose: null, markScope: null, accessBan: null, visitCarry: null },
+      rejob: { applicability: null, jobDaily: 4000, benefitDays: 90, daysLeft: 90, lossAge: null },
+    },
+  },
+]
+
 export const internationalExamples: ConsultExample[] = [
   {
     question: '普通免許のみ。国外運転免許証を申請できますか？写真は縦45mm横35mmでよい？',
@@ -11451,6 +11820,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...visitorExamples,
   ...internationalExamples,
   ...dailyExamples,
   ...rejobExamples,

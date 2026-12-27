@@ -117,6 +117,14 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     .replace(/[。!！]$/, '')
     .replace(/(?:です|でした)$/, '')
   if (!s) return fail('回答を入力するか、候補を選んでください。')
+  if (
+    rule.id === 'visitperiod' &&
+    key === 'termPaper' &&
+    /^(?:外国の)?(?:国際(?:運転)?免許(?:証)?|IDP)$/i.test(s)
+  )
+    return fail(
+      '国際免許には2つの様式があります。附属書10か附属書9かを原本で確認してください。不確かな場合は「種類や期限が不明」を選べます。',
+    )
   if (/^(?:わからない|分からない|わかりません|分かりません|不明|あとで|スキップ)$/.test(s))
     return { kind: 'skip' }
   let v: Scalar | undefined
@@ -173,7 +181,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
-    if (key === 'divorce' || key === 'arose' || key === 'eventDay') {
+    if (rule.id === 'visitperiod' || key === 'divorce' || key === 'arose' || key === 'eventDay') {
       const day = optionsFor(rule, key, facts, today).find((o) => o.label === s)?.value
       if (typeof day === 'string') s = day
     }

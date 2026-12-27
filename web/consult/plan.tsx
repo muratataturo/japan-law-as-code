@@ -7,6 +7,7 @@ import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightb
 import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
 import { BenefitComparison } from './death-benefits.tsx'
 import { Deadlines, deadlineIndex } from './deadlines.tsx'
+import { VisitorPlan } from './visitors.tsx'
 import { ExpensePlan } from './expenses.tsx'
 import { ResidentComparison } from './resident.tsx'
 import { TaxAgenda, hasTaxAgenda } from './tax-agenda.tsx'
@@ -73,7 +74,8 @@ function peek(item: Part, plan: Plan) {
   const left = decision.fieldsToCheck ?? []
   const labels = left.slice(0, 2).map((key) => entryField(session.rule, key, session.facts).label)
   return {
-    title: stage === 'paused' ? 'あとで回答' : 'あと' + left.length + '項目',
+    title:
+      stage === 'paused' ? 'あとで回答' : session.rule.inactive ? '次の確認' : 'あと' + left.length + '項目',
     text:
       labels.join('、') + (left.length > 2 ? ' ほか' + (left.length - 2) + '項目' : '') + 'を確認します。',
     action: '続きを回答',
@@ -210,6 +212,7 @@ export function PlanBoard({
         <LeaveDates key={'leave-' + plan.question} plan={plan} update={update} open={open} />
       )}
       {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
+      <VisitorPlan plan={plan} choose={choose} />
       <ExpensePlan plan={plan} choose={choose} />
       <ResidentComparison plan={plan} choose={choose} />
 
