@@ -4,6 +4,8 @@
 
 日本法の条文と判定コード、計算過程を読み比べる実験サイトです。[質問から条文を探す](https://muratataturo.github.io/japan-law-as-code/#laws/find)では、近い表現がある条と出典を最大5件表示し、[順位や抜粋を保存・照合](docs/evidence-search.md)できます。
 
+[年収5,000万円の税金と、無灯火・泥はね運転の反則金を一度に質問](https://muratataturo.github.io/japan-law-as-code/#results/traffic/salary)できます。金額・点数を別々の表で照合し、一致しない欄は空けます。[32問の検証結果と、出典の行・列を保存して再計算する方法](docs/ask-traffic.md)も公開しています。
+
 「右折レーンから直進したら何点？」では、指定と進む方向を図で比べられます。[バス優先・専用との違い、牽引の750kgの境目](docs/lanes.md)と、[年収5,000万円の税金・交差点の通り方・反則金を一緒に聞く例](https://muratataturo.github.io/japan-law-as-code/#results/compound/lane-trio)を収録しています。
 
 「契約更新で雇止めの心配がなくなるのはいつ？」では、無期転換や予告など、まず確かめたいことを選べます。[予告の期限、証明書の請求文例、二つの裁判例](docs/term.md)と、[年収5,000万円の税金・確定申告・予告・理由証明書の複合相談](https://muratataturo.github.io/japan-law-as-code/#results/compound/term-full)を確認できます。

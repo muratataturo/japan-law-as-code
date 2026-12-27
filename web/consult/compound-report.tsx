@@ -203,6 +203,10 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
           検証レポート
         </a>
         <JourneyLink />
+        <a className="text-link" href="#results/traffic">
+          反則金・点数の検査
+          <ArrowRight size={16} />
+        </a>
         <a className="text-link" href="#results/consult">
           事例ごとの検査記録
           <ArrowRight size={16} />
