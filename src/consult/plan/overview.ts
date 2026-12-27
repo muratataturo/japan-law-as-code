@@ -530,6 +530,13 @@ const notes: Record<string, Overview> = {
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
   ],
+  speedfine: [
+    '制限を超えた分と道路・車種を分けて確認します。反則金の範囲と基礎点数は別の表を使います。刑事罰の罰金額は算出しません。',
+    'traffic.22.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
   followgap: [
     '同じ進路で前車の直後を走る場合、前車の急停止で追突しないだけの間隔が必要です。法26条に固定のメートル数や秒数はありません。',
     'traffic.26.1',
@@ -2393,6 +2400,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    id === 'speedfine' ||
     spacingIds.has(id) ||
     passingIds.has(id) ||
     manoeuvreIds.has(id) ||

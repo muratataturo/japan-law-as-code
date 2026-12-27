@@ -1,8 +1,9 @@
 {
   "version": "4.37.0",
-  "theorems": 1121,
-  "rows": 3728551,
+  "theorems": 1146,
+  "rows": 3884851,
   "counts": {
+    "speedfine": 156300,
     "followgap": 3,
     "highgap": 312,
     "tramstop": 10007,
@@ -732,6 +733,7 @@
     "smallage": 393,
     "smallmotor": 6480,
     "smallwalk": 80,
+    "speedfine": 156300,
     "speedlimit": 104,
     "splitlimit": 6836,
     "spousecap": 25981,
@@ -794,6 +796,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "24ccec3598f6c44cf4209e4524e4e3c7a9edb28fb67741152140745dfab2389d",
-  "witnessHash": "64ec3d971595974d4c17be7d7504e5d7801b0ced0a09af2bd4c4bbf81d8209b3"
+  "proofHash": "11f57c38d0e8c4f6c61cc31f36ec624a15d0eb282e1e10a2b259b95d2af369c3",
+  "witnessHash": "7e670af4013257d320bceb6267294b79cbc0424201dd6cc33053866c773a1c87"
 }

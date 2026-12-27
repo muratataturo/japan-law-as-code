@@ -1,3 +1,4 @@
+import { velocityRequest } from './velocity.ts'
 export const manoeuvreIds = new Set([
   'sigturn',
   'siglane',
@@ -61,6 +62,29 @@ export function timingOnly(q: string) {
 // An explicit second driver may ask about their own manoeuvre after the
 // signal of a departing bus. Preserve whole-query exclusions for scope.
 export function manoeuvreSubject(q: string) {
+  // A fee elsewhere in the message is not a fee for the signal. Only lift
+  // a self-contained timing question. Never turn a repair, injury or
+  // payment question into instructions for the current driver.
+  if (velocityRequest(q) && !/負傷|死傷|事故|追突|あおられ|危険|被害|点滅|故障|英訳|翻訳/.test(q)) {
+    const phrases = q.split(/[。!?；;、,]|別件(?:ですが|です)?|それと|それから/)
+    const timed = phrases.filter(
+      (p) =>
+        shiftWord.test(p) &&
+        indicator.test(p) &&
+        /(?:合図|方向指示器|ウ[ィイ]ンカー).{0,12}(?:タイミング|何秒前|いつ|何秒|は$)|何秒前.{0,14}(?:合図|方向指示器|ウ[ィイ]ンカー)/.test(
+          p,
+        ),
+    )
+    const part = timed[0]
+    if (
+      timed.length === 1 &&
+      part &&
+      part !== q &&
+      ordinarySignal(part) &&
+      (!nonMotorDriver(q) || normalCar.test(part))
+    )
+      return part
+  }
   if (
     !/(?:路線バス|路面電車|バス停)/.test(q) ||
     outside.test(q) ||

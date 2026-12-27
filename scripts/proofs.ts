@@ -1665,6 +1665,34 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'speedfine': {
+      const [mode, a, b, delta, ...outputs] = raw.map(Number)
+      if (mode === 0) {
+        equal(raw.length, 7)
+        const [gate, money, score] = outputs
+        const paceRoad = a === 0 ? 'street' : 'express'
+        const paceCar = ['car', 'large', 'moto', 'special', 'moped', 'bike'][b]
+        const d = decide(kind, { paceUse: 'plain', paceMode: 'over', paceOver: delta, paceRoad, paceCar })
+        equal(d.status, gate ? 'calculated' : 'review')
+        equal(d.values.excess, gate ? delta : undefined)
+        equal(d.values[paceRoad + 'Yen'], money || undefined)
+        equal(d.values[paceRoad + 'Points'], score || undefined)
+      } else {
+        equal(mode, 1)
+        equal(raw.length, 8)
+        const [streetYen, streetPoints, expressYen, expressPoints] = outputs
+        const f: Facts = { paceUse: 'plain', paceMode: 'pair', paceLimit: a, paceActual: b }
+        if (delta > 0) Object.assign(f, { paceRoad: 'compare', paceCar: 'car' })
+        const d = decide(kind, f)
+        equal(d.status, delta ? 'calculated' : 'unmet')
+        equal(d.values.excess, delta)
+        equal(d.values.streetYen, streetYen || undefined)
+        equal(d.values.streetPoints, streetPoints || undefined)
+        equal(d.values.expressYen, expressYen || undefined)
+        equal(d.values.expressPoints, expressPoints || undefined)
+      }
+      break
+    }
     case 'followgap': {
       equal(raw.length, 2)
       const d = decide(kind, { gapPath: ['direct', 'another', 'other'][x] })
@@ -3982,6 +4010,7 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.speedfine, 2 * 6 * 500 + 300 * 501)
   assert.equal(counts.followgap, 3)
   assert.equal(counts.highgap, 298 + 2 * 7)
   assert.equal(counts.tramstop, 2 + 2 + 2 + 10001)

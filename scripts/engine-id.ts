@@ -6,6 +6,7 @@ const paths = [
   'registry.ts',
   'source.ts',
   'receipt.ts',
+  'traffic-grid.ts',
   ...readdirSync('src/rules')
     .filter((x) => x.endsWith('.ts'))
     .map((x) => 'rules/' + x),
@@ -15,6 +16,11 @@ for (const path of paths.sort())
   hash
     .update(path + '\0')
     .update(readFileSync('src/' + path))
+    .update('\0')
+for (const path of ['data/traffic-tables.json', 'checks/traffic-tables.json'])
+  hash
+    .update(path + '\0')
+    .update(readFileSync(path))
     .update('\0')
 hash.update('data/parking-table.json\0').update(readFileSync('data/parking-table.json')).update('\0')
 hash.update('data/garage-tables.json\0').update(readFileSync('data/garage-tables.json')).update('\0')

@@ -652,6 +652,16 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareVelocity : IO Unit := do
+  for h in [:2] do
+    for v in [:6] do
+      for x in [1:501] do
+        emit "speedfine" [0,h,v,x,speedAllowed h v,speedYen h v x,speedScore h v x]
+  for l in [1:301] do
+    for a in [:501] do
+      let d := speedDelta l a
+      emit "speedfine" [1,l,a,d,speedYen 0 0 d,speedScore 0 0 d,speedYen 1 0 d,speedScore 1 0 d]
+
 def compareSpacing : IO Unit := do
   for a in [:3] do
     emit "followgap" [a, gapRelation a]
@@ -969,6 +979,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareVelocity
   compareSpacing
   comparePassing
   compareManoeuvres

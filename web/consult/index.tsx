@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { VelocityResult, showVelocity, VelocityBadge } from './velocity.tsx'
 import { SpacingResult, showSpacing, strictSpacing, SpacingBadge } from './spacing.tsx'
 import { spacingIds } from '../../src/router/spacing.ts'
 import { PassingResult, passingView, showPassing, blocked, PassingBadge } from './passing.tsx'
@@ -328,28 +329,32 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showSpacing(decision)
-            ? strictSpacing(decision)
-              ? 'outside'
-              : 'blue'
-            : showPassing(decision)
-              ? blocked(decision)
+          (showVelocity(decision)
+            ? 'blue'
+            : showSpacing(decision)
+              ? strictSpacing(decision)
                 ? 'outside'
                 : 'blue'
-              : copyLabel
-                ? copyTone
-                : banCheck
-                  ? decision.status === 'met'
-                    ? 'outside'
-                    : 'blue'
-                  : garageProcedure
-                    ? 'blue'
-                    : loadOver || failedCondition || expired || notCarried
+              : showPassing(decision)
+                ? blocked(decision)
+                  ? 'outside'
+                  : 'blue'
+                : copyLabel
+                  ? copyTone
+                  : banCheck
+                    ? decision.status === 'met'
                       ? 'outside'
-                      : statusTone(decision.status))
+                      : 'blue'
+                    : garageProcedure
+                      ? 'blue'
+                      : loadOver || failedCondition || expired || notCarried
+                        ? 'outside'
+                        : statusTone(decision.status))
         }
       >
-        {showSpacing(decision) ? (
+        {showVelocity(decision) ? (
+          <VelocityBadge d={decision} />
+        ) : showSpacing(decision) ? (
           <SpacingBadge d={decision} />
         ) : showPassing(decision) ? (
           <PassingBadge d={decision} />
@@ -468,6 +473,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <VelocityResult decision={decision} facts={session.facts} />
       <SpacingResult decision={decision} facts={session.facts} />
       <PassingResult decision={decision} facts={session.facts} />
       <MovementResult facts={session.facts} decision={decision} />
@@ -487,7 +493,10 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {(spacingIds.has(rule.id) || manoeuvreIds.has(rule.id) || passingView(rule.id)) &&
+      {(rule.id === 'speedfine' ||
+        spacingIds.has(rule.id) ||
+        manoeuvreIds.has(rule.id) ||
+        passingView(rule.id)) &&
       decision.refs.length ? (
         <RoadSources decision={decision} rule={rule} open={open} />
       ) : householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (

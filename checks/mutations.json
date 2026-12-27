@@ -1,5 +1,3897 @@
 [
   {
+    "file": "velocity",
+    "title": "15km/hの境界を前の反則金区分に含める",
+    "before": "km < 15",
+    "after": "km <= 15",
+    "caught": [
+      "speedfine-road15",
+      "speedfine-express15",
+      "speedfine-light"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 12000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-light",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 7000,
+            "actual": 6000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "14km/hから次の反則金区分に含める",
+    "before": "km < 15",
+    "after": "km < 14",
+    "caught": [
+      "speedfine-road14",
+      "speedfine-express14"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 9000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 9000,
+            "actual": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "20km/hの境界を前の反則金区分に含める",
+    "before": "km < 20",
+    "after": "km <= 20",
+    "caught": [
+      "speedfine-road20",
+      "speedfine-express20",
+      "speedfine-large",
+      "speedfine-both20"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 12000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 12000
+          },
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "speedfine-large",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 20000,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 12000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 1
+          },
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 12000
+          },
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "19km/hから次の反則金区分に含める",
+    "before": "km < 20",
+    "after": "km < 19",
+    "caught": [
+      "speedfine-road19",
+      "speedfine-express19"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 12000,
+            "actual": 15000
+          },
+          {
+            "key": "expressPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "25km/hの境界を前の反則金区分に含める",
+    "before": "km < 25",
+    "after": "km <= 25",
+    "caught": [
+      "speedfine-road25",
+      "speedfine-express25",
+      "speedfine-pair25"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 18000,
+            "actual": 15000
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "24km/hから次の反則金区分に含める",
+    "before": "km < 25",
+    "after": "km < 24",
+    "caught": [
+      "speedfine-road24",
+      "speedfine-express24"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 18000
+          },
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 18000
+          },
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "30km/hの境界を前の反則金区分に含める",
+    "before": "km < 30",
+    "after": "km <= 30",
+    "caught": [
+      "speedfine-express30",
+      "speedfine-pair30",
+      "speedfine-both30"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 18000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "35km/hの境界を前の反則金区分に含める",
+    "before": "km < 35",
+    "after": "km <= 35",
+    "caught": [
+      "speedfine-express35",
+      "speedfine-moto",
+      "speedfine-both35"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-moto",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 30000,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": 25000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "34km/hから次の反則金区分に含める",
+    "before": "km < 35",
+    "after": "km < 34",
+    "caught": [
+      "speedfine-express34"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express34",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 35000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "50km/hちょうどを6点扱いにする",
+    "before": "km >= 50 ? at50 : at30",
+    "after": "km > 50 ? at50 : at30",
+    "caught": [
+      "speedfine-road50",
+      "speedfine-express50",
+      "speedfine-both50"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": 6
+          },
+          {
+            "key": "expressPoints",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "49km/hから12点にする",
+    "before": "km >= 50 ? at50 : at30",
+    "after": "km >= 49 ? at50 : at30",
+    "caught": [
+      "speedfine-road49",
+      "speedfine-express49"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "一般道路の普通車で30km/hちょうどに高速道路の表を使う",
+    "before": "if (km >= cutOff(road))",
+    "after": "if (km >= cutOff(road) && !(road === 'street' && km === 30 && v === 'car'))",
+    "caught": [
+      "speedfine-road30",
+      "speedfine-both30"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 3
+          },
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 3
+          },
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 25000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "高速道路で40km/h超過に反則金の行を当てる",
+    "before": "road === 'express' ? 40 : 30",
+    "after": "road === 'express' ? 41 : 30",
+    "caught": [
+      "speedfine-express40",
+      "speedfine-pair40",
+      "speedfine-both40",
+      "speedfine-bandsfast",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 3
+          },
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 35000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 3
+          },
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 35000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 3
+          },
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 35000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsfast",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 41
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 41
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "高速道路の39km/h超過を対象外とする",
+    "before": "road === 'express' ? 40 : 30",
+    "after": "road === 'express' ? 39 : 30",
+    "caught": [
+      "speedfine-express39",
+      "speedfine-bandsfast",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsfast",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 39
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 39
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "一般道路の29km/h超過を対象外とする",
+    "before": "road === 'express' ? 40 : 30",
+    "after": "road === 'express' ? 40 : 29",
+    "caught": [
+      "speedfine-road29",
+      "speedfine-bands",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road29",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bands",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "道路区分による境界を無視する",
+    "before": "road === 'express' ? 40 : 30",
+    "after": "30",
+    "caught": [
+      "speedfine-express30",
+      "speedfine-express34",
+      "speedfine-express35",
+      "speedfine-express39",
+      "speedfine-pair30",
+      "speedfine-moto",
+      "speedfine-both30",
+      "speedfine-both35",
+      "speedfine-bandsfast",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-express30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express34",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-moto",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 30000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsfast",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "走行と制限速度を逆に引く",
+    "before": "f.paceActual - f.paceLimit",
+    "after": "f.paceLimit - f.paceActual",
+    "caught": [
+      "speedfine-pair18",
+      "speedfine-pair25",
+      "speedfine-pair30",
+      "speedfine-pair40",
+      "speedfine-below"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-pair18",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 18,
+            "actual": null
+          },
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 25,
+            "actual": null
+          },
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 40,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-below",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "走行速度を超過幅に転記する",
+    "before": "f.paceActual - f.paceLimit",
+    "after": "f.paceActual",
+    "caught": [
+      "speedfine-pair18",
+      "speedfine-pair25",
+      "speedfine-pair30",
+      "speedfine-pair40",
+      "speedfine-equal",
+      "speedfine-below"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-pair18",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 18,
+            "actual": 68
+          },
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 25,
+            "actual": 75
+          },
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30,
+            "actual": 110
+          },
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 40,
+            "actual": 120
+          },
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-equal",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-below",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "制限以下も差の絶対値で超過扱いにする",
+    "before": "f.paceActual - f.paceLimit",
+    "after": "Math.abs(f.paceActual-f.paceLimit)",
+    "caught": [
+      "speedfine-below"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-below",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "制限速度と一致しても1km/h超過にする",
+    "before": "f.paceActual - f.paceLimit",
+    "after": "f.paceActual - f.paceLimit + 1",
+    "caught": [
+      "speedfine-pair18",
+      "speedfine-pair25",
+      "speedfine-pair30",
+      "speedfine-pair40",
+      "speedfine-equal"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-pair18",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 18,
+            "actual": 19
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 25,
+            "actual": 26
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 40,
+            "actual": 41
+          }
+        ]
+      },
+      {
+        "id": "speedfine-equal",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "千円単位の数値を円で出す",
+    "before": "values[road + 'Yen'] = c.yen",
+    "after": "values[road + 'Yen'] = c.yen / 1000",
+    "caught": [
+      "speedfine-road1",
+      "speedfine-road14",
+      "speedfine-road15",
+      "speedfine-road19",
+      "speedfine-road20",
+      "speedfine-road24",
+      "speedfine-road25",
+      "speedfine-road29",
+      "speedfine-express1",
+      "speedfine-express14",
+      "speedfine-express15",
+      "speedfine-express19",
+      "speedfine-express20",
+      "speedfine-express24",
+      "speedfine-express25",
+      "speedfine-express29",
+      "speedfine-express30",
+      "speedfine-express34",
+      "speedfine-express35",
+      "speedfine-express39",
+      "speedfine-pair18",
+      "speedfine-pair25",
+      "speedfine-pair30",
+      "speedfine-large",
+      "speedfine-moto",
+      "speedfine-light",
+      "speedfine-bike",
+      "speedfine-special",
+      "speedfine-both20",
+      "speedfine-both30",
+      "speedfine-both35"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road1",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 9000,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 9000,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 15
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 15
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": 18
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road29",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": 18
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express1",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 9000,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 9000,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 12000,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 12000,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 15
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 15
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 18000,
+            "actual": 18
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express29",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 18000,
+            "actual": 18
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express34",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": 35
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": 35
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair18",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 12000,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 18000,
+            "actual": 18
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "speedfine-large",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 20000,
+            "actual": 20
+          }
+        ]
+      },
+      {
+        "id": "speedfine-moto",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 30000,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "speedfine-light",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 7000,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bike",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-special",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": 15
+          },
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": 15
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": 35
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "基礎点数に一律1点を加える",
+    "before": "values[road + 'Points'] = p.points",
+    "after": "values[road + 'Points'] = p.points + 1",
+    "caught": [
+      "speedfine-road1",
+      "speedfine-road14",
+      "speedfine-road15",
+      "speedfine-road19",
+      "speedfine-road20",
+      "speedfine-road24",
+      "speedfine-road25",
+      "speedfine-road29",
+      "speedfine-road30",
+      "speedfine-road39",
+      "speedfine-road40",
+      "speedfine-road49",
+      "speedfine-road50",
+      "speedfine-road51",
+      "speedfine-express1",
+      "speedfine-express14",
+      "speedfine-express15",
+      "speedfine-express19",
+      "speedfine-express20",
+      "speedfine-express24",
+      "speedfine-express25",
+      "speedfine-express29",
+      "speedfine-express30",
+      "speedfine-express34",
+      "speedfine-express35",
+      "speedfine-express39",
+      "speedfine-express40",
+      "speedfine-express49",
+      "speedfine-express50",
+      "speedfine-pair18",
+      "speedfine-pair25",
+      "speedfine-pair30",
+      "speedfine-pair40",
+      "speedfine-large",
+      "speedfine-moto",
+      "speedfine-light",
+      "speedfine-special",
+      "speedfine-both20",
+      "speedfine-both30",
+      "speedfine-both35",
+      "speedfine-both40",
+      "speedfine-both50"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road1",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road29",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road51",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express1",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express14",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express15",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express19",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express24",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express29",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express34",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 12,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair18",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair25",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-large",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-moto",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-light",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-special",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": 7
+          },
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": 13
+          },
+          {
+            "key": "expressPoints",
+            "expected": 12,
+            "actual": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "対象外を0円とする",
+    "before": "if (c?.yen) values[road + 'Yen'] = c.yen",
+    "after": "values[road + 'Yen'] = c?.yen ?? 0",
+    "caught": [
+      "speedfine-road30",
+      "speedfine-road39",
+      "speedfine-road40",
+      "speedfine-road49",
+      "speedfine-road50",
+      "speedfine-road51",
+      "speedfine-express40",
+      "speedfine-express49",
+      "speedfine-express50",
+      "speedfine-pair40",
+      "speedfine-bike30",
+      "speedfine-both30",
+      "speedfine-both35",
+      "speedfine-both40",
+      "speedfine-both50"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-road30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road39",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-road51",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express49",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-express50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-pair40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bike30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          },
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 0
+          },
+          {
+            "key": "expressYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "自転車に免許の点数0点を付ける",
+    "before": "if (p) values[road + 'Points'] = p.points",
+    "after": "values[road + 'Points'] = p?.points ?? 0",
+    "caught": [
+      "speedfine-bike",
+      "speedfine-bike30"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-bike",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bike30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "無効にした欄を保持できる",
+    "before": "if (stale) return invalid",
+    "after": "if (false && stale) return invalid",
+    "caught": [
+      "speedfine-stale-over",
+      "speedfine-stale-pair",
+      "speedfine-stale-zero",
+      "speedfine-stale-list",
+      "speedfine-stale-aged",
+      "speedfine-stale-road",
+      "speedfine-stale-mode"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-stale-over",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": null,
+            "actual": 20
+          },
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-stale-pair",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": null,
+            "actual": 20
+          },
+          {
+            "key": "streetYen",
+            "expected": null,
+            "actual": 15000
+          },
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "speedfine-stale-zero",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "speedfine-stale-list",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": null,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "speedfine-stale-aged",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-stale-road",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-stale-mode",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "道路が不明でも車種を要求",
+    "before": "f.paceRoad === 'other') hidden.push('paceCar')",
+    "after": "false) hidden.push('paceCar')",
+    "caught": [
+      "speedfine-zone",
+      "speedfine-stale-road"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-zone",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-stale-road",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "速度別一覧に固有の速度を要求",
+    "before": "const chart = f.paceMode === 'bands'",
+    "after": "const chart = false",
+    "caught": [
+      "speedfine-bands",
+      "speedfine-bandsfast",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-bands",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsfast",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "通常の表を使えない事情を計算済みにする",
+    "before": "if (advice) return review(advice)",
+    "after": "if (advice) return result('calculated','通常','',{})",
+    "caught": [
+      "speedfine-age",
+      "speedfine-alcohol",
+      "speedfine-licence",
+      "speedfine-injury",
+      "speedfine-combined",
+      "speedfine-unknown"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-age",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-alcohol",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-licence",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-injury",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-combined",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-unknown",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "車種が不明でも標準扱い",
+    "before": "if (!v || v === 'other')",
+    "after": "if (!v || v === 'other') return result('calculated','車種不明','',{});if (false)",
+    "caught": [
+      "speedfine-car"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-car",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "道路の比較で高速道路の結果を重複させる",
+    "before": "const a = readRow('street', km, v, step, values)",
+    "after": "const a = readRow('express', km, v, step, values)",
+    "caught": [
+      "speedfine-both20",
+      "speedfine-both30",
+      "speedfine-both35",
+      "speedfine-both40",
+      "speedfine-both50"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-both20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 15000,
+            "actual": null
+          },
+          {
+            "key": "streetPoints",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": 12,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "道路の比較で高速道路を落とす",
+    "before": "const b = readRow('express', km, v, step, values)",
+    "after": "const b = readRow('street', km, v, step, values)",
+    "caught": [
+      "speedfine-both20",
+      "speedfine-both30",
+      "speedfine-both35",
+      "speedfine-both40",
+      "speedfine-both50"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-both20",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 15000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both35",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 35000,
+            "actual": null
+          },
+          {
+            "key": "expressPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both40",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-both50",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressPoints",
+            "expected": 12,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "大型・二輪・自転車にも普通車の表を使う",
+    "before": "const row = speedRow(road, km, v)",
+    "after": "const row = speedRow(road, km, 'car')",
+    "caught": [
+      "speedfine-large",
+      "speedfine-moto",
+      "speedfine-light",
+      "speedfine-bike",
+      "speedfine-bike30",
+      "speedfine-special"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-large",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 20000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-moto",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressYen",
+            "expected": 30000,
+            "actual": 35000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-light",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 7000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bike",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 6000,
+            "actual": 9000
+          },
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bike30",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetPoints",
+            "expected": null,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "speedfine-special",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetYen",
+            "expected": 6000,
+            "actual": 9000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "一覧で対象外の超過幅を1km/h過小表示",
+    "before": "values[road + 'From'] = cutoff",
+    "after": "values[road + 'From'] = cutoff - 1",
+    "caught": [
+      "speedfine-bands",
+      "speedfine-bandsfast",
+      "speedfine-bandsboth"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-bands",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsfast",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 39
+          }
+        ]
+      },
+      {
+        "id": "speedfine-bandsboth",
+        "rule": "speedfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "streetFrom",
+            "expected": 30,
+            "actual": 29
+          },
+          {
+            "key": "expressFrom",
+            "expected": 40,
+            "actual": 39
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "超過幅不明でも数字を要求",
+    "before": "f.paceMode === 'other') return",
+    "after": "f.paceMode === 'never') return",
+    "caught": [
+      "speedfine-mode",
+      "speedfine-stale-mode"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-mode",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-stale-mode",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "事故や無免許の際も通常区分の入力を要求",
+    "before": "if (f.paceUse && f.paceUse !== 'plain')",
+    "after": "if (false)",
+    "caught": [
+      "speedfine-age",
+      "speedfine-alcohol",
+      "speedfine-licence",
+      "speedfine-injury",
+      "speedfine-combined",
+      "speedfine-unknown",
+      "speedfine-stale-aged"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-age",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-alcohol",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-licence",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-injury",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-combined",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-unknown",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "speedfine-stale-aged",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "超過なしでも道路と車種を必須にする",
+    "before": "if (excess !== undefined && excess <= 0)",
+    "after": "if (excess !== undefined && excess < 0)",
+    "caught": [
+      "speedfine-equal",
+      "speedfine-zero",
+      "speedfine-stale-zero"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-equal",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-zero",
+        "rule": "speedfine",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "speedfine-stale-zero",
+        "rule": "speedfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "velocity",
+    "title": "有料道路だけで高速区分を確認済みにする",
+    "before": "if (!r || r === 'other')",
+    "after": "if (!r || r === 'other')return result('calculated','不明','',{});if(false)",
+    "caught": [
+      "speedfine-zone"
+    ],
+    "differences": [
+      {
+        "id": "speedfine-zone",
+        "rule": "speedfine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
     "file": "spacing",
     "title": "同じ進路の直後と別の進路を入れ替える",
     "before": "return p === 'direct'",

@@ -1,5 +1,12 @@
 // Manually authored prototypes. Evaluation queries live separately in checks/questions.ts.
 export const vocabulary: Record<string, string[]> = {
+  speedfine: [
+    'スピード違反の反則金',
+    '速度超過の違反点数',
+    '最高速度を超えた反則金の額',
+    '高速道路で何キロオーバーしたときの点数',
+    '速度超過と罰金の関係',
+  ],
   followgap: [
     '前車と離れて走る義務',
     '走行中の前の車との距離を確保する',
