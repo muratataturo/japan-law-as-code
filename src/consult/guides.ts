@@ -432,7 +432,18 @@ export function guidesFor(text: string) {
   const jobAdvice = jobRequest(q).guides
   const portal = portalRequest(q)
   const times = workTimeRequest(q).guides
+  const lossContext =
+    [...life.hints.keys()].some((id) => id === 'nhiloss' || id === 'nhispan' || id === 'nhiincome') ||
+    [...life.guides].some((id) => id.startsWith('nhi-loss-'))
   const matched = guides.filter((g) => {
+    if (
+      lossContext &&
+      g.id === 'work-renewal' &&
+      !/更新|無期|予告|雇い?止め(?:は|が|を|の理由)|雇い?止め.{0,14}(?:不当|有効|無効|違法|断|撤回)|相談したい/.test(
+        q,
+      )
+    )
+      return false
     if ('international' in g) return international.has(g.id)
     if (
       g.id === 'renew-picture' &&

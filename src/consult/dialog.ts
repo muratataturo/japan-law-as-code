@@ -120,6 +120,8 @@ const priority: Record<string, string[]> = {
   jobcover: ['applicability'],
   jobmonth: ['applicability'],
   jobqual: ['applicability'],
+  nhiloss: ['lossPaper', 'lossAge', 'lossCode'],
+  nhiincome: ['lossBasis'],
   taitofee: ['feePeriod', 'feeUnit', 'feeBasis', 'feeHeadBand', 'feeMateBand', 'feeEarners'],
   taitopay: ['payScope'],
   nhimonths: ['chargeTown', 'chargeReason'],

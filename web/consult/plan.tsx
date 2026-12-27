@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { LossNotice } from './nhi-loss.tsx'
 import { InsurancePaths } from './life.tsx'
 import { LeaveDates, TopUp } from './parent-benefits.tsx'
 import { SchoolCalendar } from './school-calendar.tsx'
@@ -65,6 +66,8 @@ function peek(item: Part, plan: Plan) {
       action: '結果と根拠',
     }
   }
+  if (isComplete(item) && session.rule.id === 'nhispan' && decision.status === 'calculated')
+    return { title: '適用時の上限　' + decision.headline, text: decision.detail, action: '結果と根拠' }
   if (isComplete(item)) return { title: decision.headline, text: decision.detail, action: '結果と根拠' }
   if (stage === 'review')
     return { title: '読み取りを確認', text: 'この条件では個別の確認が必要です。', action: '条件を見る' }
@@ -197,6 +200,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <LossNotice plan={plan} />
       <TaxAgenda plan={plan} choose={choose} />
       {deadlines && <Deadlines rows={deadlines} choose={choose} />}
       {(focus || started) && (

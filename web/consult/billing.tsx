@@ -1,3 +1,5 @@
+import { LossResult, LossNext } from './nhi-loss.tsx'
+import { lossIds } from '../../src/router/nhi-loss.ts'
 import { TaitoResult } from './taito.tsx'
 import {
   ArrowRight,
@@ -162,10 +164,12 @@ function Notice({ decision: d }: Props) {
   )
 }
 export function showBilling(d: Decision) {
+  if (d.rule === 'nhiloss') return ['met', 'unmet', 'review'].includes(d.status)
   return billingIds.has(d.rule) && d.status === 'calculated'
 }
 export function BillingResult(props: Props) {
   if (!showBilling(props.decision)) return null
+  if (lossIds.has(props.decision.rule)) return <LossResult {...props} />
   if (props.decision.rule === 'taitofee' || props.decision.rule === 'taitopay')
     return <TaitoResult {...props} />
   return props.decision.rule === 'nhimonths' ? (
@@ -191,6 +195,8 @@ export function BillingNext({
   choose: (id: string) => void
   ask: (q: string) => void
 }) {
+  if (guides.length && guides.every((g) => g.id.startsWith('nhi-loss-')))
+    return <LossNext choose={choose} ask={ask} />
   if (guides.length === 1 && ['nhi-basis', 'nhi-taito'].includes(guides[0].id))
     return (
       <section className="visit-box nhi-box" aria-label="台東区の国保料を試算">

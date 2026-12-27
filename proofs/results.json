@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 926,
-  "rows": 3364685,
+  "theorems": 954,
+  "rows": 3389252,
   "counts": {
+    "nhiloss": 18720,
+    "nhispan": 1827,
+    "nhiincome": 4020,
     "taitofee": 35760,
     "taitopay": 40000,
     "nhimonths": 2880,
@@ -590,7 +593,10 @@
     "nhibalance": 79507,
     "nhibill": 36,
     "nhiexit": 2922,
+    "nhiincome": 4020,
+    "nhiloss": 18720,
     "nhimonths": 2880,
+    "nhispan": 1827,
     "nhistart": 2922,
     "nopark": 6005,
     "nostop": 8407,
@@ -738,6 +744,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "80c5104bfdac4d9668554f667a2bbdb284d9f6010b2424e9ef70da4072dfddaf",
-  "witnessHash": "99d098c7b5eb01fb36147e8dc6297f0aa85bedc9c40a43d391d5c60acef7762a"
+  "proofHash": "7aa2d7403848d140baf83f5ab0ee90f40f5da9553cac25d9fdba3b40ae9fbbf2",
+  "witnessHash": "3788de591d58397438ed2891e687a1bcd5939d718140dcfa3dca198743c7d52d"
 }

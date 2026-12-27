@@ -442,6 +442,18 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  nhiloss: {
+    lossPaper: '今回の離職について、手元にある書類はどれですか？',
+    lossAge: '離職した日の時点で何歳でしたか？',
+    lossCode: '受給資格者証か通知の「12. 離職理由」にある2桁は？',
+    lossCover: '軽減を調べたい時点で、どの健康保険に入っていますか？',
+  },
+  nhispan: { lossDay: '雇用保険の受給資格に対応する離職日はいつですか？' },
+  nhiincome: {
+    lossBasis: '手元で確認できる金額はどれですか？',
+    lossSalary: '対象者本人の前年の給与所得はいくらですか？',
+    lossWage: '本人の2025年の給与収入はいくらですか？',
+  },
   taitofee: {
     feePeriod: 'どこで、いつの国保料を調べますか？',
     feeUnit: '国保に入る世帯は何人ですか？',

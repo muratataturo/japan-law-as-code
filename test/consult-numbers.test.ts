@@ -77,6 +77,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       assert.ok(examples.length)
       for (const { value, label } of examples) {
         let prefix = days ? '週の' : ''
+        if (rule.id === 'nhiincome') context.lossBasis = key === 'lossWage' ? 'gross' : 'net'
         if (rule.id === 'fundsize' && key === 'capital') {
           prefix = '法人の'
           context.organization = 'corporation'
@@ -109,7 +110,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 344)
+  assert.equal(fields, 348)
   assert.ok(coverage >= 364)
 })
 

@@ -5778,4 +5778,161 @@ theorem taito_later_not_aggregate (m s c d : Nat) :
   unfold taitoLater
   omega
 
+-- National Health Insurance Order 29-7-2. Reason numbers are from the
+-- cited municipal tables, not the text of the Order. A number outside the
+-- documented lists goes to review (0), not a negative conclusion (3).
+def lossReasonClass (r : Nat) : Nat :=
+  if r = 11 ∨ r = 12 ∨ r = 21 ∨ r = 22 ∨ r = 31 ∨ r = 32 then 1
+  else if r = 23 ∨ r = 33 ∨ r = 34 then 2
+  else if r = 24 ∨ r = 25 ∨ r = 40 ∨ r = 45 ∨ r = 50 ∨ r = 55 then 3
+  else 0
+
+-- 0 regular, 1 awaiting evidence, 2 excluded certificates, 3 no right.
+-- cover 0 municipal, 1 employer, 2 returned after work, 3 other.
+-- Ages under 15 are out of calculation scope, not a statutory exclusion.
+def lossVerdict (p a r c : Nat) : Nat :=
+  if p = 1 then 0
+  else if p = 2 then 5
+  else if p = 3 then 6
+  else if p ≠ 0 ∨ a < 15 then 0
+  else if a ≥ 65 then 4
+  else if lossReasonClass r = 0 ∨ lossReasonClass r = 3 then lossReasonClass r
+  else if c = 1 then 7
+  else if c = 0 then lossReasonClass r
+  else 0
+
+theorem loss_specific_iff (r : Nat) :
+    lossReasonClass r = 1 ↔ (11 ≤ r ∧ r ≤ 12) ∨ (21 ≤ r ∧ r ≤ 22) ∨ (31 ≤ r ∧ r ≤ 32) := by
+  unfold lossReasonClass
+  repeat' split
+  all_goals omega
+
+theorem loss_justified_iff (r : Nat) :
+    lossReasonClass r = 2 ↔ r = 23 ∨ (33 ≤ r ∧ r ≤ 34) := by
+  unfold lossReasonClass
+  repeat' split
+  all_goals omega
+
+theorem loss_excluded_iff (r : Nat) :
+    lossReasonClass r = 3 ↔ r = 24 ∨ r = 25 ∨ r = 40 ∨ r = 45 ∨ r = 50 ∨ r = 55 := by
+  unfold lossReasonClass
+  repeat' split
+  all_goals omega
+
+theorem loss_waiting (a r c : Nat) : lossVerdict 1 a r c = 0 := by
+  simp [lossVerdict]
+
+theorem loss_paper_excluded (a r c : Nat) : lossVerdict 2 a r c = 5 := by
+  simp [lossVerdict]
+
+theorem loss_no_right (a r c : Nat) : lossVerdict 3 a r c = 6 := by
+  simp [lossVerdict]
+
+theorem loss_age_limit (a r c : Nat) (h : 65 ≤ a) : lossVerdict 0 a r c = 4 := by
+  simp [lossVerdict, h, show ¬a < 15 by omega]
+
+theorem loss_young_review (a r c : Nat) (h : a < 15) : lossVerdict 0 a r c = 0 := by
+  simp [lossVerdict, h]
+
+theorem loss_met_iff (p a r c : Nat) :
+    (lossVerdict p a r c = 1 ∨ lossVerdict p a r c = 2) ↔
+      p = 0 ∧ 15 ≤ a ∧ a < 65 ∧ (lossReasonClass r = 1 ∨ lossReasonClass r = 2) ∧ c = 0 := by
+  unfold lossVerdict
+  repeat' split
+  all_goals omega
+
+theorem loss_back_review (a r : Nat) (h : 15 ≤ a ∧ a < 65)
+    (k : lossReasonClass r = 1 ∨ lossReasonClass r = 2) : lossVerdict 0 a r 2 = 0 := by
+  unfold lossVerdict
+  repeat' split
+  all_goals omega
+
+theorem loss_employer (a r : Nat) (h : 15 ≤ a ∧ a < 65)
+    (k : lossReasonClass r = 1 ∨ lossReasonClass r = 2) : lossVerdict 0 a r 1 = 7 := by
+  unfold lossVerdict
+  repeat' split
+  all_goals omega
+
+-- Absolute month numbers, January = 0. For a valid day, its successor
+-- lies in the same month precisely before the final day.
+def lossStartMonth (idx d last : Nat) := idx + (if d = last then 1 else 0)
+def lossMonthCount (start : Nat) := 24 - ((start + 9) % 12)
+def lossExclusive (start : Nat) := start + lossMonthCount start
+
+theorem loss_last_day (i d : Nat) : lossStartMonth i d d = i + 1 := by
+  simp [lossStartMonth]
+
+theorem loss_before_last (i d m : Nat) (h : d < m) : lossStartMonth i d m = i := by
+  simp [lossStartMonth, Nat.ne_of_lt h]
+
+theorem loss_length_bounds (i : Nat) : 13 ≤ lossMonthCount i ∧ lossMonthCount i ≤ 24 := by
+  unfold lossMonthCount
+  omega
+
+theorem loss_full_only_april (i : Nat) : lossMonthCount i = 24 ↔ i % 12 = 3 := by
+  unfold lossMonthCount
+  omega
+
+theorem loss_short_only_march (i : Nat) : lossMonthCount i = 13 ↔ i % 12 = 2 := by
+  unfold lossMonthCount
+  omega
+
+theorem loss_cutoff_is_april (i : Nat) : lossExclusive i % 12 = 3 := by
+  unfold lossExclusive lossMonthCount
+  omega
+
+theorem loss_fiscal_anchor (y m : Nat) (h : m < 12) :
+    lossExclusive (12*y + 3 + m) = 12*(y+2) + 3 := by
+  unfold lossExclusive lossMonthCount
+  omega
+
+theorem loss_march_edge (y : Nat) :
+    lossExclusive (lossStartMonth (12*y+2) 31 31) =
+    lossExclusive (lossStartMonth (12*y+2) 30 31) + 12 := by
+  simp [lossStartMonth, lossExclusive, lossMonthCount]
+  omega
+
+theorem loss_not_extended (i : Nat) (h : i % 12 ≠ 2) :
+    lossExclusive (i+1) = lossExclusive i := by
+  unfold lossExclusive lossMonthCount
+  omega
+
+-- Amounts in sen. This does not determine how a municipality rounds the
+-- resulting premium. Other income is kept unchanged.
+def lossDeemedSen (salary : Nat) := (salary * 100) * 3 / 10
+
+theorem loss_ratio (s : Nat) : lossDeemedSen s = 30*s := by
+  unfold lossDeemedSen
+  omega
+
+theorem loss_nonwage_unchanged (s o : Nat) :
+    lossDeemedSen s + o*100 + s*70 = (s+o)*100 := by
+  rw [loss_ratio]
+  omega
+
+theorem loss_positive (s : Nat) : lossDeemedSen s = 0 ↔ s = 0 := by
+  rw [loss_ratio]
+  omega
+
+theorem loss_no_increase (s : Nat) : lossDeemedSen s ≤ s * 100 := by
+  rw [loss_ratio]
+  omega
+
+theorem loss_fractional (s : Nat) : lossDeemedSen s % 100 = 0 ↔ s % 10 = 0 := by
+  rw [loss_ratio]
+  omega
+
+theorem loss_injective (s t : Nat) : lossDeemedSen s = lossDeemedSen t ↔ s = t := by
+  rw [loss_ratio, loss_ratio]
+  omega
+
+theorem loss_gross_cut (g : Nat) :
+    lossDeemedSen (taitoIncome g) ≤ lossDeemedSen g := by
+  rw [loss_ratio,loss_ratio]
+  unfold taitoIncome
+  repeat' split
+  all_goals omega
+
+theorem loss_example_wage : lossDeemedSen (taitoIncome 3200000) = 64800000 := by decide
+
 end JapanLaw

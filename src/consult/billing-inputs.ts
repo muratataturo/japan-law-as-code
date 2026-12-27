@@ -1,3 +1,5 @@
+import { lossIds } from '../router/nhi-loss.ts'
+import { lossReplies, lossFacts } from './nhi-loss.ts'
 import { feeReplies, taitoFacts } from './taito-inputs.ts'
 import type { Facts } from '../engine.ts'
 import { billingIds } from '../router/billing.ts'
@@ -9,6 +11,7 @@ const monthReplies = Object.fromEntries(
   fiscalMonths.map((k) => [k, [premiumMonths[k], ...(k === 'apr' ? ['年度初め'] : [])]]),
 )
 export const billingReplies: Record<string, Record<string, string[]>> = {
+  ...lossReplies,
   ...feeReplies,
   'nhimonths.chargeTown': {
     koto: ['江東区', '東京都江東区'],
@@ -258,6 +261,7 @@ function amounts(q: string) {
 }
 export function billingFacts(id: string, s: string): Facts | undefined {
   if (!billingIds.has(id)) return
+  if (lossIds.has(id)) return lossFacts(id, s)
   if (id === 'taitofee' || id === 'taitopay') return taitoFacts(id, s)
   const raw = s.normalize('NFKC')
   const q = quantityWords(raw.replace(/\s/g, ''))

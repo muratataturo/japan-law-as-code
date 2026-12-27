@@ -1,4 +1,25 @@
 {
+  "lossKoto": {
+    "title": "江東区　離職による国保料の軽減・期間の2例と再加入",
+    "url": "https://www.city.koto.lg.jp/250100/hijihatu.html",
+    "sha256": "a26b5b6cebb27d2b2ce542fdb7c7cdb76992f7ae306357d76025e6563d86ebf7",
+    "bytes": 21214,
+    "checked": "2026-12-27"
+  },
+  "lossSeta": {
+    "title": "世田谷区　非自発的失業者の軽減・届出時期と申告",
+    "url": "https://www.city.setagaya.lg.jp/02060/online_tetsuzuki/10679.html",
+    "sha256": "a7e710896236a3c1a3cdee7aa4b7746d6de714b0b31524dc4073df5f935d7103",
+    "bytes": 27172,
+    "checked": "2026-12-27"
+  },
+  "lossCodes": {
+    "title": "厚生労働省　雇用保険受給資格者証の例と主な離職理由（PDF 5ページ）",
+    "url": "https://www.mhlw.go.jp/content/11601000/001005016.pdf#page=5",
+    "sha256": "572a788f0a8471ecc5b558e95c723cf768b58d393c239f5898de0731960fc8bb",
+    "bytes": 2926032,
+    "checked": "2026-12-27"
+  },
   "feeExample": {
     "title": "台東区　令和8年度の保険料の計算方法と3人世帯の具体例",
     "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605104825870.html",

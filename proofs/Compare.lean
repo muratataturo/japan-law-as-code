@@ -646,6 +646,25 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareLoss : IO Unit := do
+  for p in [:4] do
+    for a in [0,14,15,16,30,40,55,63,64,65,66,75,120] do
+      for r in [10:100] do
+        for c in [:4] do
+          emit "nhiloss" [p,a,r,c,lossVerdict p a r c]
+  for y in [2024:2029] do
+    for m in [1:13] do
+      let last := familyLastDay y m
+      for d in [1:last+1] do
+        let start := lossStartMonth (y*12+m-1) d last
+        emit "nhispan" [y,m,d,start,lossMonthCount start,lossExclusive start]
+  for k in [:2] do
+    for n in [0,645000,650990,1000000,1899990,3599990,6599990,8499990,10000000,49999990] do
+      for inc in [:201] do
+        let amount := n+inc
+        let salary := if k = 0 then amount else taitoIncome amount
+        emit "nhiincome" [k,amount,bit (k == 1 && 8500000 < amount),salary,lossDeemedSen salary]
+
 def compareTaito : IO Unit := do
   let gross := [0,1,550000,550001,650999,651000,1080000,1180000,1650000,1899999,1900000,1903999,1904000,2500000,3599999,3600000,4230000,6599999,6600000,6600001,8499999,8500000,8500001,25950000,25950001,26450000,26450001,26950000,26950001,50000000,330000000]
   let net := [0,429999,430000,430001,530000,530001,739999,740000,740001,1000000,1000001,1050000,1050001,1570000,1570001,24000000,24000001,24500000,24500001,25000000,25000001,48050000,330000000]
@@ -848,6 +867,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareLoss
   compareTaito
   compareBilling
   compareExchange
