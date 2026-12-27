@@ -1664,6 +1664,51 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'nhimonths': {
+      equal(raw.length, 8)
+      const months = 'apr may jun jul aug sep oct nov dec jan feb mar'.split(' ')
+      // Exercise all fiscal month pairs, including a switch earlier in the
+      // same fiscal year. The expected status below includes invalid.
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const d = evaluate(kind, {
+        chargeTown: ['koto', 'seta', 'taito', 'nara', 'other'][x],
+        chargeReason: ['employed', 'senior', 'full', 'other'][y],
+        chargeStart: months[z],
+        chargeStop: months[u],
+      })
+      const [count, first, last] = raw.slice(5).map(Number)
+      equal(d.status, ['calculated', 'invalid', 'review'][v])
+      equal(d.values.chargedMonths, v === 0 ? count : undefined)
+      equal(d.values.firstMonth, v === 0 && count ? first : undefined)
+      equal(d.values.lastMonth, v === 0 && count ? last : undefined)
+      break
+    }
+    case 'nhibill': {
+      equal(raw.length, 5)
+      const d = decide(kind, {
+        noticeFor: ['job', 'nara', 'senior', 'other'][x],
+        filedExit: ['done', 'pending', 'unknown'][y],
+        familyNhi: ['none', 'remain', 'unknown'][z],
+      })
+      equal(d.status, u === 0 ? 'review' : 'calculated')
+      equal(d.values.action, [undefined, 'fileExit', 'naraOctober', 'household', 'reconcile'][u])
+      equal(d.values.filingNeeded, u === 1 || u === 2 ? v : undefined)
+      equal(d.values.lastMonth, u === 2 ? 9 : undefined)
+      equal(d.values.transition, u >= 3 ? (x === 2 ? 'senior' : 'job') : undefined)
+      break
+    }
+    case 'nhibalance': {
+      equal(raw.length, 8)
+      const d = decide(kind, { balanceScope: 'koto', adjustedFee: x, receivedFee: y, oldDebt: z })
+      equal(d.status, 'calculated')
+      equal(d.values.owing, u)
+      equal(d.values.excess, v)
+      const [applied, refund, remaining] = raw.slice(5).map(Number)
+      equal(d.values.applied, v ? applied : undefined)
+      equal(d.values.refund, v ? refund : undefined)
+      equal(d.values.remaining, v ? remaining : undefined)
+      break
+    }
     case 'swapstay': {
       equal(raw.length, 5)
       const d = decide(kind, {
@@ -3549,6 +3594,9 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.nhimonths, 5 * 4 * 12 * 12)
+  assert.equal(counts.nhibill, 4 * 3 * 3)
+  assert.equal(counts.nhibalance, 43 ** 3)
   assert.equal(counts.swapstay, 3 * 40001 + (7 * 4 - 3) * 3)
   assert.equal(counts.swapcheck, 38 * 5)
   assert.equal(counts.swapmarks, 51 * 101 + 51 + 101)

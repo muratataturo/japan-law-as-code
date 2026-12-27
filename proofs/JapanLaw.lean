@@ -5433,4 +5433,166 @@ theorem swap_remaining (a b : Nat) (ha : a ≤ 45) (hb : b ≤ 70) :
   simp only [swapGaps]
   omega
 
+-- Months are indexed 0 (April) through 11 (March). The stop is
+-- exclusive, with 12 denoting continued coverage through year end.
+-- The caller checks municipality, cause of change and a <= b.
+def nhiSpan (a b : Nat) := b - a
+
+def nhiIn (a b m : Nat) : Prop := a ≤ m ∧ m < b
+
+theorem nhi_span_bound (a b : Nat) (h : b ≤ 12) : nhiSpan a b ≤ 12 := by
+  unfold nhiSpan
+  omega
+
+theorem nhi_span_zero (a b : Nat) (h : a ≤ b) : nhiSpan a b = 0 ↔ a = b := by
+  unfold nhiSpan
+  omega
+
+theorem nhi_span_whole (a b : Nat) (h : b ≤ 12) :
+    nhiSpan a b = 12 ↔ a = 0 ∧ b = 12 := by
+  unfold nhiSpan
+  omega
+
+theorem nhi_no_switch_month (a b : Nat) : ¬ nhiIn a b b := by
+  unfold nhiIn
+  omega
+
+theorem nhi_first_month (a b : Nat) (h : a < b) : nhiIn a b a := by
+  unfold nhiIn
+  omega
+
+theorem nhi_previous_month (a b : Nat) (h : a < b) : nhiIn a b (b - 1) := by
+  unfold nhiIn
+  omega
+
+theorem nhi_only_eligible_months (a b m : Nat) :
+    nhiIn a b m ↔ a ≤ m ∧ m - a < nhiSpan a b := by
+  unfold nhiIn nhiSpan
+  omega
+
+theorem nhi_span_cut (a b c : Nat) (h : a ≤ b) (k : b ≤ c) :
+    nhiSpan a b + nhiSpan b c = nhiSpan a c := by
+  unfold nhiSpan
+  omega
+
+theorem nhi_partition (a b c m : Nat) (h : a ≤ b) (k : b ≤ c) :
+    (nhiIn a b m ∨ nhiIn b c m) ↔ nhiIn a c m := by
+  unfold nhiIn
+  omega
+
+theorem nhi_span_delay (a b : Nat) (h : a ≤ b) :
+    nhiSpan a (b+1) = nhiSpan a b + 1 := by
+  unfold nhiSpan
+  omega
+
+-- Notice: 0 job, 1 Nara's October example, 2 age 75, 3 unknown.
+-- Filing: 0 submitted, 1 pending, 2 unknown. Family: 0 none, 1 remain, 2 unknown.
+-- Next action: 0 ask issuer, 1 file exit, 2 local example, 3 family, 4 reconciliation.
+def nhiNotice (n d m : Nat) : Nat :=
+  if n = 3 ∨ (n ≠ 2 ∧ d = 2) then 0
+  else if n = 1 then 2
+  else if n = 0 ∧ d = 1 then 1
+  else if m = 2 then 0
+  else if m = 1 then 3
+  else 4
+
+theorem nhi_unknown_issuer (d m : Nat) : nhiNotice 3 d m = 0 := by
+  simp [nhiNotice]
+
+theorem nhi_local_october (n d m : Nat) :
+    nhiNotice n d m = 2 ↔ n = 1 ∧ d ≠ 2 := by
+  unfold nhiNotice
+  repeat' split
+  all_goals omega
+
+theorem nhi_job_pending (n d m : Nat) :
+    nhiNotice n d m = 1 ↔ n = 0 ∧ d = 1 := by
+  unfold nhiNotice
+  repeat' split
+  all_goals omega
+
+theorem nhi_senior_filing_irrelevant (m d e : Nat) :
+    nhiNotice 2 d m = nhiNotice 2 e m := by
+  simp [nhiNotice]
+
+theorem nhi_household (n d m : Nat) (h : n = 2 ∨ (n = 0 ∧ d = 0)) :
+    nhiNotice n d m = 3 ↔ m = 1 := by
+  unfold nhiNotice
+  repeat' split
+  all_goals omega
+
+theorem nhi_reconcile (n d m : Nat) (h : n = 2 ∨ (n = 0 ∧ d = 0)) (valid : m < 3) :
+    nhiNotice n d m = 4 ↔ m = 0 := by
+  unfold nhiNotice
+  repeat' split
+  all_goals omega
+
+theorem nhi_unknown_household (n d : Nat) (h : n = 2 ∨ (n = 0 ∧ d = 0)) :
+    nhiNotice n d 2 = 0 := by
+  unfold nhiNotice
+  repeat' split
+  all_goals omega
+
+-- Abstract settlement, before any prior allocation. 'debt' is a different,
+-- already due amount that the collecting office can use for allocation.
+def nhiExcess (annual paid : Nat) := paid - annual
+def nhiOwing (annual paid : Nat) := annual - paid
+def nhiOffset (annual paid debt : Nat) := min debt (nhiExcess annual paid)
+def nhiReturn (annual paid debt : Nat) := paid - (annual + debt)
+def nhiRemaining (annual paid debt : Nat) := debt - nhiExcess annual paid
+
+theorem nhi_accounting (a p : Nat) :
+    a + nhiExcess a p = p + nhiOwing a p := by
+  unfold nhiExcess nhiOwing
+  omega
+
+theorem nhi_not_both (a p : Nat) :
+    nhiExcess a p = 0 ∨ nhiOwing a p = 0 := by
+  unfold nhiExcess nhiOwing
+  omega
+
+theorem nhi_offset_bounds (a p d : Nat) :
+    nhiOffset a p d ≤ d ∧ nhiOffset a p d ≤ nhiExcess a p := by
+  unfold nhiOffset
+  omega
+
+theorem nhi_full_excess (a p d : Nat) :
+    nhiOffset a p d + nhiReturn a p d = nhiExcess a p := by
+  unfold nhiOffset nhiReturn nhiExcess
+  omega
+
+theorem nhi_full_debt (a p d : Nat) :
+    nhiOffset a p d + nhiRemaining a p d = d := by
+  unfold nhiOffset nhiRemaining nhiExcess
+  omega
+
+theorem nhi_after_allocation (a p d : Nat) :
+    nhiReturn a p d = 0 ∨ nhiRemaining a p d = 0 := by
+  unfold nhiReturn nhiRemaining nhiExcess
+  omega
+
+theorem nhi_return_condition (a p d : Nat) :
+    0 < nhiReturn a p d ↔ a + d < p := by
+  unfold nhiReturn
+  omega
+
+theorem nhi_short_payment (a p d : Nat) (h : p ≤ a) :
+    nhiOffset a p d = 0 ∧ nhiReturn a p d = 0 := by
+  unfold nhiOffset nhiExcess nhiReturn
+  omega
+
+theorem nhi_no_other_debt (a p : Nat) :
+    nhiReturn a p 0 = nhiExcess a p := by
+  simp [nhiReturn, nhiExcess]
+
+theorem nhi_change_due (a p d e : Nat) (h : d ≤ e) :
+    nhiReturn a p e ≤ nhiReturn a p d ∧ nhiOffset a p d ≤ nhiOffset a p e := by
+  unfold nhiOffset nhiExcess nhiReturn
+  omega
+
+theorem nhi_change_paid (a p q d : Nat) (h : p ≤ q) :
+    nhiReturn a p d ≤ nhiReturn a q d ∧ nhiRemaining a q d ≤ nhiRemaining a p d := by
+  unfold nhiReturn nhiRemaining nhiExcess
+  omega
+
 end JapanLaw

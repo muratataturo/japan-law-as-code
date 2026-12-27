@@ -1,5 +1,2909 @@
 [
   {
+    "file": "billing",
+    "title": "対象外にも対象月の入力を要求",
+    "before": "if (t === 'other') return ['chargeStart'",
+    "after": "if (false) return ['chargeStart'",
+    "caught": [
+      "nhimonths-unknown"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-unknown",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "切替先が不明でも開始月を質問",
+    "before": "if (r === 'other' || (r === 'senior'",
+    "after": "if (false || (r === 'senior'",
+    "caught": [
+      "nhimonths-cause"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-cause",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "未検証の自治体でも75歳の切替月を尋ねる",
+    "before": "t === 'seta' || t === 'taito'",
+    "after": "t === 'taito'",
+    "caught": [
+      "nhimonths-unverified"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-unverified",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "3月末まで継続する人にも切替月を要求",
+    "before": "r === 'full' ? ['chargeStop'] : []",
+    "after": "false ? ['chargeStop'] : []",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-seta-nine",
+      "nhimonths-koto-end",
+      "nhimonths-nara-may",
+      "nhimonths-mar"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "firstMonth",
+            "expected": 10,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": null
+          },
+          {
+            "key": "firstMonth",
+            "expected": 7,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-end",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": null
+          },
+          {
+            "key": "firstMonth",
+            "expected": 5,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "firstMonth",
+            "expected": 3,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "年度末の3月を算入しない",
+    "before": "r === 'full' ? 12",
+    "after": "r === 'full' ? 11",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-seta-nine",
+      "nhimonths-koto-end",
+      "nhimonths-nara-may",
+      "nhimonths-mar"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": 5
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": 8
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-end",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 12,
+            "actual": 11
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": 10
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "firstMonth",
+            "expected": 3,
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "同月の加入と切替えを拒否",
+    "before": "if (stop < first)",
+    "after": "if (stop <= first)",
+    "caught": [
+      "nhimonths-koto-april",
+      "nhimonths-same"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-april",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-same",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "年度内の逆順を受理",
+    "before": "if (stop < first)",
+    "after": "if (false)",
+    "caught": [
+      "nhimonths-reverse",
+      "nhimonths-next"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-reverse",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "nhimonths-next",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "切替月も数える",
+    "before": "const count = stop - first",
+    "after": "const count = stop - first + 1",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-koto-april",
+      "nhimonths-seta-week",
+      "nhimonths-seta-nine",
+      "nhimonths-koto-end",
+      "nhimonths-koto-march",
+      "nhimonths-nara-may",
+      "nhimonths-nara-sep",
+      "nhimonths-nara-oct",
+      "nhimonths-nara-75",
+      "nhimonths-koto-75",
+      "nhimonths-taito-year",
+      "nhimonths-mar",
+      "nhimonths-same",
+      "nhimonths-cross"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-april",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-week",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-end",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 12,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-march",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-sep",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 5,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-oct",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-taito-year",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-same",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-cross",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "すべて4月加入として計算",
+    "before": "const first = fiscalMonths.indexOf(a!)",
+    "after": "const first = 0",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-seta-week",
+      "nhimonths-seta-nine",
+      "nhimonths-nara-may",
+      "nhimonths-koto-75",
+      "nhimonths-taito-year",
+      "nhimonths-mar",
+      "nhimonths-same",
+      "nhimonths-cross",
+      "nhimonths-reverse",
+      "nhimonths-next"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": 12
+          },
+          {
+            "key": "firstMonth",
+            "expected": 10,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-week",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 4
+          },
+          {
+            "key": "firstMonth",
+            "expected": 7,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": 12
+          },
+          {
+            "key": "firstMonth",
+            "expected": 7,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": 12
+          },
+          {
+            "key": "firstMonth",
+            "expected": 5,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 4,
+            "actual": 6
+          },
+          {
+            "key": "firstMonth",
+            "expected": 6,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-taito-year",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 3,
+            "actual": 11
+          },
+          {
+            "key": "firstMonth",
+            "expected": 12,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 12
+          },
+          {
+            "key": "firstMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-same",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-cross",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 2,
+            "actual": 11
+          },
+          {
+            "key": "firstMonth",
+            "expected": 1,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-reverse",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "nhimonths-next",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "職場の保険の取得月を1月遅らせる",
+    "before": "fiscalMonths.indexOf(b!)",
+    "after": "fiscalMonths.indexOf(b!) + 1",
+    "caught": [
+      "nhimonths-koto-april",
+      "nhimonths-seta-week",
+      "nhimonths-koto-march",
+      "nhimonths-nara-sep",
+      "nhimonths-nara-oct",
+      "nhimonths-nara-75",
+      "nhimonths-koto-75",
+      "nhimonths-taito-year",
+      "nhimonths-same",
+      "nhimonths-cross",
+      "nhimonths-reverse"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-april",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-week",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "lastMonth",
+            "expected": 7,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-march",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 11,
+            "actual": 12
+          },
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-sep",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 5,
+            "actual": 6
+          },
+          {
+            "key": "lastMonth",
+            "expected": 8,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-oct",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 6,
+            "actual": 7
+          },
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 9,
+            "actual": 10
+          },
+          {
+            "key": "lastMonth",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 4,
+            "actual": 5
+          },
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-taito-year",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 3,
+            "actual": 4
+          },
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-same",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-cross",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chargedMonths",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-reverse",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "初月表示を1か月遅らせる",
+    "before": "first + 3",
+    "after": "first + 4",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-seta-week",
+      "nhimonths-seta-nine",
+      "nhimonths-koto-end",
+      "nhimonths-koto-march",
+      "nhimonths-nara-may",
+      "nhimonths-nara-sep",
+      "nhimonths-nara-oct",
+      "nhimonths-nara-75",
+      "nhimonths-koto-75",
+      "nhimonths-taito-year",
+      "nhimonths-mar",
+      "nhimonths-cross"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 10,
+            "actual": 11
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-week",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 7,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 7,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-end",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-march",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 5,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-sep",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-oct",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 6,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-taito-year",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-cross",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstMonth",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "切替月を最終月として表示",
+    "before": "stop + 2",
+    "after": "stop + 3",
+    "caught": [
+      "nhimonths-koto-retire",
+      "nhimonths-seta-week",
+      "nhimonths-seta-nine",
+      "nhimonths-koto-end",
+      "nhimonths-koto-march",
+      "nhimonths-nara-may",
+      "nhimonths-nara-sep",
+      "nhimonths-nara-oct",
+      "nhimonths-nara-75",
+      "nhimonths-koto-75",
+      "nhimonths-taito-year",
+      "nhimonths-mar",
+      "nhimonths-cross"
+    ],
+    "differences": [
+      {
+        "id": "nhimonths-koto-retire",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-week",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 7,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-seta-nine",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-end",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-march",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-may",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-sep",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 8,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-oct",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-nara-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-koto-75",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-taito-year",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-mar",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "nhimonths-cross",
+        "rule": "nhimonths",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "通知の種類が不明でも届出済みか質問",
+    "before": "if (k === 'other') return ['filedExit'",
+    "after": "if (false) return ['filedExit'",
+    "caught": [
+      "nhibill-unknown"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-unknown",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "75歳の切替えで勤務先への加入の脱退届を要求",
+    "before": "if (k === 'senior') return ['filedExit']",
+    "after": "if (false) return ['filedExit']",
+    "caught": [
+      "nhibill-senior",
+      "nhibill-two",
+      "nhibill-after"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-senior",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "household",
+            "actual": null
+          },
+          {
+            "key": "transition",
+            "expected": "senior",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibill-two",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "reconcile",
+            "actual": null
+          },
+          {
+            "key": "transition",
+            "expected": "senior",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibill-after",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "奈良市の納期の例でも世帯員欄を要求",
+    "before": "k === 'nara' || (d && d !== 'done')",
+    "after": "d && d !== 'done'",
+    "caught": [
+      "nhibill-nara"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-nara",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "naraOctober",
+            "actual": null
+          },
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": null
+          },
+          {
+            "key": "filingNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "国保の手続未提出でも世帯員を先に尋ねる",
+    "before": "(d && d !== 'done')",
+    "after": "false",
+    "caught": [
+      "nhibill-pending",
+      "nhibill-lost"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-pending",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "fileExit",
+            "actual": null
+          },
+          {
+            "key": "filingNeeded",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibill-lost",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "届出不明でも処理済みとする",
+    "before": "if (d === 'unknown')",
+    "after": "if (false)",
+    "caught": [
+      "nhibill-lost",
+      "nhibill-unconfirmed"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-lost",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "nhibill-unconfirmed",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "奈良市の納期の例を取り違える",
+    "before": "if (k === 'nara') {",
+    "after": "if (false) {",
+    "caught": [
+      "nhibill-nara",
+      "nhibill-still"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-nara",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "naraOctober",
+            "actual": "reconcile"
+          },
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": null
+          },
+          {
+            "key": "filingNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibill-still",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "naraOctober",
+            "actual": "fileExit"
+          },
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "10月末の納期限を対象月と混同",
+    "before": "lastMonth: 9",
+    "after": "lastMonth: 10",
+    "caught": [
+      "nhibill-nara",
+      "nhibill-still"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-nara",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "nhibill-still",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastMonth",
+            "expected": 9,
+            "actual": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "未提出の脱退届を無視",
+    "before": "filingNeeded: Number(d === 'pending')",
+    "after": "filingNeeded: 0",
+    "caught": [
+      "nhibill-still"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-still",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "filingNeeded",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "届出前に精算案内を優先",
+    "before": "if (d === 'pending')",
+    "after": "if (false)",
+    "caught": [
+      "nhibill-pending"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-pending",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "fileExit",
+            "actual": "reconcile"
+          },
+          {
+            "key": "filingNeeded",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "世帯内の加入者が不明でも判断",
+    "before": "if (m === 'unknown')",
+    "after": "if (false)",
+    "caught": [
+      "nhibill-others",
+      "nhibill-after"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-others",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "nhibill-after",
+        "rule": "nhibill",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "同世帯に残る加入者の有無を逆に扱う",
+    "before": "const family = m === 'remain'",
+    "after": "const family = m !== 'remain'",
+    "caught": [
+      "nhibill-head",
+      "nhibill-left",
+      "nhibill-senior",
+      "nhibill-two"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-head",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "household",
+            "actual": "reconcile"
+          }
+        ]
+      },
+      {
+        "id": "nhibill-left",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "reconcile",
+            "actual": "household"
+          }
+        ]
+      },
+      {
+        "id": "nhibill-senior",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "household",
+            "actual": "reconcile"
+          }
+        ]
+      },
+      {
+        "id": "nhibill-two",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "reconcile",
+            "actual": "household"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "後期高齢者医療への移行を職場加入に置換",
+    "before": "transition: k!",
+    "after": "transition: 'job'",
+    "caught": [
+      "nhibill-senior",
+      "nhibill-two"
+    ],
+    "differences": [
+      {
+        "id": "nhibill-senior",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "transition",
+            "expected": "senior",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "nhibill-two",
+        "rule": "nhibill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "transition",
+            "expected": "senior",
+            "actual": "job"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "精算後にも変更前の年額や納付額を要求",
+    "before": "if (s === 'other') return ['adjustedFee'",
+    "after": "if (false) return ['adjustedFee'",
+    "caught": [
+      "nhibalance-before"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-before",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "差額0円でも別の未納を聞く",
+    "before": "p <= a ? ['oldDebt']",
+    "after": "p < a ? ['oldDebt']",
+    "caught": [
+      "nhibalance-equal",
+      "nhibalance-nil"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-equal",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-nil",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "他の自治体に江東区の取扱いを拡張",
+    "before": "if (s !== 'koto')",
+    "after": "if (false)",
+    "caught": [
+      "nhibalance-before"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-before",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "納めすぎの向きを逆転",
+    "before": "Math.max(paid - annual, 0)",
+    "after": "Math.max(annual - paid, 0)",
+    "caught": [
+      "nhibalance-koto",
+      "nhibalance-all",
+      "nhibalance-less",
+      "nhibalance-more",
+      "nhibalance-no-arrears",
+      "nhibalance-partial",
+      "nhibalance-yen",
+      "nhibalance-minus",
+      "nhibalance-max"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-koto",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 20000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 15000,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-all",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 30000,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 30000,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-more",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 30000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 29999,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-no-arrears",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 20000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 20000,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-partial",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-yen",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-minus",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-max",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 10000000,
+            "actual": 0
+          },
+          {
+            "key": "applied",
+            "expected": 10000000,
+            "actual": null
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "未納付の差額を過納に置換",
+    "before": "Math.max(annual - paid, 0)",
+    "after": "Math.max(paid - annual, 0)",
+    "caught": [
+      "nhibalance-koto",
+      "nhibalance-all",
+      "nhibalance-less",
+      "nhibalance-more",
+      "nhibalance-no-arrears",
+      "nhibalance-partial",
+      "nhibalance-yen",
+      "nhibalance-minus",
+      "nhibalance-max"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-koto",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-all",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-more",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-no-arrears",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-partial",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 10000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-yen",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-minus",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-max",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "owing",
+            "expected": 0,
+            "actual": 10000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "未納額と過納額の大きい方を充当",
+    "before": "Math.min(excess, d!)",
+    "after": "Math.max(excess, d!)",
+    "caught": [
+      "nhibalance-koto",
+      "nhibalance-less",
+      "nhibalance-more",
+      "nhibalance-no-arrears",
+      "nhibalance-yen"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-koto",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 5000,
+            "actual": 20000
+          },
+          {
+            "key": "refund",
+            "expected": 15000,
+            "actual": 0
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": -15000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 30000,
+            "actual": 30001
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": -1
+          },
+          {
+            "key": "remaining",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-more",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 29999,
+            "actual": 30000
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": -1
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-no-arrears",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 0,
+            "actual": 20000
+          },
+          {
+            "key": "refund",
+            "expected": 20000,
+            "actual": 0
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": -20000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-yen",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "未納への充当を無視",
+    "before": "Math.min(excess, d!)",
+    "after": "0",
+    "caught": [
+      "nhibalance-koto",
+      "nhibalance-all",
+      "nhibalance-less",
+      "nhibalance-more",
+      "nhibalance-max"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-koto",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 5000,
+            "actual": 0
+          },
+          {
+            "key": "refund",
+            "expected": 15000,
+            "actual": 20000
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": 5000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-all",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 30000,
+            "actual": 0
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 30000
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 30000,
+            "actual": 0
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 30000
+          },
+          {
+            "key": "remaining",
+            "expected": 1,
+            "actual": 30001
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-more",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 29999,
+            "actual": 0
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 30000
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": 29999
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-max",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applied",
+            "expected": 10000000,
+            "actual": 0
+          },
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 10000000
+          },
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": 10000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "充当後に過納全額を返す",
+    "before": "refund = excess - applied",
+    "after": "refund = excess",
+    "caught": [
+      "nhibalance-koto",
+      "nhibalance-all",
+      "nhibalance-less",
+      "nhibalance-more",
+      "nhibalance-max"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-koto",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 15000,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-all",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-more",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "nhibalance-max",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 0,
+            "actual": 10000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "billing",
+    "title": "充当後の未納を常に0円とする",
+    "before": "remaining = d! - applied",
+    "after": "remaining = 0",
+    "caught": [
+      "nhibalance-less"
+    ],
+    "differences": [
+      {
+        "id": "nhibalance-less",
+        "rule": "nhibalance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "exchange",
     "title": "有効な本免許でも以降の質問を省略",
     "before": "p !== 'domestic' && ",

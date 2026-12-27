@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　369ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　372ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3758 件のうち、出典付きは 915 件です。公的設例 66 件、公的資料を基に設定した例 794 件、公表事例を再構成した例 55 件に分かれます。残り 2843 件は独自に作成しました。出典と補足資料は計 419 点です。
-- 収録した 2733 項のうち 1199 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,316,030 件には、項目の欠落 29,773 件、入力エラー 339,530 件、個別確認 450,004 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 870 件です。TypeScript との比較は 3,206,502 行、延べ 3,447,785 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 858 種類中 858 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3824 件のうち、出典付きは 937 件です。公的設例 70 件、公的資料を基に設定した例 812 件、公表事例を再構成した例 55 件に分かれます。残り 2887 件は独自に作成しました。出典と補足資料は計 426 点です。
+- 収録した 2751 項のうち 1206 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 12,498,010 件には、項目の欠落 31,300 件、入力エラー 358,329 件、個別確認 451,595 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 898 件です。TypeScript との比較は 3,288,925 行、延べ 3,530,208 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 891 種類中 891 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -401,6 +401,9 @@
 | [資格喪失日からの国保加入](https://muratataturo.github.io/japan-law-as-code/#rule/nhistart) | [国民健康保険法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.7.1) | [1 / 10](#nhistart) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhistart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhistart) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhistart) |
 | [就職時に国保で受診できる最終日](https://muratataturo.github.io/japan-law-as-code/#rule/nhiexit) | [国民健康保険法第56条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.56.1) | [1 / 9](#nhiexit) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhiexit) |
 | [任意継続の最終日と資格喪失日](https://muratataturo.github.io/japan-law-as-code/#rule/volend) | [健康保険法第38条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.38.1) | [2 / 15](#volend) | [95,383](https://muratataturo.github.io/japan-law-as-code/#results/rule/volend) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/volend) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/volend) |
+| [国保の保険料がかかる月数](https://muratataturo.github.io/japan-law-as-code/#rule/nhimonths) | [国民健康保険法第81条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.81.1) | [12 / 26](#nhimonths) | [3,133](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhimonths) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhimonths) | [10](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhimonths) |
+| [国保を抜けた後の請求と家族分](https://muratataturo.github.io/japan-law-as-code/#rule/nhibill) | [国民健康保険法第76条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.76.1) | [7 / 19](#nhibill) | [74](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhibill) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhibill) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhibill) |
+| [国保料の精算と未納への充当](https://muratataturo.github.io/japan-law-as-code/#rule/nhibalance) | [国民健康保険法第110条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.110.1) | [3 / 21](#nhibalance) | [178,773](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhibalance) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhibalance) | [11](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhibalance) |
 | [健康保険の標準報酬月額](https://muratataturo.github.io/japan-law-as-code/#rule/standardpay) | [健康保険法第40条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.40.1) | [1 / 8](#standardpay) | [260](https://muratataturo.github.io/japan-law-as-code/#results/rule/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standardpay) |
 | [傷病手当金の待期と金額](https://muratataturo.github.io/japan-law-as-code/#rule/sick) | [健康保険法第99条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.99.1) | [1 / 8](#sick) | [31,585](https://muratataturo.github.io/japan-law-as-code/#results/rule/sick) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sick) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sick) |
 | [出産手当金の期間と金額](https://muratataturo.github.io/japan-law-as-code/#rule/maternity) | [健康保険法第102条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.102.1) | [1 / 7](#maternity) | [8,178](https://muratataturo.github.io/japan-law-as-code/#results/rule/maternity) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/maternity) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/maternity) |
@@ -2090,6 +2093,42 @@
 - 生成方法　取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/1)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/20)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/21)
 - Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3203)
+
+### nhimonths
+
+**国保の保険料がかかる月数**　[実装](../src/rules/billing.ts#L59)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.81.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+江東区・世田谷区・台東区・奈良市の国民健康保険料。4月から翌3月のうち、同じ自治体で1人が続けて加入した期間を扱います。保険料の額や納付回数は別に確認します。
+
+- 公開ログ 26件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhimonths-koto-retire)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhimonths-missing-place)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhimonths-reverse)
+- 出典付きの例　[江東区の例3　10月14日退職、12月25日届出で6か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhimonths-koto-retire)　[参照資料](https://www.city.koto.lg.jp/250102/fukushi/kokumin/hokenryo/81679.html)
+- 生成方法　4月始まりの12か月を列挙。加入以後、切替前の各月をひとつずつ拾い、転居・不明や未確認の地域を区別
+- 各区分の件数と先頭の入力　[計算結果 1,092](https://muratataturo.github.io/japan-law-as-code/#probe/nhimonths/1)　[個別確認 1,560](https://muratataturo.github.io/japan-law-as-code/#probe/nhimonths/469)　[情報不足 76](https://muratataturo.github.io/japan-law-as-code/#probe/nhimonths/13)　[入力エラー 405](https://muratataturo.github.io/japan-law-as-code/#probe/nhimonths/14)
+- Lean 照合 2,880 回　[nhi_span_bound](../proofs/JapanLaw.lean#L5443)　[nhi_span_zero](../proofs/JapanLaw.lean#L5447)　[nhi_span_whole](../proofs/JapanLaw.lean#L5451)　[nhi_no_switch_month](../proofs/JapanLaw.lean#L5456)　[nhi_first_month](../proofs/JapanLaw.lean#L5460)　[nhi_previous_month](../proofs/JapanLaw.lean#L5464)　[nhi_only_eligible_months](../proofs/JapanLaw.lean#L5468)　[nhi_span_cut](../proofs/JapanLaw.lean#L5473)　[nhi_partition](../proofs/JapanLaw.lean#L5478)　[nhi_span_delay](../proofs/JapanLaw.lean#L5483)
+
+### nhibill
+
+**国保を抜けた後の請求と家族分**　[実装](../src/rules/billing.ts#L166)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.76.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+市町村の国民健康保険料の通知が世帯主宛に来た例。請求の理由の候補を整理します。国保税や給与天引きの保険料は対象外です。個別の支払額や請求の正否は通知元に確認してください。
+
+- 公開ログ 19件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibill-nara)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibill-need-notice)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibill-unknown-id)
+- 出典付きの例　[奈良市Q3　10月末納期分は精算前にいったん納付](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibill-nara)　[参照資料](https://www.city.nara.lg.jp/site/kokuminkenkouhoken/174325.html)
+- 生成方法　加入先、脱退届、残った世帯員を組み合わせ、不要な情報が入力されても他の判断に混ざらないことを検査
+- 各区分の件数と先頭の入力　[計算結果 22](https://muratataturo.github.io/japan-law-as-code/#probe/nhibill/1)　[個別確認 29](https://muratataturo.github.io/japan-law-as-code/#probe/nhibill/3)　[情報不足 16](https://muratataturo.github.io/japan-law-as-code/#probe/nhibill/4)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/nhibill/66)
+- Lean 照合 36 回　[nhi_unknown_issuer](../proofs/JapanLaw.lean#L5499)　[nhi_local_october](../proofs/JapanLaw.lean#L5502)　[nhi_job_pending](../proofs/JapanLaw.lean#L5508)　[nhi_senior_filing_irrelevant](../proofs/JapanLaw.lean#L5514)　[nhi_household](../proofs/JapanLaw.lean#L5518)　[nhi_reconcile](../proofs/JapanLaw.lean#L5524)　[nhi_unknown_household](../proofs/JapanLaw.lean#L5530)
+
+### nhibalance
+
+**国保料の精算と未納への充当**　[実装](../src/rules/billing.ts#L288)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.110.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+江東区の国民健康保険料。世帯の一つの年度で再計算が終わり、精算前の納付済額を確認できる場合の比較です。他の滞納や充当済みの額、還付加算金、時効、還付の確定・振込時期は扱いません。
+
+- 公開ログ 21件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibalance-koto)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibalance-missing-kind)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibalance-negative)
+- 出典付きの例　[江東区　2万円の過納から5千円を充当](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhibalance-koto)　[参照資料](https://www.city.koto.lg.jp/250100/kokuhokanpukin.html)
+- 生成方法　変更前後・充当・残額を1円単位で照合。少額の直積、限度額、同額とその前後、他の通知や未入力を確認
+- 各区分の件数と先頭の入力　[計算結果 158,949](https://muratataturo.github.io/japan-law-as-code/#probe/nhibalance/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/nhibalance/178753)　[情報不足 1,435](https://muratataturo.github.io/japan-law-as-code/#probe/nhibalance/114)　[入力エラー 18,387](https://muratataturo.github.io/japan-law-as-code/#probe/nhibalance/55)
+- Lean 照合 79,507 回　[nhi_accounting](../proofs/JapanLaw.lean#L5544)　[nhi_not_both](../proofs/JapanLaw.lean#L5549)　[nhi_offset_bounds](../proofs/JapanLaw.lean#L5554)　[nhi_full_excess](../proofs/JapanLaw.lean#L5559)　[nhi_full_debt](../proofs/JapanLaw.lean#L5564)　[nhi_after_allocation](../proofs/JapanLaw.lean#L5569)　[nhi_return_condition](../proofs/JapanLaw.lean#L5574)　[nhi_short_payment](../proofs/JapanLaw.lean#L5579)　[nhi_no_other_debt](../proofs/JapanLaw.lean#L5584)　[nhi_change_due](../proofs/JapanLaw.lean#L5588)　[nhi_change_paid](../proofs/JapanLaw.lean#L5593)
 
 ### swapstay
 

@@ -17,6 +17,169 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'billing-nara',
+    question:
+      '奈良市。国保は前年度から継続、10月1日から職場の健康保険に加入。国保料は何月分まで？精算前の10月末納期分は払う？国保の脱退届は提出済み。',
+    cases: ['nhimonths-nara-oct', 'nhibill-nara'],
+  },
+  {
+    id: 'billing-nara-pending',
+    question:
+      '奈良市で4月に国保加入。10月1日から会社の健康保険に加入したが国保の脱退届は未提出。国保料は何月分までで、精算前の10月末期限の納付書はどうする？',
+    cases: ['nhimonths-nara-oct', 'nhibill-still'],
+  },
+  {
+    id: 'billing-koto',
+    question:
+      '江東区。4月1日から職場の健康保険に加入して国保を脱退。国保料は何か月分？変更後の年額0円、納付済みは1円。別の未納はなし。還付はいくら？',
+    cases: ['nhimonths-koto-april', 'nhibalance-yen'],
+  },
+  {
+    id: 'billing-march',
+    question:
+      '江東区で国保に入っていたが3月中旬から職場の健康保険に加入。国保料は何月分まで？国保の脱退届は提出済み、家族は国保のまま。通知が来るのはなぜ？',
+    cases: ['nhimonths-koto-march', 'nhibill-head'],
+  },
+  {
+    id: 'billing-seta',
+    question:
+      '世田谷区で7月20日に国保に加入、8月1日に職場の健康保険へ加入。保険料は何か月分？国保の脱退届は届出済みなのに納付書が届いた。',
+    cases: ['nhimonths-seta-week', 'nhibill-left'],
+  },
+  {
+    id: 'billing-family',
+    question:
+      '江東区の国保から職場の保険に切り替えた後も国保料の納付書が来た。国保の脱退届は提出済み。妻は国保のまま。変更後の年額6万円、納付済み8万円で未納5000円なら還付はいくら？',
+    cases: ['nhibill-head', 'nhibalance-koto'],
+  },
+  {
+    id: 'billing-limit',
+    question:
+      '国保の脱退後も国保料の支払いが残っています。国保の脱退届は提出済み。変更後の年額は60000円、納付済みは50000円。差額はいくら？',
+    cases: ['nhibill-left', 'nhibalance-partial'],
+  },
+  {
+    id: 'billing-seventy',
+    question:
+      '江東区で6月に国保加入、10月に75歳の誕生日を迎えます。国保料は何月分まで？家族は国保のまま。後期高齢者医療と両方の納付書が来る理由は？',
+    cases: ['nhimonths-koto-75', 'nhibill-senior'],
+  },
+  {
+    id: 'billing-jan',
+    question:
+      '奈良市で4月から国保加入。1月に75歳になり後期高齢者医療へ。国保料は何か月分？通知が2通届くのは二重払い？国保に残る人はいない。',
+    cases: ['nhimonths-nara-75', 'nhibill-two'],
+  },
+  {
+    id: 'billing-senior',
+    question:
+      '75歳で後期高齢者医療に加入する年齢要件は？後期高齢者医療と国保から両方の保険料の通知が届くのはなぜ？',
+    cases: ['seniorcover-birthday', 'nhibill-two'],
+  },
+  {
+    id: 'billing-use',
+    question:
+      '江東区で2026年4月1日に職場の健康保険に加入。国保で受診できるのはいつまで？国保料の対象月数も教えて。',
+    cases: ['nhiexit-work', 'nhimonths-koto-april'],
+  },
+  {
+    id: 'billing-dec',
+    question:
+      '2026年12月31日から職場の健康保険に加入。国保で受診できるのはいつまで？国保料の納付書が届いています。国保の脱退届は未提出です。',
+    cases: ['nhiexit-end', 'nhibill-pending'],
+  },
+  {
+    id: 'billing-switch',
+    question:
+      '世田谷区。7月に国保加入、8月1日から会社の健康保険に加入。国保料は何か月分ですか。年収5000万円の税金の内訳も教えて。',
+    cases: ['nhimonths-seta-week', 'salary-50m'],
+  },
+  {
+    id: 'billing-salary',
+    question:
+      '江東区で国保料の変更後年額6万円、納付済み8万円、ほかに未納5000円。還付の見込みと年収5000万のそれぞれの税金を教えて',
+    cases: ['nhibalance-koto', 'salary-50m'],
+  },
+  {
+    id: 'billing-all',
+    question:
+      '江東区の国保料の対象月と、変更後の年額6万円、納付済み8万円、未納額5000円の還付額を確認したい。年収5000万の税金は？',
+    cases: ['nhimonths-koto-retire', 'nhibalance-koto', 'salary-50m'],
+  },
+  {
+    id: 'billing-fiscal',
+    question: '台東区で12月に国保加入、3月に社保へ加入。国保料は何か月分？年収5千万円の税金も。',
+    cases: ['nhimonths-taito-year', 'salary-50m'],
+  },
+  {
+    id: 'billing-paid',
+    question: '国保料は変更後年額5万円、納付済5万円。差額はいくら？年収5000万円の税金も。',
+    cases: ['nhibalance-equal', 'salary-50m'],
+  },
+  {
+    id: 'billing-head',
+    question:
+      '就職して職場の健康保険に加入。国保の脱退届は提出済みなのに国保料の納付書が届いた。年収5000万円の税金も知りたい。',
+    cases: ['nhibill-head', 'salary-50m'],
+  },
+  {
+    id: 'billing-sum',
+    question:
+      '年収5000万のそれぞれの税金は？国保料の変更後年額5万円、納付済み8万円、未納3万円なら還付はいくらですか。',
+    cases: ['salary-50m', 'nhibalance-all'],
+  },
+  {
+    id: 'billing-unsure',
+    question: '国保料の還付額はいくら？年収5000万円の税金の内訳もお願い。',
+    cases: ['nhibalance-before', 'salary-50m'],
+  },
+  {
+    id: 'billing-rejob',
+    question:
+      '基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？国保料の変更後の年額6万円、納付済み8万円、別の未納5000円で還付額は？',
+    cases: ['rejob-nara-90', 'nhibalance-koto'],
+  },
+  {
+    id: 'billing-days',
+    question: '国保料は何月分まで？再就職手当は基本手当日額4000円、所定90日、残り90日でいくら？',
+    cases: ['nhimonths-nara-sep', 'rejob-nara-90'],
+  },
+  {
+    id: 'billing-marks',
+    question:
+      '外免切替で技能確認70点は基準以上？江東区の国保料は変更後年額5万円、納付済み8万円。未納3万1円ならいくら還付？',
+    cases: ['swapmarks-drive', 'nhibalance-less'],
+  },
+  {
+    id: 'billing-indiana',
+    question:
+      'インディアナ州の免許で外免切替の確認は免除？就職後に国保料の通知が届いた。国保の脱退届は未提出です。',
+    cases: ['swapcheck-indiana', 'nhibill-pending'],
+  },
+  {
+    id: 'billing-triple',
+    question:
+      '江東区で国保料は何月分まで？就職して職場の健康保険に加入したのに国保の納付書が届いた。国保の脱退届は提出済み。変更後年額12万円、納付済み14万円、未納なし。還付はいくら？',
+    cases: ['nhimonths-koto-march', 'nhibill-left', 'nhibalance-no-arrears'],
+  },
+  {
+    id: 'billing-three',
+    question:
+      '江東区で職場の健康保険に加入したら国保料は何月分まで？脱退後の国保の通知はなぜ届く？国保で受診できるのはいつまで？',
+    cases: ['nhimonths-koto-april', 'nhibill-left', 'nhiexit-work'],
+  },
+  {
+    id: 'billing-zero',
+    question:
+      '世田谷区で7月1日に国保加入、7月31日から職場の健康保険に加入。国保料は何月分？脱退後に納付書が来たのはなぜ？',
+    cases: ['nhimonths-same', 'nhibill-left'],
+  },
+  {
+    id: 'billing-other',
+    question: '国民健康保険料の月割はどうなりますか？年収5000万円の所得税と住民税も知りたい。',
+    cases: ['nhimonths-unknown', 'salary-50m'],
+  },
+  {
     id: 'exchange-indiana',
     question: '外免切替でインディアナ州の免許はどの試験が免除？知識確認で50問中45問正解なら足りる？',
     cases: ['swapcheck-indiana', 'swapmarks-know'],

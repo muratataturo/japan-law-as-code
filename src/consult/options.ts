@@ -17,6 +17,11 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  nhibalance: {
+    adjustedFee: [0, 60000, 120000, 240000],
+    receivedFee: [0, 50000, 80000, 140000],
+    oldDebt: [0, 5000, 10000, 20000],
+  },
   swapstay: { stayDays: [60, 89, 90, 120, 365] },
   swapmarks: { swapCorrect: [44, 45, 50], swapScore: [65, 70, 80] },
   weekextra: Object.fromEntries(

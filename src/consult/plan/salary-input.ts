@@ -313,6 +313,8 @@ export function salaryFacts(text: string): Facts {
         /([月火水木金土日](?:曜日?)?)[~〜-](?=[月火水木金土日](?:曜日?)?(?:まで|毎日|各日|各|は|が|に|:|実働|[0-9]+時間))/g,
         '$1から',
       )
+      // This estimate refers to a different payment, not a projected salary.
+      .replace(/((?:還付|返金|充当)(?:額|金)?(?:の)?)見込(?:み)?(?=と|[、。!?]|も|を|は|$)/g, '$1概算')
       .replace(/(離職票(?:の交付|の発行)?を)希望(?=し|する|せ)/g, '$1要望'),
   )
   if (

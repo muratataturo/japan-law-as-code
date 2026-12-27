@@ -27,6 +27,7 @@ import { collectionExamples } from './collection.ts'
 import { insolvencyExamples } from './insolvency.ts'
 import { averageExamples } from './average.ts'
 import { lectureExamples } from './lecture.ts'
+import { billingExamples } from './billing.ts'
 import { exchangeExamples } from './exchange.ts'
 import { visitorExamples } from './visitors.ts'
 import { internationalExamples } from './international.ts'
@@ -77,6 +78,7 @@ export const examples = [
   ...averageExamples,
   ...lectureExamples,
   ...licenceExamples,
+  ...billingExamples,
   ...exchangeExamples,
   ...visitorExamples,
   ...internationalExamples,

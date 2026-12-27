@@ -233,7 +233,13 @@ for (const { rows: group, range } of batches(examples, 80)) {
       }
       const figure = await page.locator('.judgement').evaluate((el) => ({
         text: el.textContent,
-        clipped: el.scrollWidth > el.clientWidth + 1,
+        clipped:
+          el.scrollWidth > el.clientWidth + 1 ||
+          Array.from(el.querySelectorAll(':scope > section[aria-label],:scope > .values')).some(
+            (card) =>
+              card.clientWidth < Math.min(180, el.clientWidth * 0.8) ||
+              card.scrollWidth > card.clientWidth + 1,
+          ),
         invalid: !!el.querySelector('svg [stroke-dasharray*="NaN"],svg [stroke-dashoffset*="NaN"]'),
       }))
       expect(figure.text, e.id).not.toMatch(/undefined|NaN|Infinity/)

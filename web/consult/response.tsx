@@ -1,3 +1,4 @@
+import { billingReplies } from '../../src/consult/billing-inputs.ts'
 import { swapIssuers, swapRegions } from '../../src/rules/exchange.ts'
 import { internationalReplies } from '../../src/consult/international-inputs.ts'
 import { CargoMeasure } from './cargo.tsx'
@@ -45,10 +46,12 @@ function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
+    if (id === 'swapIssuer' && options[0]?.value === 'in') return '例　ハワイ州'
     if (rule.id === 'jobdaily' && id === 'basis') return '例　時給のみ、同じ月給'
     if (rule.id === 'rejob' && id === 'applicability') return '例　支給率だけ'
     if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
+      billingReplies[rule.id + '.' + id] ??
       internationalReplies[rule.id + '.' + id] ??
       licenceReplies[rule.id + '.' + id] ??
       renewalReplies[rule.id + '.' + id] ??
@@ -175,6 +178,7 @@ export function Response({
           label: swapIssuers[value],
         }))
       : baseOptions
+  const monthGrid = id === 'chargeStart' || id === 'chargeStop'
   const shortRow =
     options.length === 3 &&
     ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
@@ -285,7 +289,8 @@ export function Response({
             className={
               'ask-options ' +
               (isChoice && !place ? 'picker-answers' : 'quick-answers') +
-              (shortRow ? ' short-row' : '')
+              (shortRow ? ' short-row' : '') +
+              (monthGrid ? ' nhi-picker' : '')
             }
             data-road-choice={roadChoice}
             role="group"
@@ -315,6 +320,7 @@ export function Response({
                 {isChoice &&
                   !place &&
                   !roadChoice &&
+                  !monthGrid &&
                   (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
               </button>
             ))}

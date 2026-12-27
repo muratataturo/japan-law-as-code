@@ -60,6 +60,7 @@ import { expenseRequest, expenseIds } from '../../router/health-expenses.ts'
 import { wardenIds, wardenRequests } from '../../router/warden.ts'
 import { ticketIds, ticketRequests } from '../../router/ticket.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
+import { billingIds } from '../../router/billing.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
 import { lifeRequests } from '../../router/life.ts'
@@ -522,6 +523,8 @@ export function topicsFor(question: string): Intake {
   }
   const life = lifeRequests(s)
   medicalTopics(s, topics, notices, withheld, life)
+  for (const [id, label] of life.hints)
+    if (billingIds.has(id) && !withheld.includes(id)) topics.set(id, label)
   // An employer's filing after a resignation does not by itself ask about the
   // departing employee's options. Preserve either route when expressly asked.
   if (
