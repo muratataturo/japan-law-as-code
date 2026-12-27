@@ -1,6 +1,33 @@
 import type { Guidance } from './guides.ts'
 
 export const billingGuides = {
+  'nhi-loss-paper': {
+    title: '雇用保険受給資格者証か受給資格通知の「12. 離職理由」を確認します',
+    answer:
+      '離職日時点で65歳未満、対象の受給資格があり、離職理由が11・12・21・22・31・32・23・33・34のいずれかなら、市区町村へ軽減の届出をします。離職票だけでは確認できません。まずハローワークで受給資格を確認します。',
+    limit:
+      '「特」「高」の資格等は対象外です。届出が遅れるとさかのぼれない場合があります。必要な書類・申請先を自治体に確認してください。証書の番号、画像や個人番号の入力は不要です。',
+    refs: ['nationalHealthOrder.29_7_2.2', 'employment.13.3', 'employment.23.2'],
+    sources: ['lossKoto', 'lossSeta', 'lossCodes', 'feeCut', 'feeRules'],
+  },
+  'nhi-loss-back': {
+    title: '職場の健康保険に移った日と、受給資格が変わったかを確認します',
+    answer:
+      '再就職して職場の健康保険に入ると軽減は終了します。江東区では、その後の離職で新しい受給資格が生じなければ、国保に再加入し再申請すると、前回の対象期間内で軽減を受けられる場合があります。',
+    limit:
+      '新しい受給資格が生じた場合は最新の書類で離職理由と日付を確認します。再申請で前の期間が延びるわけではありません。実際の加入月と手続きはお住まいの市区町村に確認してください。',
+    refs: ['nationalHealthOrder.29_7_2.2', 'nationalHealth.6.1', 'nationalHealth.8.1', 'employment.14.2'],
+    sources: ['lossKoto', 'feeCut'],
+  },
+  'nhi-loss-amount': {
+    title: '軽減で30%に読み替えるのは、本人の前年の給与所得です',
+    answer:
+      '対象となった本人の前年の給与所得に限って30%として計算し、所得割や均等割の軽減判定に使います。年収や保険料そのものを3割にはしません。給与以外の所得や他のご家族の所得はそのままです。',
+    limit:
+      '前年の給与所得がなければこの読み替えによる減額はありません。住民税の申告が済んでいるかも確認してください。実際の国保料は市区町村や年度、世帯、加入月数で変わります。',
+    refs: ['nationalHealthOrder.29_7_2.1', 'income.28.2', 'nationalHealth.81.1'],
+    sources: ['lossKoto', 'lossSeta', 'feeRules'],
+  },
   'insurance-issuer': {
     title: '通知書の発行元・制度名・対象者・対象月を先に確認します',
     answer:

@@ -4,6 +4,13 @@ import { payFigure } from '../src/rules/month-premium.ts'
 // a number of qualifying months, or a decision about an obligation. This
 // catalogue also drives the printed report and before/after comparisons.
 const classes = {
+  specific: '特定受給資格者の対象コード',
+  justified: '特定理由離職者の対象コード',
+  lossNone: '雇用保険の受給資格なし',
+  lossExcluded: '対象外の受給資格',
+  lossOld: '離職日に65歳以上',
+  lossOutside: '対象外の離職理由',
+  lossWork: '職場の健康保険等に加入中',
   driver: '運転者本人',
   rider: '同乗者を乗せる運転者',
   guardian: '保護責任者',
@@ -865,6 +872,9 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  nhiloss: { group: ['資格と加入状況', '分類'] },
+  nhispan: { from: ['軽減の開始月', '月分'], until: ['期間の末日', '日付'], months: ['最長月数', 'か月'] },
+  nhiincome: { salary: ['前年の給与所得', '円'], adjustedSen: ['読み替え後の給与所得', '銭'] },
   taitofee: {
     pop: ['加入者数', '人'],
     kids: ['子ども', '人'],

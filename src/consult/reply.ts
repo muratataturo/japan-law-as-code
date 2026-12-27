@@ -119,6 +119,43 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     .replace(/[。!！]$/, '')
     .replace(/(?:です|でした)$/, '')
   if (!s) return fail('回答を入力するか、候補を選んでください。')
+  if (rule.id === 'nhiloss') {
+    if (key === 'lossCode') {
+      const value =
+        /^(?:(?:離職(?:理由(?:の)?(?:番号|コード)?|コード)|理由コード|コード)(?:の?欄)?(?:は|が|:|=)?)?([1-9]\d)$/.exec(
+          s,
+        )
+      if (!value)
+        return fail('「12. 離職理由」の欄に書かれた2桁だけを入力してください。証書番号などは不要です。')
+      s = value[1]
+    }
+    if (key === 'lossAge') {
+      if (/^今|現在|申請|再就職/.test(s)) return fail('離職した日の満年齢を入力してください。')
+      s = s.replace(
+        /^(?:退職時|離職時|離職日|退職日|離職した日|退職した日)(?:点|当日)?(?:の満?年齢)?(?:で|は|に|:)?/,
+        '',
+      )
+    }
+    if (key === 'lossPaper' && /^(?:雇用保険)?受給資格(?:者証|通知)$/.test(s))
+      return fail('右上の「高」「特」の表示や船員保険の扱いを確認して、該当する書類を選んでください。')
+  }
+  if (rule.id === 'nhiincome' && (key === 'lossWage' || key === 'lossSalary')) {
+    if (key === 'lossWage') {
+      if (/所得|手取り|月給|支給月額/.test(s))
+        return fail('2025年の給与収入の総額を確認します。源泉徴収票の支払金額を入力してください。')
+      s = s.replace(
+        /^(?:本人の)?(?:(?:2025年|令和(?:0?7|七)年)(?:分|中)?(?:の)?)?(?:給与収入|年収|支払金額)(?:は|が|:)?/,
+        '',
+      )
+    } else {
+      if (/年収|収入|手取り|月給|支払金額|控除前/.test(s))
+        return fail('前年の給与所得を確認します。給与所得控除を引いた後の金額を入力してください。')
+      s = s.replace(
+        /^(?:本人の)?(?:(?:前年|去年|昨年)(?:分|中)?(?:の)?)?給与所得(?:控除後(?:の金額)?)?(?:は|が|:)?/,
+        '',
+      )
+    }
+  }
   if (
     rule.id === 'swapcheck' &&
     key === 'swapIssuer' &&

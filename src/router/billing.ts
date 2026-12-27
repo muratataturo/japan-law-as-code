@@ -1,6 +1,7 @@
+import { lossIds, lossRequest } from './nhi-loss.ts'
 import { taitoRequest, taitoIds } from './taito.ts'
 import type { LifeGuide } from './life.ts'
-export const billingIds = new Set([...taitoIds, 'nhimonths', 'nhibill', 'nhibalance'])
+export const billingIds = new Set([...lossIds, ...taitoIds, 'nhimonths', 'nhibill', 'nhibalance'])
 const nhi = /国民健康保険(?!組合)|国保(?!組合|連)/
 const workplace =
   /(?:職場|会社|新しい会社|勤め先|勤務先|就職先)(?:の)?(?:健康保険|健保|保険|社保|社会保険)|(?:社会保険|社保|協会けんぽ)/
@@ -79,6 +80,16 @@ export function billingRequest(
     !/扶養|家族|保険料|障害/.test(s)
   )
     guides.add('nhi-aged')
+  if (lossRequest(s, hints, guides, stop)) return
+  if (
+    /(?:国保|国民健康保険)(?:の|料の?|の保険料の?)?(?:減免|軽減|免除)(?:が|は|でき|され|を|[?。]|$)/.test(
+      s,
+    ) &&
+    !/非自発|離職|失業|退職|未就学|7割|5割|2割|均等割|出産|産前産後|税金/.test(s)
+  ) {
+    guides.add('nhi-waive')
+    return
+  }
   const trial = taitoRequest(s)
   if (trial) {
     if (trial === 'rates') guides.add('nhi-taito')

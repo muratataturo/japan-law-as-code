@@ -1170,6 +1170,36 @@
       "htmlTitle": "年金を受給されている65歳以上の方の個人住民税（市民税・県民税）の年金特別徴収について｜いわき市役所"
     },
     {
+      "url": "https://www.city.koto.lg.jp/250100/hijihatu.html",
+      "examples": [
+        "nhiincome-net",
+        "nhiincome-salary",
+        "nhiloss-again",
+        "nhiloss-code11",
+        "nhiloss-code12",
+        "nhiloss-code21",
+        "nhiloss-code22",
+        "nhiloss-code23",
+        "nhiloss-code31",
+        "nhiloss-code32",
+        "nhiloss-code33",
+        "nhiloss-code34",
+        "nhiloss-work",
+        "nhispan-march",
+        "nhispan-winter"
+      ],
+      "rules": [
+        "nhiincome",
+        "nhiloss",
+        "nhispan"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21214,
+      "sha256": "a26b5b6cebb27d2b2ce542fdb7c7cdb76992f7ae306357d76025e6563d86ebf7",
+      "htmlTitle": "非自発的または正当な理由に基づく離職により失業給付を受給される方（特例対象被保険者）の国民健康保険料軽減による申請｜江東区"
+    },
+    {
       "url": "https://www.city.koto.lg.jp/250100/kokuhokanpukin.html",
       "examples": [
         "nhibalance-all",
@@ -1457,6 +1487,23 @@
       "htmlTitle": "後期高齢者医療 被保険者(対象者) | 世田谷区公式ホームページ"
     },
     {
+      "url": "https://www.city.setagaya.lg.jp/02060/online_tetsuzuki/10679.html",
+      "examples": [
+        "nhiloss-elder",
+        "nhiloss-old"
+      ],
+      "rules": [
+        "nhiincome",
+        "nhiloss",
+        "nhispan"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27172,
+      "sha256": "a7e710896236a3c1a3cdee7aa4b7746d6de714b0b31524dc4073df5f935d7103",
+      "htmlTitle": "非自発的失業者の軽減について | 世田谷区公式ホームページ"
+    },
+    {
       "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
       "examples": [],
       "rules": [
@@ -1574,6 +1621,9 @@
         "taitofee-none"
       ],
       "rules": [
+        "nhiincome",
+        "nhiloss",
+        "nhispan",
         "taitofee"
       ],
       "fragments": [],
@@ -3141,6 +3191,26 @@
       "type": "application/pdf",
       "bytes": 899146,
       "sha256": "f822457a20a93212b8d6d033b6a423cc827b55ec75b8c358cd92a28f91a698ec"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11601000/001005016.pdf",
+      "examples": [
+        "nhiloss-code24",
+        "nhiloss-code25",
+        "nhiloss-code40",
+        "nhiloss-code45",
+        "nhiloss-code50",
+        "nhiloss-code55"
+      ],
+      "rules": [
+        "nhiloss"
+      ],
+      "fragments": [
+        "#page=5"
+      ],
+      "type": "application/pdf",
+      "bytes": 2926032,
+      "sha256": "572a788f0a8471ecc5b558e95c723cf768b58d393c239f5898de0731960fc8bb"
     },
     {
       "url": "https://www.mhlw.go.jp/content/11900000/001407488.pdf",
@@ -5123,6 +5193,11 @@
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/001.pdf",
       "examples": [
+        "nhiincome-gross",
+        "nhiincome-salaryend",
+        "nhiincome-salarystart",
+        "nhiincome-salaryzero",
+        "nhiincome-three",
         "taitofee-salary-1899999",
         "taitofee-salary-1900000",
         "taitofee-salary-1903999",
@@ -5139,6 +5214,7 @@
         "taitofee-salary-8500000"
       ],
       "rules": [
+        "nhiincome",
         "taitofee"
       ],
       "fragments": [
@@ -6850,6 +6926,9 @@
         "taitopay-remainder"
       ],
       "rules": [
+        "nhiincome",
+        "nhiloss",
+        "nhispan",
         "taitofee",
         "taitopay"
       ],

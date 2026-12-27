@@ -72,6 +72,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    ['nhispan', '令和8年3月31日に退職。国保料の離職軽減はいつまで？', { lossDay: '2026-03-31' }],
     [
       'visitperiod',
       '住民登録ありで出国確認を受けて2か月で帰国。前の起算日は2025年8月5日。今回の上陸日は2026年4月1日、附属書10の国際免許の発給日は2026年3月10日。日本を運転できるのはいつまで？',
@@ -334,7 +335,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 111)
+  assert.equal(checked.size, 112)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

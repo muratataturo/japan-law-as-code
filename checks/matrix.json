@@ -1,17 +1,17 @@
 {
-  "engineId": "4398ca8be0fc4594577079bebab2ff5b9ce872f162ade560884a07ceae9713ed",
-  "overall": 12603997,
+  "engineId": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
+  "overall": 12813796,
   "counts": {
-    "unmet": 2904223,
-    "met": 3640324,
-    "review": 458155,
-    "missing": 31317,
-    "invalid": 360167,
-    "calculated": 5209811
+    "unmet": 3013153,
+    "met": 3640774,
+    "review": 533498,
+    "missing": 31325,
+    "invalid": 360242,
+    "calculated": 5234804
   },
-  "examples": 3920,
-  "exampleDigest": "0b7280a1d450a6feb6392d5c2904d665b04d8ef18c784fad59f79af4944f0fb2",
-  "scenariosHash": "23c738161f123f5352a258d38a6945837daa6c11b14d773e5ba3977eacbc2318",
+  "examples": 3994,
+  "exampleDigest": "88f55de36cb9ef4f52863fab16e2048e2dabc5835f01c5636b5342a4b122a6d5",
+  "scenariosHash": "9c26113919ba541836c2a758911cc0a616b9926813a635d3462842d8c0ba96f1",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,87 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "nhiloss",
+      "source": "checks/nhi-loss.ts",
+      "method": "4種類の書類・0～120歳・2桁90通り・加入先4通りを直積。区の対象表を番号ごとの辞書にし、不明・再加入・年齢による保留を照合",
+      "rows": 174257,
+      "counts": {
+        "review": 64860,
+        "met": 450,
+        "unmet": 108930,
+        "missing": 4,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "review": 1,
+        "met": 5405,
+        "unmet": 5406,
+        "missing": 174241,
+        "invalid": 174242
+      },
+      "sequenceHash": "4677cc5802312fc0cecf1c4f417bd0a204f0ee3d01d5718cda03acffc9325e88",
+      "refs": [
+        "employment.13.3",
+        "employment.23.2",
+        "employment.37_2.1",
+        "employment.4.2",
+        "nationalHealth.6.1",
+        "nationalHealth.8.1",
+        "nationalHealthOrder.29_7_2.2"
+      ]
+    },
+    {
+      "rule": "nhispan",
+      "source": "checks/nhi-loss.ts",
+      "method": "2023〜2029年の各日と月の末日候補を列挙。2024、2028年のうるう日と年末、年度末を含め、翌月以降に3月を2回数える",
+      "rows": 2609,
+      "counts": {
+        "review": 730,
+        "invalid": 51,
+        "calculated": 1827,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 60,
+        "calculated": 373,
+        "missing": 2605
+      },
+      "sequenceHash": "b9edcbe2f47a566dfcb1f02983e5b720231ad4decd4d883e2b495bd623cacd35",
+      "refs": [
+        "employment.4.2",
+        "nationalHealth.76_2.1",
+        "nationalHealthOrder.29_7_2.2"
+      ]
+    },
+    {
+      "rule": "nhiincome",
+      "source": "checks/nhi-loss.ts",
+      "method": "前年の給与所得は10通りの末尾と上限までの金額を検査。令和7年の給与収入は各区間と4千円刻みの前後で控除額から逆算し、100分の30を銭単位で照合",
+      "rows": 32933,
+      "counts": {
+        "calculated": 23166,
+        "review": 9753,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 32920,
+        "invalid": 32921
+      },
+      "sequenceHash": "91abbc42fe59718dc3b4e7d1feec612e74472794e83220420a8eb41f3e9b931f",
+      "refs": [
+        "income.28.1",
+        "income.28.2",
+        "income.28.3",
+        "nationalHealth.81.1",
+        "nationalHealthOrder.29_7_2.1",
+        "nationalHealthOrder.29_7_2.2"
       ]
     },
     {

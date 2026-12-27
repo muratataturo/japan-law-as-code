@@ -39,6 +39,14 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
         else facts[key] = false
         const partial = decide(e.rule, facts)
         const label = [e.id, key, mode].join(' ')
+        // A document cannot change the recorded age at separation. Explicitly
+        // require the same decision, steps and references even without it.
+        if (e.id === 'nhiloss-old' && key === 'lossPaper' && mode === 'missing') {
+          assert.equal(full.status, 'unmet', label)
+          assert.deepEqual(partial, full, label)
+          assert.deepEqual(partial.values, { group: 'lossOld' }, label)
+          continue
+        }
         // Only an established exclusion can make another otherwise-required field irrelevant.
         if (
           mode === 'missing' &&

@@ -1,13 +1,2209 @@
 [
   {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由11を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[12, 21, 22, 31, 32]",
+    "caught": [
+      "nhiloss-code11",
+      "nhiloss-work"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code11",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-work",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossWork",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由12を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 21, 22, 31, 32]",
+    "caught": [
+      "nhiloss-code12",
+      "nhiloss-start",
+      "nhiloss-health"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code12",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-start",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-health",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "missing",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由21を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 12, 22, 31, 32]",
+    "caught": [
+      "nhiloss-code21"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code21",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由22を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 12, 21, 31, 32]",
+    "caught": [
+      "nhiloss-code22"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code22",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由31を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 12, 21, 22, 32]",
+    "caught": [
+      "nhiloss-code31"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code31",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定受給資格者から理由32を除外",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 12, 21, 22, 31]",
+    "caught": [
+      "nhiloss-code32"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code32",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定理由離職者から理由23を除外",
+    "before": "[23, 33, 34]",
+    "after": "[33, 34]",
+    "caught": [
+      "nhiloss-code23"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code23",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定理由離職者から理由33を除外",
+    "before": "[23, 33, 34]",
+    "after": "[23, 34]",
+    "caught": [
+      "nhiloss-code33"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code33",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "特定理由離職者から理由34を除外",
+    "before": "[23, 33, 34]",
+    "after": "[23, 33]",
+    "caught": [
+      "nhiloss-code34",
+      "nhiloss-young"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code34",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-young",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "契約終了を一律に軽減対象へ含める",
+    "before": "[23, 33, 34]",
+    "after": "[23, 24, 33, 34]",
+    "caught": [
+      "nhiloss-code24"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code24",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "対象外の自己都合の番号を含める",
+    "before": "[11, 12, 21, 22, 31, 32]",
+    "after": "[11, 12, 21, 22, 31, 32, 40]",
+    "caught": [
+      "nhiloss-code40"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code40",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "未確認の離職理由を即時に対象外とする",
+    "before": "[24, 25, 40, 45, 50, 55]",
+    "after": "[24, 25, 40, 45, 50, 55, 99]",
+    "caught": [
+      "nhiloss-read"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-read",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "離職日に65歳を許可",
+    "before": "if (a! >= 65)",
+    "after": "if (a! > 65)",
+    "caught": [
+      "nhiloss-old"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-old",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOld",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "64歳を除外",
+    "before": "if (a! >= 65)",
+    "after": "if (a! >= 64)",
+    "caught": [
+      "nhiloss-code11",
+      "nhiloss-code12",
+      "nhiloss-code21",
+      "nhiloss-code22",
+      "nhiloss-code31",
+      "nhiloss-code32",
+      "nhiloss-code23",
+      "nhiloss-code33",
+      "nhiloss-code34",
+      "nhiloss-code24",
+      "nhiloss-code25",
+      "nhiloss-code40",
+      "nhiloss-code45",
+      "nhiloss-code50",
+      "nhiloss-code55",
+      "nhiloss-work",
+      "nhiloss-again",
+      "nhiloss-town",
+      "nhiloss-read"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-code11",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code12",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code21",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code22",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code31",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code32",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code23",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code33",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code34",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "justified",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code24",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code25",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code40",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code45",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code50",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-code55",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossOutside",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-work",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossWork",
+            "actual": "lossOld"
+          }
+        ]
+      },
+      {
+        "id": "nhiloss-again",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "nhiloss-town",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "nhiloss-read",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "試算で15歳も保留する",
+    "before": "if (a! < 15)",
+    "after": "if (a! <= 15)",
+    "caught": [
+      "nhiloss-start"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-start",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "specific",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "離職票だけでも審査を進める",
+    "before": "if (p === 'waiting')",
+    "after": "if(false)",
+    "caught": [
+      "nhiloss-waiting"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-waiting",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "受給資格なしを保留に変える",
+    "before": "if (p === 'none')",
+    "after": "if(false)",
+    "caught": [
+      "nhiloss-none"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-none",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossNone",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "高年齢や特例の受給資格を通常とみなす",
+    "before": "if (p === 'excluded')",
+    "after": "if(false)",
+    "caught": [
+      "nhiloss-elder"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-elder",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossExcluded",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "職場の健保に加入後も軽減を継続",
+    "before": "if (h === 'work')",
+    "after": "if (false)",
+    "caught": [
+      "nhiloss-work"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-work",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "group",
+            "expected": "lossWork",
+            "actual": "specific"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "再加入時に新しい受給資格の確認を飛ばす",
+    "before": "if (h === 'back')",
+    "after": "if (false)",
+    "caught": [
+      "nhiloss-again"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-again",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "加入制度が不明でも軽減できるとする",
+    "before": "if (h === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "nhiloss-town"
+    ],
+    "differences": [
+      {
+        "id": "nhiloss-town",
+        "rule": "nhiloss",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "離職当日が属する月で計算",
+    "before": "const next = dayAfter(day)",
+    "after": "const next = day",
+    "caught": [
+      "nhispan-march",
+      "nhispan-may",
+      "nhispan-year",
+      "nhispan-leapend",
+      "nhispan-feb",
+      "nhispan-last"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-march",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2026-03-01"
+          },
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "nhispan-may",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-05-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "months",
+            "expected": 23,
+            "actual": 24
+          }
+        ]
+      },
+      {
+        "id": "nhispan-year",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2027-01-01",
+            "actual": "2026-12-01"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapend",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-03-01",
+            "actual": "2024-02-01"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "nhispan-feb",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-02-01"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "nhispan-last",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2029-01-01",
+            "actual": "2028-12-01"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "離職日の翌々日で開始月を決める",
+    "before": "const next = dayAfter(day)",
+    "after": "const next = dayAfter(day,2)",
+    "caught": [
+      "nhispan-eve",
+      "nhispan-leapday"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-eve",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 24
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapday",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-02-01",
+            "actual": "2024-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 14,
+            "actual": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "3月末離職でも離職年度を採用",
+    "before": "end = fiscalEnd(next)",
+    "after": "end = fiscalEnd(day)",
+    "caught": [
+      "nhispan-march"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-march",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "翌年度末まで延長しない",
+    "before": "Number(end.slice(0, 4)) + 1",
+    "after": "Number(end.slice(0, 4))",
+    "caught": [
+      "nhispan-winter",
+      "nhispan-march",
+      "nhispan-eve",
+      "nhispan-april",
+      "nhispan-may",
+      "nhispan-summer",
+      "nhispan-year",
+      "nhispan-leapday",
+      "nhispan-leapend",
+      "nhispan-feb",
+      "nhispan-first",
+      "nhispan-last"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-winter",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhispan-march",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhispan-eve",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhispan-april",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhispan-may",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 23,
+            "actual": 11
+          }
+        ]
+      },
+      {
+        "id": "nhispan-summer",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "nhispan-year",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapday",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": "2024-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 14,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapend",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": "2024-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhispan-feb",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "nhispan-first",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": "2024-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "nhispan-last",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2030-03-31",
+            "actual": "2029-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "最終月を含めずに月数を数える",
+    "before": "* 12 + 4 - Number(from.slice(5, 7))",
+    "after": "* 12 + 3 - Number(from.slice(5, 7))",
+    "caught": [
+      "nhispan-winter",
+      "nhispan-march",
+      "nhispan-eve",
+      "nhispan-april",
+      "nhispan-may",
+      "nhispan-summer",
+      "nhispan-year",
+      "nhispan-leapday",
+      "nhispan-leapend",
+      "nhispan-feb",
+      "nhispan-first",
+      "nhispan-last"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-winter",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "nhispan-march",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "nhispan-eve",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhispan-april",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "nhispan-may",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 23,
+            "actual": 22
+          }
+        ]
+      },
+      {
+        "id": "nhispan-summer",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 19
+          }
+        ]
+      },
+      {
+        "id": "nhispan-year",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapday",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 14,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "nhispan-leapend",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhispan-feb",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 13,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "nhispan-first",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "nhispan-last",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "独自の試算の最初の日を除外",
+    "before": "d < '2024-01-01'",
+    "after": "d <= '2024-01-01'",
+    "caught": [
+      "nhispan-first"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-first",
+        "rule": "nhispan",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-01-01",
+            "actual": null
+          },
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": null
+          },
+          {
+            "key": "months",
+            "expected": 15,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "試算範囲外の将来の制度も無条件で扱う",
+    "before": "d > '2028-12-31'",
+    "after": "d > '2029-12-31'",
+    "caught": [
+      "nhispan-later"
+    ],
+    "differences": [
+      {
+        "id": "nhispan-later",
+        "rule": "nhispan",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "給与以外にも読み替えを適用",
+    "before": "if (b === 'other')",
+    "after": "if(false)",
+    "caught": [
+      "nhiincome-other"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-other",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "給与収入850万円を対象から除外",
+    "before": "w! > 8500000",
+    "after": "w! >= 8500000",
+    "caught": [
+      "nhiincome-salaryend"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-salaryend",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 6550000,
+            "actual": null
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 196500000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "所得金額調整控除の確認が必要となる最初の1円を見落とす",
+    "before": "w! > 8500000",
+    "after": "w! > 8500001",
+    "caught": [
+      "nhiincome-salaryover"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-salaryover",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "給与収入に直接30%を掛ける",
+    "before": "? earnings2025(w!) : n!",
+    "after": "? w! : n!",
+    "caught": [
+      "nhiincome-gross",
+      "nhiincome-three",
+      "nhiincome-salaryzero",
+      "nhiincome-salarystart",
+      "nhiincome-salaryend"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-gross",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 2020000,
+            "actual": 3000000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 60600000,
+            "actual": 90000000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-three",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 2160000,
+            "actual": 3200000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 64800000,
+            "actual": 96000000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-salaryzero",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 0,
+            "actual": 650999
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 0,
+            "actual": 19529970
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-salarystart",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 1000,
+            "actual": 651000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 30000,
+            "actual": 19530000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-salaryend",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 6550000,
+            "actual": 8500000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 196500000,
+            "actual": 255000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "給与所得控除を二重に適用",
+    "before": "? earnings2025(w!) : n!",
+    "after": "? earnings2025(w!) : earnings2025(n!)",
+    "caught": [
+      "nhiincome-salary",
+      "nhiincome-net",
+      "nhiincome-tiny",
+      "nhiincome-part",
+      "nhiincome-limit",
+      "nhiincome-fifty"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-salary",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 2160000,
+            "actual": 1432000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 64800000,
+            "actual": 42960000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-net",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 3000000,
+            "actual": 2020000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 90000000,
+            "actual": 60600000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-tiny",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 30,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-part",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 1000003,
+            "actual": 350003
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 30000090,
+            "actual": 10500090
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-limit",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 330000000,
+            "actual": 328050000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 9900000000,
+            "actual": 9841500000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-fifty",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 48050000,
+            "actual": 46100000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 1441500000,
+            "actual": 1383000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "給与所得を30%減らして70%とする",
+    "before": "const tenths = salary * 3,",
+    "after": "const tenths = salary * 7,",
+    "caught": [
+      "nhiincome-salary",
+      "nhiincome-net",
+      "nhiincome-gross",
+      "nhiincome-three",
+      "nhiincome-tiny",
+      "nhiincome-part",
+      "nhiincome-limit",
+      "nhiincome-fifty",
+      "nhiincome-salarystart",
+      "nhiincome-salaryend"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-salary",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 64800000,
+            "actual": 151200000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-net",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 90000000,
+            "actual": 210000000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-gross",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 60600000,
+            "actual": 141400000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-three",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 64800000,
+            "actual": 151200000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-tiny",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30,
+            "actual": 70
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-part",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30000090,
+            "actual": 70000210
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-limit",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 9900000000,
+            "actual": 23100000000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-fifty",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 1441500000,
+            "actual": 3363500000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-salarystart",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30000,
+            "actual": 70000
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-salaryend",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 196500000,
+            "actual": 458500000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "1円未満を無条件で切り捨てる",
+    "before": "adjustedSen: tenths * 10",
+    "after": "adjustedSen: Math.floor(tenths/10)*100",
+    "caught": [
+      "nhiincome-tiny",
+      "nhiincome-part"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-tiny",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-part",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30000090,
+            "actual": 30000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "nhi-loss",
+    "title": "1円未満を無条件で四捨五入",
+    "before": "adjustedSen: tenths * 10",
+    "after": "adjustedSen: Math.round(tenths/10)*100",
+    "caught": [
+      "nhiincome-tiny",
+      "nhiincome-part"
+    ],
+    "differences": [
+      {
+        "id": "nhiincome-tiny",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "nhiincome-part",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjustedSen",
+            "expected": 30000090,
+            "actual": 30000100
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "taito",
     "title": "給与所得0円の上限を1,000円下げる",
     "before": "gross < 651_000",
     "after": "gross < 650_000",
     "caught": [
+      "nhiincome-salaryzero",
       "taitofee-salary-650999"
     ],
     "differences": [
+      {
+        "id": "nhiincome-salaryzero",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 0,
+            "actual": 999
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 0,
+            "actual": 29970
+          }
+        ]
+      },
       {
         "id": "taitofee-salary-650999",
         "rule": "taitofee",
@@ -31,6 +2227,7 @@
     "before": "gross - 650_000",
     "after": "gross - 740_000",
     "caught": [
+      "nhiincome-salarystart",
       "taitofee-salary-651000",
       "taitofee-salary-1899999",
       "taitofee-earner",
@@ -40,6 +2237,26 @@
       "taitofee-kid-two"
     ],
     "differences": [
+      {
+        "id": "nhiincome-salarystart",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 1000,
+            "actual": -89000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 30000,
+            "actual": -2670000
+          }
+        ]
+      },
       {
         "id": "taitofee-salary-651000",
         "rule": "taitofee",
@@ -877,6 +3094,7 @@
     "before": "gross - 1_950_000",
     "after": "gross - 1_900_000",
     "caught": [
+      "nhiincome-salaryend",
       "taitofee-max",
       "taitofee-younger",
       "taitofee-cap",
@@ -885,6 +3103,26 @@
       "taitofee-limit-kid"
     ],
     "differences": [
+      {
+        "id": "nhiincome-salaryend",
+        "rule": "nhiincome",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "salary",
+            "expected": 6550000,
+            "actual": 6600000
+          },
+          {
+            "key": "adjustedSen",
+            "expected": 196500000,
+            "actual": 198000000
+          }
+        ]
+      },
       {
         "id": "taitofee-max",
         "rule": "taitofee",

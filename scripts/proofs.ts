@@ -1664,6 +1664,51 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'nhiloss': {
+      equal(raw.length, 5)
+      const d = decide(kind, {
+        lossPaper: ['regular', 'waiting', 'excluded', 'none'][x],
+        lossAge: y,
+        lossCode: z,
+        lossCover: ['member', 'work', 'back', 'other'][u],
+      })
+      equal(d.status, v === 0 ? 'review' : v <= 2 ? 'met' : 'unmet')
+      equal(
+        d.values.group,
+        [
+          undefined,
+          'specific',
+          'justified',
+          'lossOutside',
+          'lossOld',
+          'lossExcluded',
+          'lossNone',
+          'lossWork',
+        ][v],
+      )
+      break
+    }
+    case 'nhispan': {
+      equal(raw.length, 6)
+      const d = decide(kind, { lossDay: new Date(Date.UTC(x, y - 1, z)).toISOString().slice(0, 10) })
+      equal(d.status, 'calculated')
+      equal(d.values.from, new Date(Date.UTC(Math.floor(u / 12), u % 12, 1)).toISOString().slice(0, 10))
+      const t = Number(raw[5])
+      equal(d.values.until, new Date(Date.UTC(Math.floor(t / 12), t % 12, 0)).toISOString().slice(0, 10))
+      equal(d.values.months, v)
+      break
+    }
+    case 'nhiincome': {
+      equal(raw.length, 5)
+      const d = decide(
+        kind,
+        x === 0 ? { lossBasis: 'net', lossSalary: y } : { lossBasis: 'gross', lossWage: y },
+      )
+      equal(d.status, z ? 'review' : 'calculated')
+      equal(d.values.salary, z ? undefined : u)
+      equal(d.values.adjustedSen, z ? undefined : v)
+      break
+    }
     case 'taitofee': {
       equal(raw.length, 24)
       const [
@@ -3671,6 +3716,9 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.nhiloss, 4 * 13 * 90 * 4)
+  assert.equal(counts.nhispan, 5 * 365 + 2)
+  assert.equal(counts.nhiincome, 2 * 10 * 201)
   assert.equal(counts.taitofee, (31 ** 2 + 23 ** 2) * 4 * 6)
   assert.equal(counts.taitopay, 100 * 100 * 4)
   assert.equal(counts.nhimonths, 5 * 4 * 12 * 12)
