@@ -1,0 +1,204 @@
+.plan-board [data-tone] {
+  --area: #175d4f;
+  --pale: #e2f1e9;
+  --edge: #c3ddcf;
+  --wash: #f4f9f6;
+}
+.plan-board [data-tone='blue'] {
+  --area: #285074;
+  --pale: #e2eef9;
+  --edge: #c6d9e8;
+  --wash: #f4f8fc;
+}
+.plan-board [data-tone='amber'] {
+  --area: #794920;
+  --pale: #f9eddb;
+  --edge: #e7d3b6;
+  --wash: #fcf8f3;
+}
+.plan-board [data-tone='wine'] {
+  --area: #703854;
+  --pale: #f4e5ef;
+  --edge: #e2c7d7;
+  --wash: #fdf7fb;
+}
+.ask-way {
+  margin: 14px 0;
+  scroll-margin-top: 24px;
+  container-type: inline-size;
+}
+.ask-way ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ask-way li {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.ask-way li:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.ask-way button {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--edge);
+  background: var(--wash);
+  color: var(--ink);
+  padding: 9px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 670;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+}
+.ask-way .way-no,
+.plan-answers [data-tone] h3 .plan-no {
+  background: var(--pale);
+  color: var(--area);
+  font-variant-numeric: tabular-nums;
+}
+.plan-answers .topic-note[data-tone] h3 .plan-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ask-way .way-no {
+  flex: none;
+  width: 23px;
+  height: 23px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  border-radius: 50%;
+}
+.way-name {
+  text-wrap: balance;
+}
+.way-name span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--area);
+  margin-bottom: 2px;
+  font-weight: 560;
+}
+.ask-way button svg {
+  margin-left: auto;
+  color: var(--area);
+  flex: none;
+}
+.ask-way button:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--pale);
+  border-color: var(--area);
+}
+.ask-way button:focus-visible,
+.ask-way-back button:focus-visible {
+  outline: 3px solid var(--area);
+  outline-offset: 2px;
+}
+.ask-way button[aria-current] .way-no {
+  color: white;
+  background: var(--area);
+}
+.plan-answers .topic-note[data-tone] {
+  background: #fff;
+  border-color: var(--edge);
+  scroll-margin-top: 24px;
+}
+.plan-answers .topic-note[data-destination] {
+  background: linear-gradient(var(--wash), #fff 75%);
+  border-color: var(--area);
+  border-width: 1px;
+}
+.plan-answers .topic-note[data-tone]:focus {
+  outline: 2px solid var(--area);
+  outline-offset: -2px;
+}
+.ask-way-back {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-top: 3px;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--edge);
+  color: var(--area);
+}
+.ask-way-back button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 620;
+  gap: 3px;
+  border: none;
+  border-radius: 8px;
+  padding: 0 4px;
+  background: none;
+  color: inherit;
+  min-height: 44px;
+  min-width: 44px;
+}
+.ask-way-back button:hover:enabled {
+  background: var(--pale);
+}
+.ask-way-back button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.ask-way-back span {
+  margin-inline: auto 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@container (min-width:590px) {
+  .ask-way ol:has(li:nth-child(3):last-child),
+  .ask-way ol:has(li:nth-child(6)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ask-way ol:is(:has(li:nth-child(3):last-child), :has(li:nth-child(6))) li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .ask-way button {
+    padding: 11px 13px;
+    gap: 10px;
+  }
+}
+@container (max-width:365px) {
+  .ask-way button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 8px 7px;
+  }
+  .ask-way .way-no {
+    width: 20px;
+    height: 20px;
+  }
+}
+@container (max-width:284px) {
+  .ask-way ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .ask-way button {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 360px) {
+  .ask-way-back {
+    gap: 0;
+  }
+  .ask-way-back button {
+    font-size: 12px;
+    padding: 0;
+  }
+}
