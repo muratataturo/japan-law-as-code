@@ -1,4 +1,4 @@
-import { sagaDelivery } from '../scripts/saga-cache.ts'
+import { sagaDelivery, sagaSize } from '../scripts/saga-cache.ts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import sources from '../data/references.lock.json' with { type: 'json' }
@@ -45,14 +45,15 @@ export function checkSignalTable(html: string) {
   })
 }
 export function signalDelivery(bytes: Uint8Array) {
-  assert.equal(bytes.byteLength, speedSource.bytes)
-  if (createHash('sha256').update(bytes).digest('hex') === speedSource.sha256) return 'identical'
+  const raw = createHash('sha256').update(bytes).digest('hex')
+  assert.ok(sagaSize(bytes.byteLength, raw), '佐賀県警のページのサイズか原本が変わりました。')
+  if (bytes.byteLength === speedSource.bytes && raw === speedSource.sha256) return 'identical'
   const digest = sagaDelivery(speedSource.url, bytes)
   assert.ok(
     digest && digest === speedSource.deliverySha256,
-    '佐賀県警の表があるページに配信時刻以外の変更があります。',
+    '佐賀県警の表があるページに末尾の配信時刻コメント以外の変更があります。',
   )
-  return 'timestamp'
+  return bytes.byteLength === speedSource.bytes ? 'timestamp' : 'comment'
 }
 export function verifiedDistances(bytes: Uint8Array) {
   signalDelivery(bytes)

@@ -13,6 +13,12 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
   accidentFaq,
+  accidentApplication,
+  reviewedApplication,
+  reviewedPension,
+  pensionCollection,
+  reviewedCommuting,
+  commutingGuide,
   supportPage,
   gunmaFaq,
   gunmaUntagged,
@@ -47,8 +53,10 @@ import {
   compareDownload,
   seniorPage,
   tempTreatPage,
+  jobFaq,
   medicalCeilingPage,
   hiringChangePage,
+  minimumGuide,
   nhiPage,
   injuryDeniedGuide,
   injuryInsuranceGuide,
@@ -67,6 +75,7 @@ import {
   restoreBreakTemplate,
   withoutTrailingScript,
   conversionPage,
+  trainingGuide,
   hoursPage,
   employmentProcedurePage,
   childcarePage,
@@ -125,6 +134,18 @@ test('賃金換算の2つのHTMLで既知のコメントと空白の表記だけ
   assert.equal(check(alt + '<!---->'), 'changed')
   assert.equal(check(alt.replace('&#160;', ' ')), 'changed')
   assert.equal(check(alt + extra), 'changed')
+  const training = alt.replace('1,080円', '離職日から1年') + '&#160;'.repeat(3)
+  const savedTraining = fingerprint(Buffer.from(ref.replace('1,080円', '離職日から1年') + '&nbsp;'.repeat(3)))
+  assert.deepEqual(restoreWageTemplate(trainingGuide, Buffer.from(training)), savedTraining)
+  for (const changed of [
+    training + '&#160;',
+    training.replace('1年', '2年'),
+    training + ' ',
+    training.replace('<!---->', ''),
+    training.replace('&#160;', ' '),
+  ])
+    assert.notDeepEqual(restoreWageTemplate(trainingGuide, Buffer.from(changed)), savedTraining)
+  assert.equal(restoreWageTemplate(trainingGuide + '?x', Buffer.from(training)), undefined)
   const hoursAlt = alt.replace('&#160;', '')
   assert.deepEqual(
     restoreWageTemplate(hoursPage, Buffer.from(hoursAlt)),
@@ -221,6 +242,7 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
     [injuryInsuranceGuide, '', 1],
     [medicalCeilingPage, '', 1],
     [hiringChangePage, '', 0],
+    [minimumGuide, '', 0],
     [injuryWaitGuide, '', 0],
     [injuryPayGuide, '', 1],
     [injuryClaimPage, '', 5],
@@ -281,6 +303,11 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   const expected = '<!--\r\n\r\n-->'.repeat(5) + '<!---->'.repeat(4) + '<p>休憩時間</p>' + '&#160;'.repeat(11)
   assert.deepEqual(restoreBreakTemplate(seniorPage, Buffer.from(senior)), fingerprint(Buffer.from(expected)))
   assert.equal(restoreBreakTemplate(seniorPage, Buffer.from(senior + '&nbsp;')), undefined)
+  const faq = '\r\n\r\n' + senior + '&nbsp;'.repeat(61)
+  const targetFAQ = fingerprint(Buffer.from('\r\n\r\n' + expected + '&#160;'.repeat(61)))
+  assert.deepEqual(restoreBreakTemplate(jobFaq, Buffer.from(faq)), targetFAQ)
+  for (const text of [faq.trimStart(), faq.replace('時間', '日数'), faq + '&nbsp;', faq.slice(0, -6)])
+    assert.notDeepEqual(restoreBreakTemplate(jobFaq, Buffer.from(text)), targetFAQ)
   const temp = senior + '&nbsp;'.repeat(56)
   const template = (text: string) => restoreBreakTemplate(tempTreatPage, Buffer.from(text))
   const target = fingerprint(Buffer.from(expected + '&#160;'.repeat(56)))
@@ -475,7 +502,7 @@ test('広島市5ページの既知の末尾タグに限り配信値を復元し�
   }
 })
 
-test('住民税FAQ31件は所定の末尾タグだけが変わる場合に限り比較用の指紋を維持する', () => {
+test('住民税などのFAQ32件は所定の末尾タグだけが変わる場合に限り比較用の指紋を維持する', () => {
   assert.equal(taxGuidePages.size, 32)
   const tag =
     '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=123" async></script>'
@@ -939,4 +966,72 @@ test('群馬県警の国外免許案内は末尾の指定配信タグ1つだけ�
   ])
     assert.equal(withoutTrailingScript(body(s), gunmaPermit), undefined)
   assert.notDeepEqual(withoutTrailingScript(body(script + script), gunmaPermit), fingerprint(body('')))
+})
+
+test('交通事故証明書の申請方法は確認済みの2版のみ。FAQ、第三の値、ずれたサイズとも区別する', () => {
+  const a = {
+    url: accidentApplication,
+    bytes: 122591,
+    sha256: 'fcf852fd58448c166e33c6780669dd0b47737793a3bfebe5e076c19c78e317c9',
+  }
+  const b = {
+    url: accidentApplication,
+    bytes: 123651,
+    sha256: 'b3a2c1c68d07d8e446f76859da7787aa620db1c4b595fc999fe253caa5cc827d',
+  }
+  assert.ok(reviewedApplication(a, b))
+  assert.ok(reviewedApplication(b, a))
+  assert.ok(!reviewedApplication(a, a))
+  for (const key of [a, b]) {
+    const other = key === a ? b : a
+    for (const change of [
+      { url: accidentFaq },
+      { url: key.url + '?extra' },
+      { sha256: key.sha256.slice(1) + '0' },
+      { bytes: key.bytes - 1 },
+      { bytes: other.bytes },
+    ]) {
+      assert.ok(!reviewedApplication({ ...key, ...change }, other))
+      assert.ok(!reviewedApplication(other, { ...key, ...change }))
+    }
+  }
+  assert.equal(
+    publishedPage(
+      accidentApplication,
+      Buffer.from(
+        '<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="' + 'A'.repeat(63848) + '" />',
+      ),
+    ),
+    undefined,
+  )
+})
+
+test('西東京市のFAQ入替と広島市の通勤手当FAQ配信値はURL、ハッシュ、サイズが揃った2版だけを認める', () => {
+  for (const [fn, url, bytesA, shaA, bytesB, shaB] of [
+    [
+      reviewedPension,
+      pensionCollection,
+      38006,
+      '30fd5a78f6f4362b28526f663e7b548c0d3dd66fda08d2402b832fe23c1fc48b',
+      38080,
+      '13af2254c822d19d55f6f96b376eb37fe75e17a3ef8ec70203a08ec952d77798',
+    ],
+    [
+      reviewedCommuting,
+      commutingGuide,
+      46573,
+      'fc8af71a6bc392a0f248efa0f2d9bf761a83abc54d18b348beaf576e6621ec18',
+      46573,
+      'cc1173c931c3fc8c4d2dd7de79fecaa7f3b67332edb8b69ddc7389dd140deada',
+    ],
+  ] as const) {
+    const a = { url, bytes: bytesA, sha256: shaA },
+      b = { url, bytes: bytesB, sha256: shaB }
+    assert.ok(fn(a, b))
+    assert.ok(fn(b, a))
+    assert.ok(!fn(b, b))
+    assert.ok(!fn(a, { ...b, url: url + '?v=1' }))
+    assert.ok(!fn({ ...a, bytes: bytesA + 1 }, b))
+    assert.ok(!fn(a, { ...b, sha256: 'd' + shaB.slice(1) }))
+  }
 })
