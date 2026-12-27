@@ -1,17 +1,17 @@
 {
-  "engineId": "d7cd7e7e0770d7bbf2cf88f500de273a2a02caae5e3379bbc182f5a3355536ff",
-  "overall": 13381904,
+  "engineId": "2aa51434d244559d26ce6f9fb83568936984f5c5ae45fa9186239c149aa7521b",
+  "overall": 13443227,
   "counts": {
-    "unmet": 3078537,
-    "met": 3640878,
-    "review": 547842,
-    "missing": 36625,
-    "invalid": 415812,
-    "calculated": 5662210
+    "unmet": 3078540,
+    "met": 3640881,
+    "review": 556897,
+    "missing": 45695,
+    "invalid": 422180,
+    "calculated": 5699034
   },
-  "examples": 5158,
-  "exampleDigest": "df525f25b0bf66c85df3ca04a85d0af7e215563fd4cf36e4c594fd31a2d231c7",
-  "scenariosHash": "07b8e1a8d99beb6d8ccafe326b8b654bf63874bc656d8824eab94297a3981125",
+  "examples": 5278,
+  "exampleDigest": "15b06cbc22aaea3b5b1ff2561a854ffeba2a07b6b739315cfcc7505596447503",
+  "scenariosHash": "d375c1b47b4ba57c6926de36ed1aebca56dfe08232a33316f8bc4106a5c02c05",
   "results": [
     {
       "rule": "wage",
@@ -5372,12 +5372,107 @@
       },
       "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
       "refs": [
+        "traffic.120.1",
+        "traffic.120.3",
         "traffic.125.1",
         "traffic.125.2",
         "traffic.125.3",
         "traffic.20.1",
         "traffic.20.2",
         "traffic.20.3",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "arrowrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 5,
+        "review": 8,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "90f4418f2360db5827685646ed48db10920b6889ab7e2111826756b3a3591ddd",
+      "refs": [
+        "traffic.120.1",
+        "traffic.120.3",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.34.5",
+        "traffic.35.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "priorityrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 4,
+        "review": 9,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "ea3341a67a07f71f50b91c8ae3ffd649a67ca2a22a10c0030022ab9a4c340a03",
+      "refs": [
+        "traffic.120.1",
+        "traffic.120.3",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.20_2.1",
+        "trafficOrder.10.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "towrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 2,
+        "review": 11,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "fdcd031ca000ce8dc4087b6dfd199518f8758fdfc419d6313a0456d9a0653529",
+      "refs": [
+        "traffic.120.1",
+        "traffic.120.3",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.51_4.1",
+        "traffic.75_8_2.1",
+        "traffic.75_8_2.2",
+        "traffic.75_8_2.3",
+        "traffic.75_8_2.4",
         "trafficOrder.33_2.3",
         "trafficOrder.45.1"
       ]
@@ -5684,6 +5779,96 @@
         "labor.116.2",
         "labor.14.2",
         "labor.20.1"
+      ]
+    },
+    {
+      "rule": "buslane",
+      "source": "checks/lanes.ts",
+      "method": "時間外・専用・優先、対象5区分、例外と混雑・接近を組み合わせて確認。後から不要になった入力を拒否する。",
+      "rows": 107,
+      "counts": {
+        "calculated": 19,
+        "invalid": 69,
+        "review": 8,
+        "missing": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 5,
+        "missing": 9
+      },
+      "sequenceHash": "247729b6cc1e59d6cb91e1504c1f245e22cce13c14b91563aeeefc715c0a4bd0",
+      "refs": [
+        "traffic.20.1",
+        "traffic.20.2",
+        "traffic.20.3",
+        "traffic.20_2.1",
+        "traffic.34.1",
+        "traffic.70.1",
+        "trafficOrder.10.1"
+      ]
+    },
+    {
+      "rule": "arrowlane",
+      "source": "checks/lanes.ts",
+      "method": "方向別の指定、一般原付の直進と左右折、二段階の場所、緊急車両・工事と指定方向を交差。未回答・古い入力も検査。",
+      "rows": 111,
+      "counts": {
+        "calculated": 12,
+        "review": 9,
+        "invalid": 71,
+        "missing": 13,
+        "unmet": 3,
+        "met": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "invalid": 3,
+        "missing": 11,
+        "unmet": 25,
+        "met": 26
+      },
+      "sequenceHash": "960cc55da360a130a975426e8c30999ed586b26df70df71ab7d950a573f5e7ce",
+      "refs": [
+        "traffic.18.1",
+        "traffic.26_2.2",
+        "traffic.26_2.3",
+        "traffic.34.5",
+        "traffic.35.1",
+        "traffic.40.1",
+        "traffic.40.2"
+      ]
+    },
+    {
+      "rule": "towlane",
+      "source": "checks/lanes.ts",
+      "method": "けん引の構造、総重量1～3,000kgの全整数と上限、道路区分と例外全種。重い被けん引車の判定と追越し位置を別々に照合。",
+      "rows": 60832,
+      "counts": {
+        "review": 9010,
+        "invalid": 6027,
+        "missing": 9013,
+        "calculated": 36782
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 2,
+        "missing": 9,
+        "calculated": 16
+      },
+      "sequenceHash": "28c2ab108a9ba1e030385a0c9acea955a2a8558cedd06ee17be39dcdd51b8fc7",
+      "refs": [
+        "traffic.23.1",
+        "traffic.26_2.3",
+        "traffic.40.2",
+        "traffic.51_4.1",
+        "traffic.75_4.1",
+        "traffic.75_8_2.1",
+        "traffic.75_8_2.2",
+        "traffic.75_8_2.3",
+        "traffic.75_8_2.4"
       ]
     },
     {

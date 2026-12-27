@@ -20,10 +20,10 @@ import { inspectQuestion } from '../checks/compound-report.ts'
 const find = (id: string) => offenceExamples.find((e) => e.id === id)!
 const ids = (q: string) => topicsFor(q).topics.map((t) => t.id)
 const ordinary = { rateUse: 'plain', rateCar: 'car' }
-test('14テーマの通常・境界・保留・不正・不足を再計算。判定できたときだけ表の行を記録する', async () => {
-  assert.equal(offenceIds.size, 14)
-  assert.equal(offenceExamples.length, 326)
-  assert.equal(offenceSuites.length, 14)
+test('17テーマの通常・境界・保留・不正・不足を再計算。判定できたときだけ表の行を記録する', async () => {
+  assert.equal(offenceIds.size, 17)
+  assert.equal(offenceExamples.length, 380)
+  assert.equal(offenceSuites.length, 17)
   const ok = new Set<string>()
   for (const e of offenceExamples) {
     const r = await issue(e.rule, e.facts, 'test', e.id)
@@ -47,7 +47,7 @@ test('14テーマの通常・境界・保留・不正・不足を再計算。判
     }
     assert.equal(await replay(r, 'test'), 'match', e.id)
   }
-  assert.equal(ok.size, 134)
+  assert.equal(ok.size, 145)
 })
 test('点灯と点滅の反則金は別行、点数は同一行。表の改変と古い版を区別する', async () => {
   const r = await issue('sigrate', find('sigrate-compare-car').facts, 'test')
@@ -114,7 +114,7 @@ test('すべての選択欄で言い換えを単独回答として認識。否�
         assert.equal(readReply(rule, key, {}, label + 'とは言っていません').kind, 'error', name + ' ' + label)
       }
   }
-  assert.equal(fields, 32)
+  assert.equal(fields, 38)
 })
 test('車種はその違反の条件。6車種同士と未確定の語を、並びと区切りを変えて照合する', () => {
   const vehicles = [
@@ -300,6 +300,9 @@ test('反則金表全109種別と基礎点数表全132種別に含まれる別�
     安全運転義務違反: 'saferate',
     通行区分違反: 'sectionrate',
     通行帯違反: 'bandrate',
+    指定通行区分違反: 'arrowrate',
+    路線バス等優先通行帯違反: 'priorityrate',
+    牽引自動車本線車道通行帯違反: 'towrate',
   }
   assert.deepEqual([rateEntries.length, pointEntries.length], [109, 132])
   for (const group of [rateEntries, pointEntries]) {
@@ -321,9 +324,14 @@ test('反則金表全109種別と基礎点数表全132種別に含まれる別�
   ]) {
     assert.deepEqual(
       ids(title + 'は何点？').filter((k) => offenceIds.has(k)),
-      [],
+      title === '本線車道の通行帯違反'
+        ? []
+        : [title.includes('指定') ? 'arrowrate' : title.includes('バス') ? 'priorityrate' : 'towrate'],
       title,
     )
   }
-  assert.deepEqual([...offenceRequests('指定通行区分違反と通行区分違反の反則金は？').keys()], ['sectionrate'])
+  assert.deepEqual(
+    [...offenceRequests('指定通行区分違反と通行区分違反の反則金は？').keys()],
+    ['arrowrate', 'sectionrate'],
+  )
 })

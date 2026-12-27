@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import { LicenceFineBadge, showLicenceFine } from './lic-fine.tsx'
+import { LaneBadge, showLane, LaneNotice } from './lanes.tsx'
 import { TermBadge, showsTerm } from './term.tsx'
 import { PhoneBadge, showPhone } from './phone-fine.tsx'
 import { CreditBadge, showCredits } from './credits.tsx'
@@ -213,6 +214,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <LaneNotice plan={plan} choose={choose} />
       <OffenceNotice plan={plan} choose={choose} />
       <VelocityNotice plan={plan} />
       <SpacingNotice plan={plan} choose={choose} />
@@ -309,7 +311,9 @@ export function PlanBoard({
                     <span className="plan-label">
                       <strong>{rule.name}</strong>
                       {complete ? (
-                        showsTerm(decision) ? (
+                        showLane(decision) ? (
+                          <LaneBadge d={decision} />
+                        ) : showsTerm(decision) ? (
                           <TermBadge d={decision} />
                         ) : showLicenceFine(decision) ? (
                           <LicenceFineBadge />

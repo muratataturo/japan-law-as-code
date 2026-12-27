@@ -5,6 +5,7 @@ import { creditsJourneys } from './credits-consult.ts'
 import { mobileJourneys } from './mobile-consult.ts'
 import { permitJourneys } from './permit-consult.ts'
 import { fixedJourneys } from './fixed-consult.ts'
+import { roadlaneJourneys } from './roadlane-consult.ts'
 import { passingJourneys } from './passing-consult.ts'
 import { movementJourneys } from './manoeuvre-consult.ts'
 import { reliefJourneys } from './pension-relief-consult.ts'
@@ -40,6 +41,7 @@ export const journeys: Journey[] = [
   ...mobileJourneys,
   ...permitJourneys,
   ...fixedJourneys,
+  ...roadlaneJourneys,
   ...passingJourneys,
   ...movementJourneys,
   ...feeJourneys,

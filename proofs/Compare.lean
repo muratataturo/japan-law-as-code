@@ -690,6 +690,28 @@ def compareTerms : IO Unit := do
       for r in [:3] do
         emit "termrenew" [a,g,r,termDeemed a g r]
 
+def compareLanes : IO Unit := do
+  for s in [:4] do
+    for v in [:5] do
+      for r in [:4] do
+        for f in [:4] do
+          emit "buslane" [s,v,r,f,busLaneAction s v r f]
+  for s in [:3] do
+    for v in [:5] do
+      for t in [:3] do
+        for r in [:4] do
+          for d in [:4] do
+            emit "arrowlane" [s,v,t,r,d,arrowLaneAction s v t r d]
+  for u in [:3] do
+    for kg in [1,749,750,751,199999,200000] do
+      for road in [:5] do
+        for why in [:6] do
+          emit "towlane" [u,kg,road,why,trailerLane u kg road why]
+  for kg in [1:3001] do
+    for road in [:3] do
+      for why in [:6] do
+        emit "towlane" [0,kg,road,why,trailerLane 0 kg road why]
+
 def compareCredits : IO Unit := do
   for prior in [:37] do
     for span in [:37] do
@@ -717,7 +739,7 @@ def compareOffences : IO Unit := do
     ("lanerate", [15]),
     ("saferate", [16]),
     ("sectionrate", [17]),
-    ("bandrate", [18])]
+    ("bandrate", [18]), ("arrowrate", [19]), ("priorityrate", [20]), ("towrate", [21])]
   for (id, ks) in cases do
     for u in [1:7] do
       emit id [u,0,0,offenceAllowed ks.head! 0 u,offenceYen ks.head! 0 u,offenceScore ks.head! 0 u]
@@ -1060,6 +1082,7 @@ def main (args : List String) : IO Unit := do
   compareMobile
   compareLicfine
   compareTerms
+  compareLanes
   compareCredits
   compareOffences
   compareVelocity

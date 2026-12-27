@@ -4,6 +4,15 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['buslane-stale', { hidden: ['busFlow'], status: 'calculated', values: { busApplies: 1, busAvoid: 1 } }],
+  ['buslane-stale-sign', { hidden: ['busKind'], status: 'calculated', values: { busApplies: 0 } }],
+  ['arrowlane-stale', { hidden: ['arrowWhy'], status: 'calculated', values: { arrowApplies: 0 } }],
+  [
+    'arrowlane-prior',
+    { hidden: ['arrowTwo'], status: 'unmet', values: { arrowApplies: 1, arrowFollows: 0 } },
+  ],
+  ['towlane-stale', { hidden: ['towRoad'], status: 'calculated', values: { towHeavy: 0 } }],
+  ['towlane-prior', { hidden: ['trailerGross'], status: 'review', values: {} }],
   ['termnotice-stale', { hidden: ['termCount'], status: 'review', values: {} }],
   ['termletter-stale', { hidden: ['letterAsked'], status: 'review', values: {} }],
   ['termcap-stale', { hidden: ['capChange'], status: 'review', values: {} }],
@@ -33,6 +42,9 @@ export const unreachableInputs = new Map<string, Expected>([
     'giverate',
     'lanerate',
     'saferate',
+    'arrowrate',
+    'priorityrate',
+    'towrate',
     'sectionrate',
     'bandrate',
   ].map((id): [string, Expected] => [id + '-old', { hidden: ['rateCar'], status: 'review', values: {} }]),

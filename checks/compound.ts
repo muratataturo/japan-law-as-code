@@ -5,6 +5,7 @@ import { creditsExamples } from './credits-consult.ts'
 import { mobileExamples } from './mobile-consult.ts'
 import { permitExamples } from './permit-consult.ts'
 import { fixedExamples } from './fixed-consult.ts'
+import { roadlaneExamples } from './roadlane-consult.ts'
 import { passingExamples } from './passing-consult.ts'
 import { movementExamples } from './manoeuvre-consult.ts'
 import { reliefExamples } from './pension-relief-consult.ts'
@@ -12782,6 +12783,7 @@ export const compoundExamples = [
   ...mobileExamples,
   ...permitExamples,
   ...fixedExamples,
+  ...roadlaneExamples,
   ...passingExamples,
   ...movementExamples,
   ...feeExamples,

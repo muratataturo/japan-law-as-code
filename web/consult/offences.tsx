@@ -1,3 +1,4 @@
+import { laneSets } from './lanes.tsx'
 import { useState } from 'react'
 import { ArrowRight, ArrowUpRight, ChevronDown, ClipboardCheck, Scale, TableProperties } from 'lucide-react'
 import { progress } from '../../src/consult/dialog.ts'
@@ -6,6 +7,7 @@ import { type Decision, type Facts } from '../../src/engine.ts'
 import {
   offenceIds,
   offenceById,
+  lanePenalty,
   offenceSelections,
   listedVariants,
   type Offence,
@@ -37,7 +39,11 @@ export function OffenceBadge() {
 // Browse only a supplied, in-scope table. No simulated fact is saved.
 // In the expressway row, a dash must never look like a zero-yen ticket.
 function Comparison({ entry, original }: { entry: OffenceVariant; original: VehicleType }) {
-  const allowed = vehicleCodes.filter((v) => entry.key !== 'express' || (v !== 'bike' && v !== 'moped'))
+  const allowed = vehicleCodes.filter((v) =>
+    entry.applicable
+      ? entry.applicable.includes(v)
+      : entry.key !== 'express' || (v !== 'bike' && v !== 'moped'),
+  )
   const rows = allowed.map((v) => rateSelection(entry.title, entry.name, v))
   const max = Math.max(...rows.map((r) => r.fee!.yen!))
   const [pick, setPick] = useState<VehicleType>(allowed.includes(original) ? original : 'car')
@@ -65,6 +71,15 @@ function Comparison({ entry, original }: { entry: OffenceVariant; original: Vehi
           </button>
         ))}
       </div>
+      {entry.applicable && (
+        <p className="of-help">
+          {vehicleCodes
+            .filter((v) => !allowed.includes(v))
+            .map((v) => vehicleTypes[v])
+            .join('・')}
+          は警視庁の一覧に金額の記載がないため、比較から外しています。
+        </p>
+      )}
       {entry.key === 'express' && (
         <div className="of-help">一般原付と自転車は、高速道路の比較から外しています。</div>
       )}
@@ -173,6 +188,15 @@ export function OffenceResult({ decision: d, facts: f }: { decision: Decision; f
         </div>
       </div>
       <RateCards rows={rows} />
+      {lanePenalty(o.id) && (
+        <details className="of-explorer">
+          <summary>
+            反則金と罰金はどう違う？
+            <ChevronDown size={16} aria-hidden />
+          </summary>
+          <p className="of-help">{lanePenalty(o.id)}実際に科される金額はここでは判断しません。</p>
+        </details>
+      )}
       {rows.length > 1 ? (
         <div className="of-help">各区分は独立した例です。実際に同時に起きた場合の合計は示していません。</div>
       ) : null}
@@ -190,7 +214,7 @@ export function OffenceNotice({ plan, choose }: { plan: Plan; choose: (id: strin
   const combined = plan.items.some(
     (i) => i.session.facts.rateUse === 'combined' || i.session.facts.paceUse === 'combined',
   )
-  const income = plan.items.some((i) => i.session.rule.id === 'salary')
+  const income = plan.items.some((i) => i.session.rule.id === 'salary') && !laneSets(plan).length
   const payment = plan.items.some((i) =>
     ['ticketpay', 'ticketdays', 'ticketslip'].includes(i.session.rule.id),
   )

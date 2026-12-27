@@ -1,6 +1,6 @@
 import type { Facts } from '../engine.ts'
 import { tariffSubject, jointCharge, tariffContext } from '../router/offences.ts'
-import { independentGap, roadQuestion } from '../router/velocity.ts'
+import { independentGap, speedClause } from '../router/velocity.ts'
 import { speedInactive } from '../rules/velocity.ts'
 import { smallNumbers } from './numbers.ts'
 
@@ -228,7 +228,7 @@ function speeds(input: string): ReadSpeeds {
   return empty
 }
 function speedText(text: string) {
-  return roadQuestion(independentGap(text)?.speed ?? text).replace(
+  return speedClause(independentGap(text)?.speed ?? text).replace(
     /[〇零一二三四五六七八九十百]+(?=km|キロ|歳)/g,
     smallNumbers,
   )

@@ -1,3 +1,5 @@
+import { laneIds } from '../router/lanes.ts'
+import { laneReplies } from './lanes.ts'
 import { termIds } from '../rules/term.ts'
 import { fixedReplies } from './term.ts'
 import { spacingIds } from '../router/spacing.ts'
@@ -96,6 +98,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
   if (Object.hasOwn(creditReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(offenceReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(laneReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(fixedReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceFineReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(phoneReplies, rule.id + '.' + key)) return true
@@ -198,6 +201,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   if (
     creditIds.has(rule.id) ||
     offenceIds.has(rule.id) ||
+    laneIds.has(rule.id) ||
     termIds.has(rule.id) ||
     rule.id === 'licfine' ||
     rule.id === 'phonefine' ||
