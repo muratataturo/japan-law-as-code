@@ -690,6 +690,32 @@ def compareTerms : IO Unit := do
       for r in [:3] do
         emit "termrenew" [a,g,r,termDeemed a g r]
 
+def compareLighting : IO Unit := do
+  for t in [:5] do
+    for r in [:3] do
+      for v in [:5] do
+        for n in [0, 1, 9999, 10000] do
+          emit "carlamp" [t,r,n,v,travelLights t r n v]
+        if (t = 1 ∨ t = 4) ∧ r < 2 then
+          for n in [2:1001] do
+            emit "carlamp" [t,r,n,v,travelLights t r n v]
+  for r in [:3] do
+    for g in [:4] do
+      for a in [:4] do
+        for w in [1:1001] do
+          emit "parklamp" [w,r,g,a,stoppedLights w r g a]
+        emit "parklamp" [100000,r,g,a,stoppedLights 100000 r g a]
+  for p in [:5] do
+    for k in [:5] do
+      for c in [1, 1000000] do
+        emit "lowbeam" [p,k,c,beamAction p k c]
+      if p < 2 ∧ k < 3 then
+        for c in [2:12001] do
+          emit "lowbeam" [p,k,c,beamAction p k c]
+  for s in [:4] do
+    for t in [:4] do
+      emit "mudsplash" [s,t,splashAction s t]
+
 def compareLanes : IO Unit := do
   for s in [:4] do
     for v in [:5] do
@@ -1082,6 +1108,7 @@ def main (args : List String) : IO Unit := do
   compareMobile
   compareLicfine
   compareTerms
+  compareLighting
   compareLanes
   compareCredits
   compareOffences

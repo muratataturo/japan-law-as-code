@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { lightingIds } from '../../router/lighting.ts'
 import { laneIds } from '../../router/lanes.ts'
 import { termIds } from '../../rules/term.ts'
 import { creditIds } from '../../router/credits.ts'
@@ -696,6 +697,31 @@ const notes: Record<string, Overview> = {
     'traffic.125.1',
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
+  ],
+  carlamp: [
+    '夜は日没時から日出時まで原則点灯です。昼間でも、暗くて視界が一般道で50m以下、高速自動車国道・自動車専用道路で200m以下なら点灯します。夜のトンネルでは照明で明瞭に見える距離を別に確認します。',
+    'traffic.52.1',
+    'trafficOrder.18.1',
+    'trafficOrder.18.3',
+    'trafficOrder.19.1',
+  ],
+  parklamp: [
+    '夜間などに対象の自動車を幅員5.5m以上の道路に停めるときは、ハザードか尾灯をつけます。基準に適合する駐車灯も使えます。照明や停止表示器材による例外は一般道だけです。',
+    'traffic.52.1',
+    'trafficOrder.18.2',
+    'trafficOrder.19.1',
+  ],
+  lowbeam: [
+    '夜間や昼間の暗い場所で、行き違いや直後の走行によりほかの車両等を妨げるおそれがあれば、光度や装備に応じて灯火を操作します。対向車や前車をまぶしくさせないよう、早めに下向きにしてください。',
+    'traffic.52.2',
+    'trafficOrder.20.1',
+    'trafficOrder.19.1',
+    'traffic.70.1',
+  ],
+  mudsplash: [
+    '水たまりやぬかるみでは、泥よけ器や徐行などで泥や汚水をはねて他人に迷惑をかけないようにします。対策を一つ取っただけで十分とは限りません。',
+    'traffic.71.1',
+    'traffic.70.1',
   ],
   buslane: [
     '専用通行帯と優先通行帯で条件が変わります。優先通行帯では、混雑で出られなくなるときは原則として入らず、走行中に後ろから路線バス等が近づいたら、正常な運行を妨げないよう速やかに出ます。',
@@ -2634,6 +2660,7 @@ export function showPrinciple(text: string, id: string) {
     dutyIds.has(id) ||
     creditIds.has(id) ||
     offenceIds.has(id) ||
+    lightingIds.has(id) ||
     laneIds.has(id) ||
     termIds.has(id) ||
     id === 'licfine' ||

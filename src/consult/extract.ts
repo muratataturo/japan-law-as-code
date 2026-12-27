@@ -1,3 +1,4 @@
+import { lightingFacts } from './lighting.ts'
 import { laneFacts } from './lanes.ts'
 import { separateNotice } from '../router/term.ts'
 import { fixedFacts } from './term.ts'
@@ -300,6 +301,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   }
   // The sender's dispatch date is not evidence of receipt.
   if (rule.id === 'notice' && mailedDismissal(question.normalize('NFKC').replace(/\s/g, ''))) return {}
+  const lamps = lightingFacts(rule, question === rule.name ? '' : question)
+  if (lamps) return lamps
   const lanes = laneFacts(rule, question === rule.name ? '' : question)
   if (lanes) return lanes
   const fixed = fixedFacts(rule, question === rule.name ? '' : question, today)

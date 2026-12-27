@@ -899,6 +899,22 @@ const amounts: Record<string, Row> = {
     noticeFrom: ['通知対象の下限', '点'],
     noticeTo: ['通知対象の上限', '点'],
   },
+  carlamp: {
+    lampDuty: ['走行時の点灯義務', '条件'],
+    head: ['前照灯の点灯が必要', '条件'],
+    side: ['車幅灯の点灯が必要', '条件'],
+    tail: ['尾灯の点灯が必要', '条件'],
+    plate: ['番号灯の点灯が必要', '条件'],
+  },
+  parklamp: {
+    parkLamp: ['ハザードまたは尾灯の点灯義務', '条件'],
+    lit: ['ハザードまたは尾灯を点灯中', '条件'],
+  },
+  lowbeam: {
+    dimSituation: ['相手を妨げるおそれのある場面', '条件'],
+    dimMethod: ['光度と装備に応じた操作', '分類'],
+  },
+  mudsplash: { sprayDuty: ['飛散で他人に迷惑を及ぼさない義務', '条件'] },
   buslane: {
     busApplies: ['指定と車両の範囲', '条件'],
     busAvoid: ['通行を避ける', '条件'],
@@ -1223,6 +1239,11 @@ const roadLabels: Record<string, Record<string, string>> = {
     view: '見通せない',
     risk: '対向車などへの影響',
     narrow: '法17条5項4号に該当',
+  },
+  lowbeam: {
+    below: '光度が1万カンデラを超えない',
+    switch: '走行用前照灯から切り替える',
+    dip: '光度を減じるか下向きにする',
   },
   passside: { right: '右側', left: '左側', exception: '軌道が左端の例外' },
   passdouble: { blocked: '開始禁止', type: '先頭の車種が対象外', none: '前車は追越しをしない' },

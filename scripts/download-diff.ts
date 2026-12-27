@@ -474,8 +474,8 @@ export function publishedPage(url: string, bytes: Buffer) {
   return createHash('sha256').update(body, 'latin1').digest('hex')
 }
 
-function confirmedPair(url: string, first: string, second: string) {
-  const versions = new Set([first, second])
+function confirmedVersions(url: string, first: string, second: string, ...additional: string[]) {
+  const versions = new Set([first, second, ...additional])
   return (a: Fingerprint & { url: string }, b: Fingerprint & { url: string }) =>
     a.sha256 !== b.sha256 && [a, b].every((x) => x.url === url && versions.has(x.bytes + '/' + x.sha256))
 }
@@ -483,7 +483,7 @@ function confirmedPair(url: string, first: string, second: string) {
 // Two complete pages compared on 2026-12-28 JST. The only difference
 // was one hidden __VIEWSTATE value. Never accept a third value implicitly.
 export const accidentApplication = 'https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx'
-export const reviewedApplication = confirmedPair(
+export const reviewedApplication = confirmedVersions(
   accidentApplication,
   '122591/fcf852fd58448c166e33c6780669dd0b47737793a3bfebe5e076c19c78e317c9',
   '123651/b3a2c1c68d07d8e446f76859da7787aa620db1c4b595fc999fe253caa5cc827d',
@@ -492,7 +492,7 @@ export const reviewedApplication = confirmedPair(
 // Only the three suggested FAQ links changed. Check both complete files.
 export const pensionCollection =
   'https://www.city.nishitokyo.lg.jp/kurasi/zeikin/kozinsiminzei/nenkintokucyo.html'
-export const reviewedPension = confirmedPair(
+export const reviewedPension = confirmedVersions(
   pensionCollection,
   '38006/30fd5a78f6f4362b28526f663e7b548c0d3dd66fda08d2402b832fe23c1fc48b',
   '38080/13af2254c822d19d55f6f96b376eb37fe75e17a3ef8ec70203a08ec952d77798',
@@ -501,20 +501,21 @@ export const reviewedPension = confirmedPair(
 // The final delivery tag used ns=5, cb=887050092. Keep the ordinary ns=1..4
 // check unchanged on all 32 pages, including this one.
 export const commutingGuide = 'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html'
-export const reviewedCommuting = confirmedPair(
+export const reviewedCommuting = confirmedVersions(
   commutingGuide,
   '46573/fc8af71a6bc392a0f248efa0f2d9bf761a83abc54d18b348beaf576e6621ec18',
   '46573/cc1173c931c3fc8c4d2dd7de79fecaa7f3b67332edb8b69ddc7389dd140deada',
 )
 
-// The Nakano NHI page was observed alternating between these two exact
-// responses. The complete diff was confined to the suggested-links block.
+// The Nakano NHI page served three exact responses. Both longer versions
+// add only a four-link suggestion after line 285. Last checked 2026-12-28 JST.
 // Do not skip any markup when an unseen version appears.
 export const nakanoEnrollment = 'https://www.city.tokyo-nakano.lg.jp/kurashi/hoken/tetsuduki/kanyu.html'
-export const reviewedEnrollment = confirmedPair(
+export const reviewedEnrollment = confirmedVersions(
   nakanoEnrollment,
   '30836/fc2205416cbdf4497ef7d46222dd589db56cf47c8e558b9ce389827d1a64d9b9',
   '31691/071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3',
+  '31814/178a1ee930cc2f3d0e9f75f4a5504fdff6ee3c131a01329929cb0e549ad5143e',
 )
 
 // Full and compact HTML served for this exact announcement. Reviewed on

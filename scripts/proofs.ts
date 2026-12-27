@@ -1800,6 +1800,81 @@ function compare(line: string) {
       }
       break
     }
+    case 'carlamp': {
+      equal(raw.length, 5)
+      const f: Facts = { lightTime: ['night', 'dark', 'clear', 'other', 'night'][x] }
+      if (x === 0 || x === 4) f.lampTunnel = x === 0 ? 'road' : 'lit'
+      const threshold = [50, 200][y]
+      if (x === 1 || x === 4) {
+        f.lightRoad = ['street', 'fast', 'other'][y]
+        if (y < 2) f[x === 1 ? 'darkRange' : 'lampAhead'] = z
+      }
+      if (x === 0 || (y < 2 && ((x === 1 && z <= threshold) || (x === 4 && z < threshold))))
+        f.lampVehicle = ['car', 'pull', 'drawn', 'moped', 'other'][u]
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : 'calculated')
+      assert.deepEqual(
+        d.values,
+        [
+          {},
+          { lampDuty: 0 },
+          { lampDuty: 1, head: 1, side: 1, tail: 1, plate: 1 },
+          { lampDuty: 1, head: 1, side: 1, tail: 0, plate: 0 },
+          { lampDuty: 1, head: 0, side: 1, tail: 1, plate: 1 },
+          { lampDuty: 1, head: 1, side: 0, tail: 1, plate: 0 },
+        ][v],
+        line,
+      )
+      break
+    }
+    case 'parklamp': {
+      equal(raw.length, 5)
+      const f: Facts = { lightTime: 'night', parkType: 'car', parkWidth: x }
+      if (x >= 550) {
+        f.lightRoad = ['street', 'fast', 'other'][y]
+        if (y < 2) f.parkEquip = ['none', 'hazard', 'parking', 'other'][z]
+        if (y === 0 && z === 0) f.parkPlace = ['none', 'lit', 'sign', 'other'][u]
+      }
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : 'calculated')
+      assert.deepEqual(
+        d.values,
+        [{}, { parkLamp: 0 }, { parkLamp: 1, lit: 0 }, y === 1 ? { parkLamp: 1, lit: 1 } : { lit: 1 }][v],
+        line,
+      )
+      break
+    }
+    case 'lowbeam': {
+      equal(raw.length, 4)
+      const f: Facts = { lightTime: 'night', beamTraffic: ['meet', 'behind', 'none', 'safe', 'other'][x] }
+      if (x < 2) {
+        f.beamKit = ['high', 'basic', 'moped', 'trolley', 'other'][y]
+        if (y < 3) f.beamCd = z
+      }
+      const d = decide(kind, f)
+      equal(d.status, u === 0 ? 'review' : 'calculated')
+      assert.deepEqual(
+        d.values,
+        [
+          {},
+          { dimSituation: 0 },
+          { dimSituation: 1, dimMethod: 'below' },
+          { dimSituation: 1, dimMethod: 'switch' },
+          { dimSituation: 1, dimMethod: 'dip' },
+        ][u],
+        line,
+      )
+      break
+    }
+    case 'mudsplash': {
+      equal(raw.length, 3)
+      const f: Facts = { spraySurface: ['puddle', 'mud', 'dry', 'other'][x] }
+      if (x < 2) f.sprayWhen = ['before', 'slowed', 'happened', 'other'][y]
+      const d = decide(kind, f)
+      equal(d.status, z === 0 ? 'review' : 'calculated')
+      assert.deepEqual(d.values, [{}, { sprayDuty: 0 }, { sprayDuty: 1 }][z], line)
+      break
+    }
     case 'buslane': {
       equal(raw.length, 5)
       const facts = {
@@ -4385,6 +4460,10 @@ try {
   assert.equal(counts.termlong, 3 * 5 * 4)
   assert.equal(counts.termcap, 2 * 5)
   assert.equal(counts.termrenew, 4 * 5 * 3)
+  assert.equal(counts.carlamp, 5 * 3 * 5 * 4 + 2 * 2 * 5 * 999)
+  assert.equal(counts.parklamp, 3 * 4 * 4 * 1001)
+  assert.equal(counts.lowbeam, 5 * 5 * 2 + 2 * 3 * 11999)
+  assert.equal(counts.mudsplash, 4 * 4)
   assert.equal(counts.buslane, 4 * 5 * 4 * 4)
   assert.equal(counts.arrowlane, 3 * 5 * 3 * 4 * 4)
   assert.equal(counts.towlane, (3 * 6 * 5 + 3000 * 3) * 6)

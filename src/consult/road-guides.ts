@@ -1,3 +1,4 @@
+import { onlyMotorLamps } from '../router/lighting.ts'
 import { ticketRequests } from '../router/ticket.ts'
 import { noBicycle, trafficAnswers } from '../router/traffic-inquiry.ts'
 import { trafficAdvice } from './traffic-guides.ts'
@@ -459,7 +460,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (named.has('bike-lane')) add('bike-lane')
   if (named.has('bike-reverse')) add('bike-reverse')
   if (p.sign) add('bike-signs')
-  if (p.light && !result.has('bike-light-purpose')) add('bike-night')
+  if (p.light && !result.has('bike-light-purpose') && !onlyMotorLamps(q)) add('bike-night')
   if (p.crossing) add('bike-crossing')
   const rule = duty.test(q) || /[?？]$/.test(q)
   const phoneFee = phoneRequest(q)

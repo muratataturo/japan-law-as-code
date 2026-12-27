@@ -888,7 +888,7 @@ test('厚労省の健診等の案内は端末別コメントの有無以外の�
   }
 })
 
-test('中野区の類似ページ欄は同一URLの確認済みの二版に限る。未確認の差分は通さない', () => {
+test('中野区の類似ページ欄は同一URLの確認済みの3版に限る。未確認の差分は通さない', () => {
   const a = {
     url: nakanoEnrollment,
     bytes: 30836,
@@ -899,6 +899,19 @@ test('中野区の類似ページ欄は同一URLの確認済みの二版に限�
     bytes: 31691,
     sha256: '071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3',
   }
+  const c = {
+    url: nakanoEnrollment,
+    bytes: 31814,
+    sha256: '178a1ee930cc2f3d0e9f75f4a5504fdff6ee3c131a01329929cb0e549ad5143e',
+  }
+  for (const alt of [a, b]) {
+    assert.ok(reviewedEnrollment(alt, c))
+    assert.ok(reviewedEnrollment(c, alt))
+    assert.ok(!reviewedEnrollment(alt, { ...c, bytes: c.bytes - 1 }))
+    assert.ok(!reviewedEnrollment(alt, { ...c, sha256: c.sha256.slice(0, 63) + '0' }))
+    assert.ok(!reviewedEnrollment(alt, { ...c, url: c.url + '?version=1' }))
+  }
+  assert.ok(!reviewedEnrollment(c, c))
   assert.ok(reviewedEnrollment(a, b))
   assert.ok(reviewedEnrollment(b, a))
   for (const other of [
