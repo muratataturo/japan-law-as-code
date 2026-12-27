@@ -11,7 +11,7 @@ const sample = (id: string) => recording.rows.find((item) => item.id === id)!
 test('公開事例の全件で、質問の順序・回答の有無・条文・判定ログを復元できる', async () => {
   const ids = recording.rows.map((row) => row.id).sort()
   assert.deepEqual(ids, examples.map((e) => e.id).sort())
-  assert.equal(new Set(ids).size, 3824)
+  assert.equal(new Set(ids).size, 3920)
   const totals = { receipt: 0, input: 0, combination: 0, choice: 0 }
   let turns = 0,
     reviewed = 0,
@@ -79,11 +79,11 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       }
     }
   }
-  assert.deepEqual(totals, { receipt: 3285, input: 446, combination: 78, choice: 15 })
+  assert.deepEqual(totals, { receipt: 3370, input: 456, combination: 79, choice: 15 })
   assert.deepEqual(totals, recording.totals)
   assert.deepEqual(
     { turns, reviewed, missing, early, omitted },
-    { turns: 9989, reviewed: 685, missing: 417, early: 47, omitted: 98 },
+    { turns: 10526, reviewed: 697, missing: 431, early: 47, omitted: 98 },
   )
 })
 
