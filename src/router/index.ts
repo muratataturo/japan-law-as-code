@@ -6,6 +6,7 @@ import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
 import { creditIds, creditRequests, creditContext } from './credits.ts'
 import { offenceIds, offenceRequests, offenceContext } from './offences.ts'
+import { phoneRequest } from './phone-fine.ts'
 import { velocityRequest, speedContext } from './velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from './spacing.ts'
 import { passingIds, passingRequests } from './passing.ts'
@@ -108,6 +109,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const omitCredits = credits?.size ? creditContext(question, credits) : undefined
   const charges = contextual ? offenceRequests(question) : undefined
   const ignoredCharges = charges?.size ? offenceContext(question, charges) : undefined
+  const phone = contextual ? phoneRequest(question) : undefined
   const velocity = contextual ? velocityRequest(question) : undefined
   const skipVelocity = velocity ? speedContext(question) : undefined
   const spacing = contextual ? spacingRequests(question) : undefined
@@ -142,6 +144,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const mobility = contextual ? mobilityRequests(question.slice(0, 300)) : undefined
   const cycle = contextual ? cycleRequests(question.slice(0, 300)) : undefined
   const travel = contextual ? travelRequests(question.slice(0, 300)) : undefined
+  if (phone?.conduct) travel?.set('drivephone', phone.action)
   const road = contextual ? dutyRequests(question.slice(0, 300)) : undefined
   const benefits = contextual
     ? parentBenefitPurposes(question.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
@@ -165,6 +168,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         garage?.get(id) ??
         credits?.get(id) ??
         charges?.get(id) ??
+        (id === 'phonefine' ? phone?.word : undefined) ??
         (id === 'speedfine' ? velocity : undefined) ??
         spacing?.get(id) ??
         pass?.get(id) ??
@@ -221,6 +225,12 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         charges &&
         text !== ruleTitles.get(x.id) &&
         ((offenceIds.has(x.id) && !charges.has(x.id)) || ignoredCharges?.has(x.id))
+      )
+        return false
+      if (
+        contextual &&
+        text !== ruleTitles.get(x.id) &&
+        ((x.id === 'phonefine' && !phone) || (x.id === 'drivephone' && phone && !phone.conduct))
       )
         return false
       if (credits && creditIds.has(x.id) && !credits.has(x.id) && text !== ruleTitles.get(x.id)) return false

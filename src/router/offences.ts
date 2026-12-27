@@ -1,3 +1,4 @@
+import { phoneLabel, phoneRequest } from './phone-fine.ts'
 import { offenceIds } from '../rules/offences.ts'
 import { roadQuestion, velocityRequest, independentGap } from './velocity.ts'
 import { asksTariff, rateScope } from './traffic-rate.ts'
@@ -102,12 +103,13 @@ const mentionsVehicle =
   /(?:普通|軽|大型|準?中型)?(?:自動二輪|乗用車|貨物車|トラック|自動車)|(?:普通|軽|大型|準?中型)車|(?:普通|原動機付(?:き)?)?自転車|(?:一般|特定小型|新基準|50cc)?原付|二輪|バイク|オートバイ|(?:電動)?キックボード|ミニカー|小型特殊/
 const taggedSpeeder = /速度(?:超過|違反)|スピード違反|(?:キロ|km)(?:オーバー|超過)|制限速度/
 function named(id: string, s: string) {
+  if (id === 'phonefine') return phoneLabel(s)
   return id === 'speedfine' ? taggedSpeeder.test(s) : labels[id]?.test(s)
 }
 // Different vehicles, or different roads, may belong to different
 // questions. Use a local hint only when its association is unambiguous.
 export function tariffSubject(q: string, id: string) {
-  if (!Object.values(labels).some((re) => re.test(q))) return q
+  if (!phoneLabel(q) && !Object.values(labels).some((re) => re.test(q))) return q
   const nextVehicle = new RegExp('と(?=' + mentionsVehicle.source + ')')
   const sentences = q.split(queryParts).filter(Boolean)
   const parts = sentences
@@ -127,7 +129,8 @@ export function tariffSubject(q: string, id: string) {
     conflict ||
     others.some(
       (p) =>
-        mentionsVehicle.test(p) && (taggedSpeeder.test(p) || Object.values(labels).some((re) => re.test(p))),
+        mentionsVehicle.test(p) &&
+        (phoneLabel(p) || taggedSpeeder.test(p) || Object.values(labels).some((re) => re.test(p))),
     )
   )
     return matching.join('。')
@@ -140,7 +143,7 @@ export function jointCharge(q: string) {
   )
     return false
   const found = offenceRequests(q)
-  return found.size > 1 || (found.size === 1 && !!velocityRequest(q))
+  return found.size + Number(!!velocityRequest(q)) + Number(!!phoneRequest(q)) > 1
 }
 export function offenceContext(text: string, found: Map<string, string>) {
   const remove = new Set<string>()

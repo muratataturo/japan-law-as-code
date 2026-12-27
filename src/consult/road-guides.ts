@@ -23,6 +23,7 @@ import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
 import { definingBicycles, mobilityAnswers, separateMotor } from '../router/mobility.ts'
+import { phoneRequest } from '../router/phone-fine.ts'
 import { offenceRequests } from '../router/offences.ts'
 import { spacingGuides, spacingInformation } from './spacing-guides.ts'
 import { passingGuides, passingInformation } from './passing-guides.ts'
@@ -461,6 +462,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (p.light && !result.has('bike-light-purpose')) add('bike-night')
   if (p.crossing) add('bike-crossing')
   const rule = duty.test(q) || /[?？]$/.test(q)
+  const phoneFee = phoneRequest(q)
   const ticketIssue = ticket.test(q) || police.test(q)
   const device = usesWhileRiding(q)
   if (
@@ -523,6 +525,10 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     add('bike-stop')
   if (
     device &&
+    (!phoneFee || /注視|何秒|どれくらい|画面を見|固定|手に持っただけ/.test(q)) &&
+    !/自転車(?:を|から|に)(?:押し|降りて|降りた|乗らず)|ながらスマホをしていな|反則金の?(?:支払|納付)期限|反則金(?:が|を)払えない/.test(
+      q,
+    ) &&
     /スマホ|スマートフォン|携帯電話|携帯で通話|画面を注視/.test(q) &&
     !/充電|盗難|失くし|紛失|落とし|なくし|スマホ(?:を|が)(?:壊|破損)|スマホで(?:探|予約|払|決済|検索)|保険に加入/.test(
       q,
@@ -569,7 +575,13 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     rule
   )
     add('bike-passenger')
-  if (ticketIssue && ticketQuestion.test(q) && !/違反点数の?一覧/.test(q)) add('bike-points')
+  if (
+    ticketIssue &&
+    (!phoneFee || /免停|免許停止|運転免許|免許.*影響/.test(q)) &&
+    ticketQuestion.test(q) &&
+    !/違反点数の?一覧/.test(q)
+  )
+    add('bike-points')
   if (
     /本人確認|身分証|本人を?確認|身元|免許(?:証)?(?:を|が)?(?:持って(?:い)?な|ない|無い)/.test(q) &&
     police.test(q)

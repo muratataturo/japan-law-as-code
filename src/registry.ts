@@ -12,6 +12,7 @@ import { familyChangeRules } from './rules/familyChange.ts'
 import { mobilityRules } from './rules/mobility.ts'
 import { cycleRules } from './rules/cycle.ts'
 import { offenceRules } from './rules/offences.ts'
+import { phoneFine } from './rules/phone-fine.ts'
 import { creditsRules } from './rules/credits.ts'
 import { velocityRules } from './rules/velocity.ts'
 import { spacingRules } from './rules/spacing.ts'
@@ -117,6 +118,7 @@ export const rules = [
   ...travelRules,
   ...offenceRules,
   ...creditsRules,
+  phoneFine,
   ...velocityRules,
   ...spacingRules,
   ...passingRules,

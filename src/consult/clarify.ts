@@ -515,6 +515,34 @@ export function clarify(text: string): Clarification | undefined {
   const mobility = mobilityClarify(q, text)
   if (mobility) return mobility
   if (separateMotor(q)) return
+  if (
+    /^(?:(?:運転(?:中|時)?|走行中)(?:の|に)?(?:スマホ|スマートフォン|携帯電話|ケータイ)(?:の)?(?:操作|使用|使用等)?|ながら(?:スマホ|スマートフォン|携帯)(?:運転)?|携帯電話使用等(?:の違反)?|スマホ運転)(?:のこと|って|の|は|について|の件|についての質問)?(?:違反|どうなるの|どうなの|を?教えて(?:ほしい|ください)?|知りたい|相談(?:です|したい)?|どんな違反)?(?:ですか|です|なの|でしょうか)?[?。!]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'road',
+      prompt: '運転中のスマホについて、何を確認しますか？',
+      detail:
+        '通話や画面の見方によって判断が変わります。違反の区分と車種が分かると、反則金の表も確認できます。',
+      options: [
+        {
+          label: '禁止される使い方',
+          hint: '画面の注視・通話・停止中',
+          question: '運転中のスマホの画面や通話の禁止事項を知りたい',
+        },
+        {
+          label: '反則金と点数',
+          hint: '違反名と車種から確認',
+          question: '携帯電話使用等の反則金と基礎点数を教えて',
+        },
+        {
+          label: '2区分の違い',
+          hint: '保持と交通の危険を比較',
+          question: '携帯電話使用等の保持と交通の危険で反則金と罰則を比較したい',
+        },
+      ],
+    }
   const requestedVehicle = askVehicle(q, text)
   if (requestedVehicle) return requestedVehicle
   const vehicle = vehicleQuestion(q)
@@ -709,6 +737,10 @@ export function clarify(text: string): Clarification | undefined {
   const context = roadScope(q)
   if (
     context.riding ||
+    (/(?:スマホ|スマートフォン|携帯電話)/.test(q) &&
+      /賠償|故障|修理|電池|料金|充電|破損|盗難|見ないのに|(?:罰金|反則金)(?:ではなく|じゃなく)|(?:そもそも)?し(?:てい)?ない|取締りはどこ|聞いてない|いらない|経費|学校|身に覚え|免停|免許停止|何点で|についての統計|青切符を受けたら|英語で/.test(
+        q,
+      )) ||
     /勤務先|職場|勤務中|会議中|教室|オフィス|職務|就業規則|校則|労働|助手席|スポーツ|小説|英訳|和訳|翻訳/.test(
       q,
     ) ||

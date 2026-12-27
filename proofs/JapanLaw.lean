@@ -6510,6 +6510,112 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 携帯電話使用等。確認済みの区分 0 保持 / 1 交通の危険 / 2 比較 / 3 固定・危険なし / 4 不明。
+-- 車種は大型・普通・二輪・小特・原付・自転車・対象外。末尾の値は未入力。
+-- 0 計算 / 1 個別確認 / 2 不足 / 3 選択後に不要になった入力。
+def mobileState (u k v : Nat) : Nat :=
+  if u ≠ 0 then (if k = 5 ∧ v = 7 then 1 else 3)
+  else if k = 5 then 2
+  else if 3 ≤ k then (if v = 7 then 1 else 3)
+  else if v = 7 then 2
+  else if 6 ≤ v then 1
+  else 0
+
+def mobileSchedule (v : Nat) : Nat :=
+  if v = 0 then 25000 else if v = 1 then 18000 else if v = 2 then 15000 else 12000
+
+def mobileHeld (u k v : Nat) : Prop := mobileState u k v = 0 ∧ k ≠ 1
+def mobileRisk (u k v : Nat) : Prop := mobileState u k v = 0 ∧ k ≠ 0
+
+instance (u k v : Nat) : Decidable (mobileHeld u k v) := by unfold mobileHeld; infer_instance
+instance (u k v : Nat) : Decidable (mobileRisk u k v) := by unfold mobileRisk; infer_instance
+
+def mobileCharge (u k v : Nat) : Option Nat :=
+  if mobileHeld u k v then some (mobileSchedule v) else none
+
+def mobileBase (u k v branch : Nat) : Option Nat :=
+  if v = 5 then none
+  else if branch = 0 then (if mobileHeld u k v then some 3 else none)
+  else if mobileRisk u k v then some 6 else none
+
+def mobilePenalty (u k v branch : Nat) : Option (Nat × Nat) :=
+  if branch = 0 then (if mobileHeld u k v then some (6,100000) else none)
+  else if mobileRisk u k v then some (12,300000) else none
+
+theorem mobile_scope (u k v : Nat) :
+    mobileState u k v = 0 ↔ u = 0 ∧ k < 3 ∧ v < 6 := by
+  unfold mobileState
+  repeat' split
+  all_goals omega
+
+theorem mobile_hidden (u k v : Nat) (h : u ≠ 0) :
+    mobileState u k v = 3 ↔ k ≠ 5 ∨ v ≠ 7 := by
+  unfold mobileState
+  repeat' split
+  all_goals omega
+
+theorem mobile_fixed (u k v : Nat) (h : 3 ≤ k) :
+    mobileCharge u k v = none ∧ (∀ b, mobilePenalty u k v b = none) := by
+  have hs : mobileState u k v ≠ 0 := by rw [Ne, mobile_scope]; omega
+  simp [mobileCharge,mobilePenalty,mobileHeld,mobileRisk,hs]
+
+theorem mobile_without (u k v : Nat) (h : mobileState u k v ≠ 0) (b : Nat) :
+    mobileCharge u k v = none ∧ mobileBase u k v b = none ∧ mobilePenalty u k v b = none := by
+  simp [mobileCharge,mobileBase,mobilePenalty,mobileHeld,mobileRisk,h]
+
+theorem mobile_danger_only (u v : Nat) : mobileCharge u 1 v = none := by
+  simp [mobileCharge,mobileHeld]
+
+theorem mobile_positive (u k v n : Nat) (h : mobileCharge u k v = some n) :
+    12000 ≤ n ∧ n ≤ 25000 := by
+  unfold mobileCharge mobileSchedule at h
+  split at h
+  · simp only [Option.some.injEq] at h
+    repeat' split at h
+    all_goals omega
+  · contradiction
+
+theorem mobile_car_fee : mobileCharge 0 0 1 = some 18000 := by decide
+
+theorem mobile_vehicles (u k a b n m : Nat) (h : a ≤ b)
+    (ha : mobileCharge u k a = some n) (hb : mobileCharge u k b = some m) :
+    m ≤ n := by
+  unfold mobileCharge at ha hb
+  split at ha <;> try contradiction
+  split at hb <;> try contradiction
+  simp only [Option.some.injEq] at ha hb
+  unfold mobileSchedule at ha hb
+  repeat' split at ha
+  all_goals repeat' split at hb
+  all_goals omega
+
+theorem mobile_bike (u k b : Nat) : mobileBase u k 5 b = none := by
+  simp [mobileBase]
+
+theorem mobile_bike_fee : mobileCharge 0 0 5 = some 12000 := by decide
+
+theorem mobile_two_scores (v : Nat) (h : v < 5) :
+    mobileBase 0 2 v 0 = some 3 ∧ mobileBase 0 2 v 1 = some 6 := by
+  have hs : mobileState 0 2 v = 0 := (mobile_scope ..).mpr (by omega)
+  have hv : v ≠ 5 := by omega
+  simp [mobileBase,mobileHeld,mobileRisk,hs,hv]
+
+theorem mobile_compare (v : Nat) (h : v < 6) :
+    mobileCharge 0 2 v = mobileCharge 0 0 v ∧
+    mobileBase 0 2 v 0 = mobileBase 0 0 v 0 ∧
+    mobileBase 0 2 v 1 = mobileBase 0 1 v 1 := by
+  simp [mobileCharge,mobileBase,mobileHeld,mobileRisk,mobile_scope,h]
+
+theorem mobile_penalty (v : Nat) (h : v < 6) :
+    mobilePenalty 0 0 v 0 = some (6,100000) ∧ mobilePenalty 0 1 v 1 = some (12,300000) := by
+  simp [mobilePenalty,mobileHeld,mobileRisk,mobile_scope,h]
+
+theorem mobile_not_added (u k v : Nat) :
+    (mobilePenalty u k v 0 ≠ none ∧ mobilePenalty u k v 1 ≠ none) ↔
+    (u = 0 ∧ k = 2 ∧ v < 6) := by
+  simp [mobilePenalty,mobileHeld,mobileRisk,mobile_scope]
+  omega
+
 -- 免許が有効な通常の2件。b,aは前回直前・直後の確認済み無違反期間（経過した月数）。
 -- 日付から月数への変換、停止・失効・講習などは含まない。0:加算 1:1年 2:軽微な違反。
 def creditKind (b a p : Nat) : Nat :=

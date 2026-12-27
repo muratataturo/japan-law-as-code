@@ -1,4 +1,7 @@
 import {
+  Smartphone,
+  TriangleAlert,
+  Monitor,
   Bike,
   Motorbike,
   Tractor,
@@ -22,11 +25,24 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import './rate-cues.css'
-const fields = ['rateCar', 'paceCar', 'rateUse', 'paceUse', 'rateScene', 'paceRoad'] as const
+const fields = [
+  'mobileCar',
+  'mobileKind',
+  'mobileUse',
+  'rateCar',
+  'paceCar',
+  'rateUse',
+  'paceUse',
+  'rateScene',
+  'paceRoad',
+] as const
 export type RateField = (typeof fields)[number]
 export const rateField = (key: string): key is RateField => fields.some((k) => k === key)
 
 const glyphs: Record<string, LucideIcon> = {
+  holding: Smartphone,
+  danger: TriangleAlert,
+  fixed: Monitor,
   plain: ShieldCheck,
   injury: Siren,
   drink: Wine,

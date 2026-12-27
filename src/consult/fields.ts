@@ -3,6 +3,7 @@ import { creditIds } from '../router/credits.ts'
 import { creditReplies } from './credits.ts'
 import { offenceIds } from '../router/offences.ts'
 import { offenceReplies } from './offences.ts'
+import { phoneReplies } from './phone-fine.ts'
 import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
 import { passingReplies } from './passing.ts'
@@ -92,6 +93,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
   if (Object.hasOwn(creditReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(offenceReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(phoneReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(speedReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(spacingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(passingReplies, rule.id + '.' + key)) return true
@@ -191,6 +193,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   if (
     creditIds.has(rule.id) ||
     offenceIds.has(rule.id) ||
+    rule.id === 'phonefine' ||
     rule.id === 'speedfine' ||
     spacingIds.has(rule.id) ||
     passingIds.has(rule.id) ||

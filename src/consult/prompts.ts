@@ -457,6 +457,11 @@ const prompts: Record<string, Record<string, string>> = {
     creditHistory: '行政処分の前歴は何回ですか？',
     noticeTotal: '今回の違反を含めた累積点数は何点ですか？',
   },
+  phonefine: {
+    mobileUse: '事故や他の違反がない通常の1件として表を見ますか？',
+    mobileKind: '確認したい区分はどれですか？',
+    mobileCar: 'どの車種での携帯電話使用等ですか？',
+  },
   speedfine: {
     paceUse: '通常の1件として反則金と基礎点数の表を見ますか？',
     paceMode: '最高速度を超えた分が分かりますか？ 2つの速度からも計算できます。',

@@ -668,6 +668,15 @@ const notes: Record<string, Overview> = {
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
   ],
+  phonefine: [
+    '「保持」は手持ち通話や手持ちの画面注視、「交通の危険」は違反により道路で交通の危険を生じさせた場合です。後者に反則金の適用はありません。',
+    'traffic.71.1',
+    'traffic.118.1',
+    'traffic.117_4.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
   speedfine: [
     '制限を超えた分と道路・車種を分けて確認します。反則金の範囲と基礎点数は別の表を使います。刑事罰の罰金額は算出しません。',
     'traffic.22.1',
@@ -2540,6 +2549,7 @@ export function showPrinciple(text: string, id: string) {
     dutyIds.has(id) ||
     creditIds.has(id) ||
     offenceIds.has(id) ||
+    id === 'phonefine' ||
     id === 'speedfine' ||
     spacingIds.has(id) ||
     passingIds.has(id) ||
