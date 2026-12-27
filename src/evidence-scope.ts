@@ -22,7 +22,7 @@ const groups: Record<string, [string, string]> = {
   ],
   insurance: [
     '年金・社会保険・福祉',
-    'pension pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthOrder nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident accidentRules accidentBenefit workPremium',
+    'pension pensionOrder pensionRules pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthOrder nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident accidentRules accidentBenefit workPremium',
   ],
   tax: [
     '税金',
