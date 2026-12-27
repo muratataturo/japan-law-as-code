@@ -86,3 +86,10 @@ test('同じ順位・候補なしでも違う検索範囲の記録は一致し�
     false,
   )
 })
+test('国民健康保険法施行令は国保の本則や規則と同じ2分野で検索できる', () => {
+  for (const id of ['insurance', 'medicine']) {
+    const scoped = pick(id).manifest.entries.map((x) => x.key)
+    for (const key of ['nationalHealth', 'nationalHealthOrder', 'nationalHealthRules'])
+      assert.ok(scoped.includes(key))
+  }
+})
