@@ -75,7 +75,7 @@ const lunchChanges: string[] = []
 const deliveries: string[] = []
 const comparisonSizes = new Map<string, number>()
 function sameDelivery(base: Row, other: Row) {
-  if (base.url === gunmaPermit) return reviewedPermit(base, other)
+  if (base.url === gunmaPermit) return reviewedPermit(base, other, variants.get(other.url))
   if (base.url === nakanoEnrollment) return reviewedEnrollment(base, other)
   if (base.url === other.url && [accidentFaq, supportPage, gunmaFaq].includes(base.url))
     return !!base.deliverySha256 && base.deliverySha256 === other.deliverySha256

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
   reviewedPermit,
+  gunmaPermit,
   guideFooters,
   insurerDelivery,
   guideContactBytes,
@@ -287,7 +288,10 @@ if (online || update || extend) {
         !raw &&
         maintenance.sha256 === previous.sha256 &&
         maintenance.bytes === previous.bytes
-      const alternate = !!previous && reviewedPermit(previous, result[k])
+      const alternate =
+        !!previous &&
+        l.url === gunmaPermit &&
+        reviewedPermit(previous, result[k], withoutTrailingScript(data, l.url))
       const restored =
         alternate ||
         onlyNotice ||

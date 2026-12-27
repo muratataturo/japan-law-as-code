@@ -909,3 +909,34 @@ test('群馬県警の国外運転免許証の案内は同じURLの確認済み�
       assert.equal(reviewedPermit(x, mismatch), false)
   }
 })
+
+test('群馬県警の国外免許案内は末尾の指定配信タグ1つだけを除き、残りが確認した版のときだけ許可', () => {
+  const a = {
+    url: gunmaPermit,
+    bytes: 26449,
+    sha256: '75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b',
+  }
+  const compact = { bytes: 22499, sha256: '50476f30751bc643f29f4f2e22aca36254bebebdde6842f0b73108e2edcaf780' }
+  const sample = {
+    url: gunmaPermit,
+    bytes: 22632,
+    sha256: 'acdbc53ffc219aaac0ac085ba0875079bb4bf74f7b5bd06f813f30435e5ea802',
+  }
+  assert.equal(reviewedPermit(a, sample), false)
+  assert.equal(reviewedPermit(a, sample, compact), true)
+  assert.equal(reviewedPermit(a, { ...sample, url: sample.url + '?ref=1' }, compact), false)
+  assert.equal(reviewedPermit(a, sample, { ...compact, bytes: 22498 }), false)
+  assert.equal(reviewedPermit(a, sample, { ...compact, sha256: '0'.repeat(64) }), false)
+  const script =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=6&cb=889959451" async></script>'
+  const body = (s: string) => Buffer.from('<html><body>有効期限' + s + '</body></html>')
+  assert.deepEqual(withoutTrailingScript(body(script), gunmaPermit), fingerprint(body('')))
+  for (const s of [
+    script.replace('ns=6', 'ns=A'),
+    script.replace('889959451', '2x3'),
+    script.replace('_Incapsula_Resource', 'other'),
+    script + '追記',
+  ])
+    assert.equal(withoutTrailingScript(body(s), gunmaPermit), undefined)
+  assert.notDeepEqual(withoutTrailingScript(body(script + script), gunmaPermit), fingerprint(body('')))
+})
