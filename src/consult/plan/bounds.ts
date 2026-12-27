@@ -538,6 +538,13 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
   // For a change in the spouse's employment, the filing obligation
   // follows from the membership category. Show the procedure alongside it.
+  if (
+    id === 'conversion' &&
+    /雇い?止め(?:の)?理由証明書/.test(text) &&
+    /無期転換.{0,12}(?:申し?込|条件|要件)/.test(text) &&
+    !guard.elsewhere.test(text.replace(/雇い?止め(?:の)?理由証明書/g, ''))
+  )
+    return
   if (id === 'national' && pensionPurposes(text).household) return
   if (id === 'pensionfee' && /納付方法|口座振替/.test(text)) {
     const { payment, hasAmount } = pensionPurposes(text)

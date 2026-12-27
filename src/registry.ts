@@ -14,6 +14,7 @@ import { cycleRules } from './rules/cycle.ts'
 import { offenceRules } from './rules/offences.ts'
 import { phoneFine } from './rules/phone-fine.ts'
 import { licFine } from './rules/lic-fine.ts'
+import { termRules } from './rules/term.ts'
 import { creditsRules } from './rules/credits.ts'
 import { velocityRules } from './rules/velocity.ts'
 import { spacingRules } from './rules/spacing.ts'
@@ -121,6 +122,7 @@ export const rules = [
   ...creditsRules,
   phoneFine,
   licFine,
+  ...termRules,
   ...velocityRules,
   ...spacingRules,
   ...passingRules,

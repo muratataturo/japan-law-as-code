@@ -899,6 +899,21 @@ const amounts: Record<string, Row> = {
     noticeFrom: ['通知対象の下限', '点'],
     noticeTo: ['通知対象の上限', '点'],
   },
+  termnotice: {
+    noticeRequired: ['30日前の予告の対象', '条件'],
+    noticeDays: ['予告に必要な日数', '日'],
+    termDeadline: ['満了日の30日前', '日付'],
+    actualLead: ['実際の予告期間', '日'],
+    daysShort: ['不足日数', '日'],
+  },
+  termletter: {
+    letterScope: ['理由証明の対象', '条件'],
+    requested: ['請求済み', '条件'],
+    articlePart: ['告示第3条の該当項', '項'],
+  },
+  termcap: { capReason: ['新設・短縮理由の事前説明', '条件'] },
+  termlong: { longer: ['契約を長くする努力義務', '条件'] },
+  termrenew: { renewDeemed: ['みなし承諾の条件', '条件'], renewOutline: ['更新の要件を確認', '条件'] },
   licfine: {
     forgotYen: ['不携帯の反則金', '円'],
     forgotMax: ['不携帯の罰金の上限', '円'],

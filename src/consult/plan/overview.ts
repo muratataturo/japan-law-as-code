@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { termIds } from '../../rules/term.ts'
 import { creditIds } from '../../router/credits.ts'
 import { offenceIds } from '../../router/offences.ts'
 import { spacingIds } from '../../router/spacing.ts'
@@ -667,6 +668,32 @@ const notes: Record<string, Overview> = {
     'traffic.125.1',
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
+  ],
+  termnotice: [
+    '有期契約の更新が3回以上、または継続勤務が1年を超える場合は、原則として満了の30日前までに予告が必要です。あらかじめ更新しないと明示された契約は除きます。',
+    'labor.14.2',
+    'labor.14.3',
+  ],
+  termletter: [
+    '告示第2条の対象者は、予告後も実際の雇止め後も理由の証明を求められます。請求を受けた使用者は遅滞なく交付する必要があります。',
+    'labor.14.2',
+    'labor.14.3',
+  ],
+  termcap: [
+    '有期労働契約の締結後、契約の変更や更新時に通算契約期間・更新回数の上限を設けたり引き下げたりするときは、理由をあらかじめ説明します。',
+    'labor.14.2',
+    'labor.15.1',
+    'workrules.5.1',
+  ],
+  termlong: [
+    '既に1回以上更新し1年を超えて継続勤務している人の契約を更新する場合は、実態と本人の希望に応じて、できる限り長い期間にするよう努めます。',
+    'labor.14.2',
+    'contract.17.2',
+  ],
+  termrenew: [
+    '雇止めの判断には、労働者による申込みの時期、契約の実態や合理的な更新期待、会社が拒んだ事情が関係します。要件がそろえば従前と同じ労働条件で承諾したものとみなされます。',
+    'contract.19.1',
+    'contract.18.1',
   ],
   licfine: [
     '不携帯は有効な免許があって現物がない場合、条件違反は免許に付いた条件に従わない場合です。必要な免許を受けていない場合や効力停止中の運転は無免許運転の問題です。',
@@ -2559,6 +2586,7 @@ export function showPrinciple(text: string, id: string) {
     dutyIds.has(id) ||
     creditIds.has(id) ||
     offenceIds.has(id) ||
+    termIds.has(id) ||
     id === 'licfine' ||
     id === 'phonefine' ||
     id === 'speedfine' ||

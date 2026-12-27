@@ -1,5 +1,2011 @@
 [
   {
+    "file": "term",
+    "title": "予告の事前の不更新明示を無視",
+    "before": "if (f.termPrior === 'yes') return 'excluded'",
+    "after": "if (false) return 'excluded'",
+    "caught": [
+      "termnotice-excluded",
+      "termletter-prior"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-excluded",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termletter-prior",
+        "rule": "termletter",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "予告の回数と期間を両方要求",
+    "before": "f.termCount === 'many' || f.termService === 'over'",
+    "after": "f.termCount === 'many' && f.termService === 'over'",
+    "caught": [
+      "termnotice-start",
+      "termnotice-three",
+      "termnotice-over",
+      "termnotice-first",
+      "termnotice-service",
+      "termnotice-march",
+      "termnotice-leap",
+      "termnotice-thirty",
+      "termnotice-late",
+      "termnotice-newyear",
+      "termnotice-same",
+      "termnotice-four-weeks",
+      "termnotice-unclear",
+      "termletter-told",
+      "termletter-ended",
+      "termletter-plan"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2024-04-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-three",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-over",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-first",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-service",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-march",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-leap",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2028-02-29",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-late",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 29,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2025-12-02",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 31,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-same",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-four-weeks",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 28,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-unclear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "termletter-told",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "requested",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "articlePart",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termletter-ended",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "requested",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "articlePart",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termletter-plan",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "requested",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "articlePart",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "更新2回を3回と取り違える",
+    "before": "const positive = f.termCount === 'many'",
+    "after": "const positive = f.termCount === 'two'",
+    "caught": [
+      "termnotice-start",
+      "termnotice-three",
+      "termnotice-march",
+      "termnotice-leap",
+      "termnotice-thirty",
+      "termnotice-late",
+      "termnotice-newyear",
+      "termnotice-same",
+      "termnotice-four-weeks",
+      "termnotice-unclear",
+      "termletter-told",
+      "termletter-ended"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2024-04-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-three",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-march",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-leap",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2028-02-29",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-late",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 29,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2025-12-02",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 31,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-same",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-four-weeks",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 28,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-unclear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "termletter-told",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "requested",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "articlePart",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termletter-ended",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "requested",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "articlePart",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "1年以下・更新3回未満も保留",
+    "before": "if (short) return 'excluded'",
+    "after": "if (false) return 'excluded'",
+    "caught": [
+      "termnotice-one-year",
+      "termnotice-two",
+      "termletter-short"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-one-year",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termnotice-two",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "termletter-short",
+        "rule": "termletter",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "letterScope",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "明示が不明でも予告が必要と断定",
+    "before": "positive && f.termPrior === 'no'",
+    "after": "positive",
+    "caught": [
+      "termnotice-unclear"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-unclear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "本人が希望しないときも予告の要件入力を要求",
+    "before": "if (f.termScene && f.termScene !== 'end')",
+    "after": "if (false)",
+    "caught": [
+      "termnotice-early",
+      "termnotice-self",
+      "termnotice-stale"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-early",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "termnotice-self",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "termnotice-stale",
+        "rule": "termnotice",
+        "status": {
+          "expected": "invalid",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "不要になった回答を許す",
+    "before": "if (k) return invalid",
+    "after": "if (false) return invalid",
+    "caught": [
+      "termnotice-stale",
+      "termletter-stale",
+      "termcap-stale",
+      "termlong-stale",
+      "termrenew-stale"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-stale",
+        "rule": "termnotice",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "termletter-stale",
+        "rule": "termletter",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "termcap-stale",
+        "rule": "termcap",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "termlong-stale",
+        "rule": "termlong",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "termrenew-stale",
+        "rule": "termrenew",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "必要な期間を1日短縮",
+    "before": "noticeDays: 30",
+    "after": "noticeDays: 29",
+    "caught": [
+      "termnotice-start",
+      "termnotice-three",
+      "termnotice-over",
+      "termnotice-first",
+      "termnotice-service",
+      "termnotice-march",
+      "termnotice-leap",
+      "termnotice-thirty",
+      "termnotice-late",
+      "termnotice-newyear",
+      "termnotice-same",
+      "termnotice-four-weeks"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-three",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-over",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-first",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-service",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-march",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-leap",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-late",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-same",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "termnotice-four-weeks",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "満了日を含めて逆算",
+    "before": "dayAfter(f.termEnd, -30)",
+    "after": "dayAfter(f.termEnd, -29)",
+    "caught": [
+      "termnotice-start",
+      "termnotice-march",
+      "termnotice-leap",
+      "termnotice-thirty",
+      "termnotice-late",
+      "termnotice-newyear"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2024-04-01",
+            "actual": "2024-04-02"
+          }
+        ]
+      },
+      {
+        "id": "termnotice-march",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": "2026-03-02"
+          }
+        ]
+      },
+      {
+        "id": "termnotice-leap",
+        "rule": "termnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2028-02-29",
+            "actual": "2028-03-01"
+          }
+        ]
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": "2026-03-02"
+          }
+        ]
+      },
+      {
+        "id": "termnotice-late",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2026-03-01",
+            "actual": "2026-03-02"
+          }
+        ]
+      },
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "termDeadline",
+            "expected": "2025-12-02",
+            "actual": "2025-12-03"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "満了翌日に届いた通知まで予告に含める",
+    "before": "if (days < 0)",
+    "after": "if (days < -1)",
+    "caught": [
+      "termnotice-after"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-after",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "日数を時間で比較",
+    "before": "/ 86400000",
+    "after": "/ 3600000",
+    "caught": [
+      "termnotice-start",
+      "termnotice-thirty",
+      "termnotice-late",
+      "termnotice-newyear"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": 720
+          }
+        ]
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": 720
+          }
+        ]
+      },
+      {
+        "id": "termnotice-late",
+        "rule": "termnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "actualLead",
+            "expected": 29,
+            "actual": 696
+          },
+          {
+            "key": "daysShort",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "actualLead",
+            "expected": 31,
+            "actual": 744
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "ちょうど30日を未達とする",
+    "before": "const enough = days >= 30",
+    "after": "const enough = days > 30",
+    "caught": [
+      "termnotice-start",
+      "termnotice-thirty"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "termnotice-thirty",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "予告の不足が負でも表示",
+    "before": "Math.max(0, 30 - days)",
+    "after": "30 - days",
+    "caught": [
+      "termnotice-newyear"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-newyear",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "最初の適用日を除外",
+    "before": "f.termEnd < '2024-05-01'",
+    "after": "f.termEnd <= '2024-05-01'",
+    "caught": [
+      "termnotice-start"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-start",
+        "rule": "termnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeRequired",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "noticeDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "termDeadline",
+            "expected": "2024-04-01",
+            "actual": null
+          },
+          {
+            "key": "actualLead",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "daysShort",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "予告日の対象期間を広げる",
+    "before": "f.termTold < '2024-04-01'",
+    "after": "f.termTold < '2024-03-01'",
+    "caught": [
+      "termnotice-before"
+    ],
+    "differences": [
+      {
+        "id": "termnotice-before",
+        "rule": "termnotice",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "理由証明の請求の時期を逆転",
+    "before": "const after = f.letterStage === 'ended'",
+    "after": "const after = f.letterStage === 'told'",
+    "caught": [
+      "termletter-told",
+      "termletter-ended",
+      "termletter-plan"
+    ],
+    "differences": [
+      {
+        "id": "termletter-told",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "articlePart",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "termletter-ended",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "articlePart",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "termletter-plan",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "articlePart",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "理由証明を希望しただけで請求済み扱い",
+    "before": "const requested = f.letterAsked === 'yes'",
+    "after": "const requested = true",
+    "caught": [
+      "termletter-plan"
+    ],
+    "differences": [
+      {
+        "id": "termletter-plan",
+        "rule": "termletter",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "requested",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "理由の請求状況が不明でも断定",
+    "before": "if (f.letterAsked === 'unsure')",
+    "after": "if (false)",
+    "caught": [
+      "termletter-doubt"
+    ],
+    "differences": [
+      {
+        "id": "termletter-doubt",
+        "rule": "termletter",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "上限の新設を説明不要にする",
+    "before": "f.capChange === 'set' || f.capChange === 'lower'",
+    "after": "f.capChange === 'lower'",
+    "caught": [
+      "termcap-set"
+    ],
+    "differences": [
+      {
+        "id": "termcap-set",
+        "rule": "termcap",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "capReason",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "上限引き下げと最初の設定を混同",
+    "before": "f.capChange === 'lower'",
+    "after": "f.capChange === 'initial'",
+    "caught": [
+      "termcap-lower",
+      "termcap-first"
+    ],
+    "differences": [
+      {
+        "id": "termcap-lower",
+        "rule": "termcap",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "capReason",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "termcap-first",
+        "rule": "termcap",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "capReason",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "変更時期が不明でも対象外とする",
+    "before": "if (f.capChange === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "termcap-change"
+    ],
+    "differences": [
+      {
+        "id": "termcap-change",
+        "rule": "termcap",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "更新しない場合も期間延長を判定",
+    "before": "f.extendPlan === 'no' ||",
+    "after": "false ||",
+    "caught": [
+      "termlong-none"
+    ],
+    "differences": [
+      {
+        "id": "termlong-none",
+        "rule": "termlong",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "longer",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "初回更新にも長期化の努力義務を課す",
+    "before": "f.termCount === 'zero' ||",
+    "after": "false ||",
+    "caught": [
+      "termlong-first"
+    ],
+    "differences": [
+      {
+        "id": "termlong-first",
+        "rule": "termlong",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "longer",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "勤続1年ちょうども長期化の対象にする",
+    "before": "f.termService === 'year' ||\n      f.termService === 'under'",
+    "after": "f.termService === 'under'",
+    "caught": [
+      "termlong-year"
+    ],
+    "differences": [
+      {
+        "id": "termlong-year",
+        "rule": "termlong",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "longer",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "更新実績が不明でも長期化の対象とする",
+    "before": "f.termCount === 'unsure' || f.termService === 'unsure'",
+    "after": "false",
+    "caught": [
+      "termlong-unsure"
+    ],
+    "differences": [
+      {
+        "id": "termlong-unsure",
+        "rule": "termlong",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "雇止めの原則だけの質問にも個別適用",
+    "before": "f.renewFocus === 'guide')",
+    "after": "false)",
+    "caught": [
+      "termrenew-guide"
+    ],
+    "differences": [
+      {
+        "id": "termrenew-guide",
+        "rule": "termrenew",
+        "status": {
+          "expected": "calculated",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewOutline",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "法的評価が未定でも更新を断定",
+    "before": "f.renewGround === 'unknown' || f.renewRefusal === 'unknown'",
+    "after": "false",
+    "caught": [
+      "termrenew-expect",
+      "termrenew-refusal"
+    ],
+    "differences": [
+      {
+        "id": "termrenew-expect",
+        "rule": "termrenew",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "termrenew-refusal",
+        "rule": "termrenew",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "更新の根拠か拒絶の評価の片方だけで承諾",
+    "before": "f.renewGround === 'neither' || f.renewRefusal === 'outside'",
+    "after": "f.renewGround === 'neither' && f.renewRefusal === 'outside'",
+    "caught": [
+      "termrenew-express-limit",
+      "termrenew-reason"
+    ],
+    "differences": [
+      {
+        "id": "termrenew-express-limit",
+        "rule": "termrenew",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewDeemed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "termrenew-reason",
+        "rule": "termrenew",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewDeemed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "申込みの時期不明でもみなし承諾",
+    "before": "f.renewOffer === 'unknown')\n      return review",
+    "after": "false)\n      return review",
+    "caught": [
+      "termrenew-unclear"
+    ],
+    "differences": [
+      {
+        "id": "termrenew-unclear",
+        "rule": "termrenew",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "term",
+    "title": "更新承諾の法的効果を逆転",
+    "before": "{ renewDeemed: 1 }",
+    "after": "{ renewDeemed: 0 }",
+    "caught": [
+      "termrenew-hakuhodo",
+      "termrenew-equal",
+      "termrenew-after"
+    ],
+    "differences": [
+      {
+        "id": "termrenew-hakuhodo",
+        "rule": "termrenew",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewDeemed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "termrenew-equal",
+        "rule": "termrenew",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewDeemed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "termrenew-after",
+        "rule": "termrenew",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "renewDeemed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "lic-fine",
     "title": "事故の場合にも違反名を要求する",
     "before": "f.licenceCase && f.licenceCase !== 'plain'",

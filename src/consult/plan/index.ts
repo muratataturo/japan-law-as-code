@@ -255,6 +255,24 @@ export function offers(plan: Plan): Offer[] {
       )
     )
       continue
+    const sameExpiry =
+      (from === 'termnotice' && dest === 'termletter') || (from === 'termletter' && dest === 'termnotice')
+    if (sameExpiry) {
+      const both = (source.session.question + '。' + target.session.question)
+        .normalize('NFKC')
+        .replace(/\s/g, '')
+      if (
+        /別件|別の(?:人|勤務先|職場|期間|有期|雇用|労働|会社|契約)|前職|前の会社|異なる|違う|複数|二人|2人|夫婦|子供の|家族の|ふたり|同僚|[AB甲乙]社|前回と今回|以前の契約/.test(
+          both,
+        )
+      )
+        continue
+      if (
+        (from === 'termnotice' && source.session.facts.termScene !== 'end') ||
+        (from === 'termletter' && !['told', 'ended'].includes(String(source.session.facts.letterStage)))
+      )
+        continue
+    }
     const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link
@@ -268,6 +286,13 @@ export function offers(plan: Plan): Offer[] {
         continue
       if (!fieldError(target.session.rule.fields[k], value)) facts[k] = value
     }
+    if (
+      sameExpiry &&
+      target.session.rule
+        .inactive?.({ ...current, ...facts })
+        .some((k) => Object.hasOwn(current, k) || Object.hasOwn(facts, k))
+    )
+      continue
     if (['avgwage', 'offamount', 'fireamount', 'rejob', 'visitperiod'].includes(dest)) {
       const inactive = target.session.rule.inactive?.({ ...current, ...facts })
       if (inactive?.some((k) => Object.hasOwn(facts, k))) continue

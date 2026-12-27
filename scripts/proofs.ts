@@ -1717,6 +1717,89 @@ function compare(line: string) {
       assert.deepEqual({ ...d.values }, expected, line)
       break
     }
+    case 'termnotice':
+    case 'termletter':
+    case 'termcap':
+    case 'termlong':
+    case 'termrenew': {
+      const numeric = raw.map(Number)
+      const state = ['unmet', 'met', 'review']
+      const termCount = ['zero', 'one', 'two', 'many', 'unsure'][y]
+      const termService = ['under', 'year', 'over', 'unsure'][z]
+      const base = {
+        termPrior: ['no', 'yes', 'unsure'][x],
+        ...(x === 1 ? {} : { termCount, ...(y === 3 ? {} : { termService }) }),
+      }
+      if (kind === 'termnotice') {
+        equal(raw.length, 7)
+        const d = decide(kind, {
+          termScene: 'end',
+          ...base,
+          ...(v === 1 ? { termMode: 'days', termLead: u } : {}),
+        })
+        equal(d.status, state[numeric[5]])
+        if (v !== 1) equal(numeric[6], 4000)
+        assert.deepEqual(
+          d.values,
+          v === 1
+            ? { noticeRequired: 1, noticeDays: 30, actualLead: u, daysShort: numeric[6] }
+            : v === 0
+              ? { noticeRequired: 0 }
+              : {},
+          line,
+        )
+      } else if (kind === 'termletter') {
+        equal(raw.length, 7)
+        const gate = numeric[5]
+        const d = decide(kind, {
+          letterStage: ['told', 'ended'][u],
+          ...base,
+          ...(gate === 1 ? { letterAsked: ['no', 'yes'][v] } : {}),
+        })
+        equal(d.status, state[gate])
+        if (gate !== 1) equal(numeric[6], 0)
+        assert.deepEqual(
+          d.values,
+          gate === 1
+            ? { letterScope: 1, articlePart: numeric[6], requested: v }
+            : gate === 0
+              ? { letterScope: 0 }
+              : {},
+          line,
+        )
+      } else if (kind === 'termcap') {
+        equal(raw.length, 3)
+        const d = decide(kind, {
+          capKind: ['count', 'span'][x],
+          capChange: ['set', 'lower', 'same', 'initial', 'other'][y],
+        })
+        equal(d.status, state[z])
+        assert.deepEqual(d.values, z === 2 ? {} : { capReason: z }, line)
+      } else if (kind === 'termlong') {
+        equal(raw.length, 4)
+        const d = decide(kind, {
+          extendPlan: ['yes', 'no', 'other'][x],
+          ...(x === 0 ? { termCount, ...(y === 0 ? {} : { termService }) } : {}),
+        })
+        equal(d.status, state[u])
+        assert.deepEqual(d.values, u === 2 ? {} : { longer: u }, line)
+      } else {
+        equal(raw.length, 4)
+        const d = decide(kind, {
+          renewFocus: 'apply',
+          renewOffer: ['by', 'after', 'planned', 'unknown'][x],
+          ...(x < 2
+            ? {
+                renewGround: ['equal', 'expect', 'both', 'neither', 'unknown'][y],
+                ...(y < 3 ? { renewRefusal: ['unjustified', 'outside', 'unknown'][z] } : {}),
+              }
+            : {}),
+        })
+        equal(d.status, state[u])
+        assert.deepEqual(d.values, u === 2 ? {} : { renewDeemed: u }, line)
+      }
+      break
+    }
     case 'pointcarry': {
       equal(raw.length, 6)
       const creditAfter = y < 3 ? 'early' : y < 12 ? 'middle' : 'year'
@@ -4188,6 +4271,11 @@ try {
   for (const id of ['stoprate']) assert.equal(counts[id], 34)
   assert.equal(counts.phonefine, 7 * 6 * 8)
   assert.equal(counts.licfine, 7 * 6 * 7)
+  assert.equal(counts.termnotice, 3 * 5 * 4 * 4 + 3661)
+  assert.equal(counts.termletter, 3 * 5 * 4 * 2 * 2)
+  assert.equal(counts.termlong, 3 * 5 * 4)
+  assert.equal(counts.termcap, 2 * 5)
+  assert.equal(counts.termrenew, 4 * 5 * 3)
   assert.equal(counts.pointcarry, 37 * 37 * 5 * 6)
   assert.equal(counts.pointnotice, 200)
   assert.equal(counts.pointdoc, 6)
