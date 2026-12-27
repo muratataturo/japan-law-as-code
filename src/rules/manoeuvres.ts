@@ -1,7 +1,7 @@
 import { choice, conditionalRule, integer, invalid, result, review, rule, type StepFn } from '../engine.ts'
 
 const area = '道路交通'
-const handbook = (page: number, label: string) => ({
+export const handbook = (page: number, label: string) => ({
   title: '警察庁「交通の方法に関する教則」' + label + '（' + page + 'ページ）',
   url: 'https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=' + page,
 })

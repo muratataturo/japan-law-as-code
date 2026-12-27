@@ -11,6 +11,7 @@ import { workplaceRules, familyWorkRules } from './rules/workplace.ts'
 import { familyChangeRules } from './rules/familyChange.ts'
 import { mobilityRules } from './rules/mobility.ts'
 import { cycleRules } from './rules/cycle.ts'
+import { spacingRules } from './rules/spacing.ts'
 import { passingRules } from './rules/passing.ts'
 import { manoeuvreRules } from './rules/manoeuvres.ts'
 import { travelRules } from './rules/travel.ts'
@@ -111,6 +112,7 @@ export const rules = [
   ...parentBenefitsRules,
   ...roadDutyRules,
   ...travelRules,
+  ...spacingRules,
   ...passingRules,
   ...manoeuvreRules,
   ...cycleRules,

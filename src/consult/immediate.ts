@@ -1,3 +1,4 @@
+import { tailDanger } from '../router/spacing.ts'
 import { paymentWarning } from '../router/consumer-safety.ts'
 
 // Emergency information must be usable before we ask for facts about work,
@@ -16,7 +17,7 @@ export function afterTransport(q: string) {
 }
 
 export function emergency(question: string) {
-  return physicalEmergency(question) ?? paymentWarning(question)
+  return physicalEmergency(question) ?? tailDanger(question) ?? paymentWarning(question)
 }
 function physicalEmergency(question: string) {
   const q = question.normalize('NFKC').replace(/\s/g, '')

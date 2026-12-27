@@ -1,3 +1,5 @@
+import { spacingField } from './spacing.tsx'
+import { spacingReplies } from '../../src/consult/spacing.ts'
 import { pictorial } from './passing.tsx'
 import { billingReplies } from '../../src/consult/billing-inputs.ts'
 import { swapIssuers, swapRegions } from '../../src/rules/exchange.ts'
@@ -60,6 +62,7 @@ function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor
       serviceReplies[rule.id + '.' + id] ??
       mobilityReplies[rule.id + '.' + id] ??
       cycleReplies[rule.id + '.' + id] ??
+      spacingReplies[rule.id + '.' + id] ??
       dutyReplies[rule.id + '.' + id] ??
       travelReplies[rule.id + '.' + id]
     if (replies)
@@ -94,6 +97,8 @@ function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor
   if (unit === 'kg') return '例　350kg、1.5t'
   if (unit === 'g') return '例　30.5kg、30500g'
   if (id === 'leftWidth') return '例　5.99m、599cm'
+  if (id === 'tramGap') return '例　1.5m、150cm'
+  if (id === 'gapSpeed') return '例　時速80キロ、80km/h'
   if (id === 'passDistance' || (rule.id === 'crosspass' && id === 'distance')) return '例　30m、3000cm'
   if (unit === 'cm') return '例　3.5m、350cm'
   if (rule.id === 'license' && id === 'months') return '例　0か月、6か月'
@@ -147,6 +152,7 @@ export function Response({
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
   const roadChoice =
+    spacingField(id) ||
     pictorial(id) ||
     (rule.id === 'lanechange' && id === 'laneLine') ||
     (rule.id === 'sigturn' && id === 'indicatorTurn') ||

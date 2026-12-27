@@ -1,6 +1,13 @@
 import { smallNumbers } from './numbers.ts'
 import type { Facts } from '../engine.ts'
-import { manoeuvreIds, turnLane, parkingTurn, circleWord, nonMotorDriver } from '../router/manoeuvres.ts'
+import {
+  manoeuvreIds,
+  turnLane,
+  parkingTurn,
+  circleWord,
+  nonMotorDriver,
+  manoeuvreSubject,
+} from '../router/manoeuvres.ts'
 
 const other = ['確認できない', '不明です', 'よくわからない', 'どちらか分からない']
 const shared = {
@@ -409,7 +416,7 @@ function frontFacts(q: string): Facts {
 }
 export function manoeuvreFacts(id: string, input: string): Facts | undefined {
   if (!manoeuvreIds.has(id)) return
-  const q = input.normalize('NFKC').replace(/\s/g, '')
+  const q = manoeuvreSubject(input.normalize('NFKC').replace(/\s/g, ''))
   if (!q || nonMotorDriver(q) || tentative(q)) return {}
   const turn = turnSite(q)
   if (id === 'sigturn') return turn ? { indicatorTurn: turn } : {}

@@ -10,7 +10,7 @@ function scaled(token: string, places: number) {
 }
 export function measurement(s: string, unit: string) {
   if (unit === 'km/h') {
-    const v = /^(?:時速)?(\d{1,3})(?:km(?:\/h|毎時)?|キロ(?:メートル)?(?:毎時)?)?$/i.exec(s)
+    const v = /^(?:時速|毎時)?(\d{1,3})(?:kph|km(?:\/[h時]|毎時)?|キロ(?:メートル)?(?:毎時)?)?$/i.exec(s)
     if (v) return Number(v[1])
   }
   if (unit === 'W') {

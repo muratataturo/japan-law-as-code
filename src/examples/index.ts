@@ -27,6 +27,7 @@ import { collectionExamples } from './collection.ts'
 import { insolvencyExamples } from './insolvency.ts'
 import { averageExamples } from './average.ts'
 import { lectureExamples } from './lecture.ts'
+import { spacingExamples } from './spacing.ts'
 import { passingExamples } from './passing.ts'
 import { manoeuvreExamples } from './manoeuvres.ts'
 import { pensionReliefExamples } from './pension-relief.ts'
@@ -84,6 +85,7 @@ export const examples = [
   ...lectureExamples,
   ...licenceExamples,
   ...pensionReliefExamples,
+  ...spacingExamples,
   ...passingExamples,
   ...manoeuvreExamples,
   ...lossExamples,

@@ -4,6 +4,20 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['highgap-old-road', { hidden: ['gapSurface'], status: 'review', values: {} }],
+  ['highgap-old-speed', { hidden: ['gapTyres'], status: 'review', values: {} }],
+  ['highgap-old-tyre', { hidden: ['gapTyres'], status: 'review', values: {} }],
+  ['tramstop-old-zone', { hidden: ['tramZone'], status: 'review', values: {} }],
+  ['tramstop-old-people', { hidden: ['tramPeople'], status: 'calculated', values: { action: 'slow' } }],
+  ['tramstop-old-gap', { hidden: ['tramGap'], status: 'calculated', values: { action: 'stop' } }],
+  ['busstart-old-signal', { hidden: ['busSignal'], status: 'review', values: {} }],
+  ['busstart-old-brake', { hidden: ['busAbrupt'], status: 'calculated', values: { departure: 'signal' } }],
+  ['passcut-old-state', { hidden: ['queueState'], status: 'review', values: {} }],
+  ['passcut-old-move', { hidden: ['queueMove'], status: 'review', values: {} }],
+  ['passgain-old-slower', { hidden: ['rearSlower'], status: 'unmet', values: { banAccel: 1 } }],
+  ['yieldpass-old-room', { hidden: ['yieldRoom'], status: 'calculated', values: { yield: 'bands' } }],
+  ['yieldpass-old-max', { hidden: ['rearMaximum'], status: 'calculated', values: { yield: 'room' } }],
+  ['yieldpass-old-slower', { hidden: ['rearSlower'], status: 'calculated', values: { yield: 'left' } }],
   ['passzone-old-target', { hidden: ['passTarget'], status: 'review', values: {} }],
   ['passzone-old-small', { hidden: ['passDistance'], status: 'calculated', values: { zone: 'small' } }],
   ['passzone-old-distance', { hidden: ['passDistance'], status: 'unmet', values: { zone: 'tunnel' } }],

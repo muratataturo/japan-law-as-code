@@ -6510,6 +6510,143 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 車間距離、乗降、割込みと追い付かれた車。0 は常に個別確認。
+-- 同じ進路の直後は 1、別の進路は 2。
+def gapRelation (a : Nat) : Nat := if a < 2 then a + 1 else 0
+
+-- 高速道路、教則73頁。路面 0 乾燥 1 雨でぬれた、タイヤ 0 新品 1 摩耗。
+-- 単位は速度 v が km/h、出力が参考値 m。最低距離や違反の判定ではない。
+def gapDry (v : Nat) : Nat := if v = 80 then 80 else if v = 100 then 100 else 0
+def gapRef (v s t : Nat) : Nat :=
+  if s = 0 ∧ t = 0 then gapDry v else if s = 1 ∧ t = 1 then 2 * gapDry v else 0
+
+-- 路面電車。a=0 乗降のため停車。z,p は 0 あり、1 なし、2 不明。d は cm。
+-- 結果 1 は後方での停止、2 は左を徐行して通過できる例外。
+def tramDuty (a z p d : Nat) : Nat :=
+  if a ≠ 0 then 0
+  else if z = 0 then 2
+  else if z ≠ 1 ∨ 1 < p then 0
+  else if p = 1 ∧ 150 ≤ d then 2 else 1
+
+-- 乗合自動車。p=0 乗降後の後方、s は 0 方向指示器 1 手 2 合図なし。
+-- a=0 急操作不要、1 急な速度変更、2 急な方向変更。1 妨げ禁止、2 例外、3 合図なし。
+def busStartDuty (p s a : Nat) : Nat :=
+  if p ≠ 0 ∨ 2 < s then 0
+  else if s = 2 then 3
+  else if a = 0 then 1 else if a ≤ 2 then 2 else 0
+
+-- 法32条。原因は法令、警察官、危険回避の順、状態は本体、列の順。
+-- 1 割込み、2 前を横切る、3 並ぶだけ。
+def queueDuty (c s a : Nat) : Nat :=
+  if c ≤ 2 ∧ s ≤ 1 ∧ a ≤ 2 then a + 1 else 0
+
+-- m は 0 相手の法定最高速度が高い、1 同じか低い、2 不明。
+-- s は 0 遅い速度を続ける、1 続けない、2 不明。出力 1 加速禁止 2 速度要件なし。
+def caughtSpeed (m s : Nat) : Nat :=
+  if m = 0 ∨ s = 0 then 1 else if m = 1 ∧ s = 1 then 2 else 0
+-- b=0 通行帯あり、r=0 余地が十分。1 左に寄って譲る、2 通行帯、3 余地、4 速度要件なし。
+def caughtLeft (b r m s : Nat) : Nat :=
+  if b = 0 then 2 else if b ≠ 1 then 0
+  else if r = 0 then 3 else if r ≠ 1 then 0
+  else if caughtSpeed m s = 2 then 4 else caughtSpeed m s
+
+theorem gap_relation_direct (a : Nat) : gapRelation a = 1 ↔ a = 0 := by
+  unfold gapRelation
+  repeat' first | split | omega
+theorem gap_relation_other (a : Nat) (ha : 2 ≤ a) : gapRelation 1 = 2 ∧ gapRelation a = 0 := by
+  simp [gapRelation, Nat.not_lt.mpr ha]
+theorem gap_no_interpolation (v s t : Nat) (h : v ≠ 80) (h' : v ≠ 100) : gapRef v s t = 0 := by
+  simp [gapRef, gapDry, h, h']
+theorem gap_conditions (v s t : Nat) : 0 < gapRef v s t ↔
+    (v = 80 ∨ v = 100) ∧ (s = 0 ∧ t = 0 ∨ s = 1 ∧ t = 1) := by
+  unfold gapRef gapDry
+  repeat' first | split | omega
+theorem gap_mixed (v s t : Nat) (h : s ≠ t) : gapRef v s t = 0 := by
+  unfold gapRef
+  repeat' first | split | omega
+theorem gap_dry_examples : gapRef 80 0 0 = 80 ∧ gapRef 100 0 0 = 100 := by decide
+theorem gap_rain_examples : gapRef 80 1 1 = 160 ∧ gapRef 100 1 1 = 200 := by decide
+theorem gap_rain_double (v : Nat) : gapRef v 1 1 = gapRef v 0 0 + gapRef v 0 0 := by
+  simp [gapRef, Nat.two_mul]
+theorem gap_undecided (v s t : Nat) (h : 1 < s ∨ 1 < t) : gapRef v s t = 0 := by
+  unfold gapRef
+  repeat' first | split | omega
+theorem tram_purpose (a z p d : Nat) (h : a ≠ 0) : tramDuty a z p d = 0 := by simp [tramDuty, h]
+theorem tram_zone (p d : Nat) : tramDuty 0 0 p d = 2 := by simp [tramDuty]
+theorem tram_people (d : Nat) : tramDuty 0 1 0 d = 1 := by simp [tramDuty]
+theorem tram_equal : tramDuty 0 1 1 149 = 1 ∧ tramDuty 0 1 1 150 = 2 ∧ tramDuty 0 1 1 151 = 2 := by decide
+theorem tram_slow_iff (a z p d : Nat) : tramDuty a z p d = 2 ↔
+    a = 0 ∧ (z = 0 ∨ z = 1 ∧ p = 1 ∧ 150 ≤ d) := by
+  unfold tramDuty
+  repeat' first | split | omega
+theorem tram_stop_iff (a z p d : Nat) : tramDuty a z p d = 1 ↔
+    a = 0 ∧ z = 1 ∧ (p = 0 ∨ p = 1 ∧ d < 150) := by
+  unfold tramDuty
+  repeat' first | split | omega
+theorem tram_unknown_zone (z p d : Nat) (h : 1 < z) : tramDuty 0 z p d = 0 := by
+  unfold tramDuty
+  repeat' first | split | omega
+theorem tram_unknown_people (p d : Nat) (h : 1 < p) : tramDuty 0 1 p d = 0 := by simp [tramDuty, h]
+theorem tram_monotone (a z p d k : Nat) (h : tramDuty a z p d = 2) : tramDuty a z p (d+k) = 2 := by
+  rw [tram_slow_iff] at *
+  omega
+theorem bus_position (p s a : Nat) (h : 0 < p) : busStartDuty p s a = 0 := by
+  simp [busStartDuty, Nat.ne_of_gt h]
+theorem bus_signal_equal (p a : Nat) : busStartDuty p 0 a = busStartDuty p 1 a := by simp [busStartDuty]
+theorem bus_no_signal (a : Nat) : busStartDuty 0 2 a = 3 := by simp [busStartDuty]
+theorem bus_protect_iff (p s a : Nat) : busStartDuty p s a = 1 ↔ p = 0 ∧ s < 2 ∧ a = 0 := by
+  unfold busStartDuty
+  repeat' first | split | omega
+theorem bus_abrupt_iff (p s a : Nat) : busStartDuty p s a = 2 ↔ p = 0 ∧ s < 2 ∧ (a = 1 ∨ a = 2) := by
+  unfold busStartDuty
+  repeat' first | split | omega
+theorem bus_abrupt_equal (p s : Nat) : busStartDuty p s 1 = busStartDuty p s 2 := by simp [busStartDuty]
+theorem bus_abrupt_hold (s a : Nat) (ha : 2 < a) (hs : s < 2) : busStartDuty 0 s a = 0 := by
+  unfold busStartDuty
+  repeat' first | split | omega
+theorem queue_prohibit (c s a : Nat) : queueDuty c s a = 1 ∨ queueDuty c s a = 2 ↔
+    c ≤ 2 ∧ s ≤ 1 ∧ a ≤ 1 := by
+  unfold queueDuty
+  repeat' first | split | omega
+theorem queue_line (c a : Nat) : queueDuty c 0 a = queueDuty c 1 a := by simp [queueDuty]
+theorem queue_causes (c s a : Nat) (h : c ≤ 2) : queueDuty c s a = queueDuty 0 s a := by simp [queueDuty, h]
+theorem queue_unknown (c s a : Nat) (h : 2 < c) : queueDuty c s a = 0 := by simp [queueDuty, Nat.not_le.mpr h]
+theorem queue_side (c s : Nat) (hc : c ≤ 2) (hs : s ≤ 1) : queueDuty c s 2 = 3 := by simp [queueDuty, hc, hs]
+theorem queue_hold (c s a : Nat) (h : 1 < s ∨ 2 < a) : queueDuty c s a = 0 := by
+  unfold queueDuty
+  repeat' first | split | omega
+theorem caught_higher (s : Nat) : caughtSpeed 0 s = 1 := by simp [caughtSpeed]
+theorem caught_slower (m : Nat) : caughtSpeed m 0 = 1 := by simp [caughtSpeed]
+theorem caught_due (m s : Nat) : caughtSpeed m s = 1 ↔ m = 0 ∨ s = 0 := by
+  unfold caughtSpeed
+  repeat' first | split | omega
+theorem caught_out (m s : Nat) : caughtSpeed m s = 2 ↔ m = 1 ∧ s = 1 := by
+  unfold caughtSpeed
+  repeat' first | split | omega
+theorem caught_hold (m s : Nat) : caughtSpeed m s = 0 ↔
+    0 < m ∧ 0 < s ∧ (1 < m ∨ 1 < s) := by
+  unfold caughtSpeed
+  repeat' first | split | omega
+theorem caught_bands (r m s : Nat) : caughtLeft 0 r m s = 2 := by simp [caughtLeft]
+theorem caught_room (m s : Nat) : caughtLeft 1 0 m s = 3 := by simp [caughtLeft]
+theorem caught_left_iff (b r m s : Nat) : caughtLeft b r m s = 1 ↔
+    b = 1 ∧ r = 1 ∧ (m = 0 ∨ s = 0) := by
+  unfold caughtLeft caughtSpeed
+  repeat' first | split | omega
+theorem caught_both (b r m s : Nat) (h : caughtLeft b r m s = 1) : caughtSpeed m s = 1 := by
+  exact (caught_due m s).mpr ((caught_left_iff b r m s).mp h).2.2
+theorem caught_separate : caughtSpeed 0 1 = 1 ∧ caughtLeft 0 1 0 1 ≠ 1 := by decide
+theorem caught_left_speed (b r m s : Nat) : caughtLeft b r m s = 4 ↔
+    b = 1 ∧ r = 1 ∧ m = 1 ∧ s = 1 := by
+  unfold caughtLeft caughtSpeed
+  repeat' first | split | omega
+theorem caught_road_unknown (b r m s : Nat) (h : 1 < b ∨ (b = 1 ∧ 1 < r)) :
+    caughtLeft b r m s = 0 := by
+  unfold caughtLeft
+  repeat' first | split | omega
+theorem caught_left_unknown_max (b r : Nat) : caughtLeft b r 2 0 = 1 ↔ b = 1 ∧ r = 1 := by
+  simp [caught_left_iff]
+
 -- 道路交通法の追越し。距離・幅員は cm。0 の結果は個別確認を表す。
 -- 法2条の動作 0 進路を変えて前に出る、1 変えず前に出る、2 並ぶだけ。
 def passingAction (a : Nat) : Nat := if a < 3 then a+1 else 0

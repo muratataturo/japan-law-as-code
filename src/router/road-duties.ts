@@ -58,7 +58,7 @@ export const unrelatedRoadUse =
 export const outsideCyclePassing =
   /自転車同士|(?<!ロード)(?<!クロス)(?<!マウンテン)バイク(?:で|が|の)|オートバイ|原付|二輪車|キック(?:ボード|スケーター)|対向|すれ違|自転車を押|自転車を降/
 export const parkedAtCrossing =
-  /(?:横断歩道|自転車横断帯)(?:の)?(?:上|直前|手前)(?:で|に)?(?:路上)?(?:駐車|停車|停止)(?:中|している|した|車).{0,8}(?:追い?[抜越]|抜い|抜く|側方|横|脇|わき|前に出)/
+  /(?:横断歩道|自転車横断帯)(?:(?:の)?(?:上|直前|手前)(?:で|に)?|[でに])(?:路上)?(?:駐車|停車|停止)(?:中|している|した|車).{0,8}(?:追い?[抜越]|抜い|抜く|側方|横|脇|わき|前に出)/
 const parking = /駐停車|駐車|停車禁止|駐輪|停めて(?:も|いい)|[停止]める場所|何分(?:まで|間)|客待ち|客を降ろ/
 const ridingOther =
   /キック(?:ボード|スケーター)|オートバイ|自動二輪|原付|モペット|フル電動|手押し|押し歩|押して|自転車以外/
@@ -143,7 +143,7 @@ export function dutyRequests(text: string) {
     const walk = actor.test(q) || subjects.walkedge.test(q)
     const angle = /斜め|斜行|スクランブル交差点/.test(q)
     const isUnmarked = noMark.test(q)
-    const passing = over.test(q)
+    const passing = over.test(q) || /(?:停止|停車)(?:中の|した)車の(?:横|わき|脇)[、,]通(?:る|っ|過)/.test(q)
     const blocked = jam.test(q)
     const carStopped = stopped.test(q.replace(yielding, ''))
     const crossing = subjects.crossblind.test(q)
@@ -278,7 +278,11 @@ export function dutyRequests(text: string) {
     )
     add(
       'schoolbus',
-      !/路線バス|バス停/.test(q) && /側方|そば|近くを通|脇|わき|横を|追い?[越抜]|徐行|通過|安全確認/.test(q),
+      (!/路線バス|バス停/.test(q) ||
+        /(?:通学通園|通園|通学|スクール|園)バス(?:の|が乗降中に|が停車中に)(?:横|脇|そば|わき|側方).{0,14}(?:通|徐行|どう|義務)/.test(
+          q,
+        )) &&
+        /側方|そば|近くを通|脇|わき|横を|追い?[越抜]|徐行|通過|安全確認/.test(q),
     )
     add(
       'junction',

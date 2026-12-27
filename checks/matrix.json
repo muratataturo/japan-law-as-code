@@ -1,17 +1,17 @@
 {
-  "engineId": "e573bb194429160dc9614ccaef13d23c5a58c2256378a2131237a4f067940864",
-  "overall": 13182756,
+  "engineId": "3cb9bd02897ae2cc86863912b3b5a439e4e48776ec92ce7c7f4c99792bc0f8c5",
+  "overall": 13217198,
   "counts": {
-    "unmet": 3032770,
+    "unmet": 3032785,
     "met": 3640774,
-    "review": 545188,
-    "missing": 36106,
-    "invalid": 388101,
-    "calculated": 5539817
+    "review": 545524,
+    "missing": 36160,
+    "invalid": 412109,
+    "calculated": 5549846
   },
-  "examples": 4391,
-  "exampleDigest": "e10e49f0114bafe355ca238d9ff939388c7a67a6813c181a8227d9dc1649eae9",
-  "scenariosHash": "b69d39a5e9f28499190cb73cce0e5c7abff9d51efb6eb9f4d76c807a62a0478d",
+  "examples": 4545,
+  "exampleDigest": "bf5b185701ded597892bf3a65845a51e68e76c72003e0b8f1d7883eb31348e78",
+  "scenariosHash": "25d7ad8a9095d93b6f78160c5c0a044c821d6f87105ef6fc71df536ff4d6df53",
   "results": [
     {
       "rule": "wage",
@@ -4981,6 +4981,179 @@
         "pension.90.1",
         "pension.90_3.1",
         "pension.91.1"
+      ]
+    },
+    {
+      "rule": "followgap",
+      "source": "checks/spacing.ts",
+      "method": "直後、別の進路、不明。メートルや時間で義務の有無を決めない。",
+      "rows": 9,
+      "counts": {
+        "missing": 2,
+        "invalid": 4,
+        "review": 1,
+        "calculated": 2
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "invalid": 2,
+        "review": 3,
+        "calculated": 4
+      },
+      "sequenceHash": "ae8ab6362c4f934dbff579c3449066547bea38711fe026052a67e2aeeca30730",
+      "refs": [
+        "traffic.26.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "highgap",
+      "source": "checks/spacing.ts",
+      "method": "速度1～300km/hの全整数と路面・タイヤの組合せ。教則掲載の2速度4条件以外は数値を出さない。",
+      "rows": 4218,
+      "counts": {
+        "missing": 10,
+        "invalid": 3896,
+        "review": 308,
+        "calculated": 4
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "invalid": 2,
+        "review": 9,
+        "calculated": 1118
+      },
+      "sequenceHash": "967ba8963a3b419d061a5eb22d54267a8c723182f26b286ab286ce8e4d97cfc8",
+      "refs": [
+        "traffic.26.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "tramstop",
+      "source": "checks/spacing.ts",
+      "method": "左側の間隔0〜100mを1cm刻み。乗降中・安全地帯あり・理由不明などの不要になった入力を拒否。",
+      "rows": 30041,
+      "counts": {
+        "missing": 8,
+        "review": 4,
+        "invalid": 20026,
+        "calculated": 10003
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "invalid": 3,
+        "calculated": 7
+      },
+      "sequenceHash": "c43642a1eb936af9fb30c5f938214e8319b566072b07e8955750be66a248f5ba",
+      "refs": [
+        "traffic.2.1",
+        "traffic.31.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "busstart",
+      "source": "checks/spacing.ts",
+      "method": "手・方向指示器と急な速度変更・方向変更をそれぞれ独立に確認。",
+      "rows": 36,
+      "counts": {
+        "missing": 7,
+        "review": 5,
+        "invalid": 17,
+        "calculated": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "invalid": 3,
+        "calculated": 7
+      },
+      "sequenceHash": "4145f97d67d14ad11198a088a36e067f4976d54ef55f4c434bbe566f01145b14",
+      "refs": [
+        "traffic.27.1",
+        "traffic.31_2.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passcut",
+      "source": "checks/spacing.ts",
+      "method": "停止の理由3種と後続の列、割込みと前の横切りの区別。不明な理由や動作は保留。",
+      "rows": 55,
+      "counts": {
+        "missing": 13,
+        "review": 10,
+        "calculated": 6,
+        "unmet": 12,
+        "invalid": 14
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "calculated": 7,
+        "unmet": 8,
+        "invalid": 39
+      },
+      "sequenceHash": "22b1a4eed55e415882f0ebd56e1da329de59d4d33a87b3f7ce8fd6b13342b0ec",
+      "refs": [
+        "traffic.2.1",
+        "traffic.32.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passgain",
+      "source": "checks/spacing.ts",
+      "method": "法定最高速度と引き続き進む実際の速度を別に検査。法定最高速度が不明でも遅く進み続ける場合を含む。",
+      "rows": 20,
+      "counts": {
+        "unmet": 3,
+        "calculated": 1,
+        "review": 3,
+        "missing": 5,
+        "invalid": 8
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 3,
+        "review": 4,
+        "missing": 8,
+        "invalid": 11
+      },
+      "sequenceHash": "ecca0a776620ad8357495c7c136b5659a89e150eb829bffd3ce546b9c3d509dd",
+      "refs": [
+        "traffic.22.1",
+        "traffic.27.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "yieldpass",
+      "source": "checks/spacing.ts",
+      "method": "車両通行帯、道路中央等までの余地、追い付いた車との比較の順に確認。加速禁止とは異なる条件。",
+      "rows": 63,
+      "counts": {
+        "missing": 9,
+        "review": 5,
+        "calculated": 6,
+        "invalid": 43
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "calculated": 3,
+        "invalid": 10
+      },
+      "sequenceHash": "0a13f3217d10c8fef9df9df63c9f591235934d04673725a4cdd4786cefe1f426",
+      "refs": [
+        "traffic.2.1",
+        "traffic.20.1",
+        "traffic.22.1",
+        "traffic.27.1",
+        "traffic.27.2",
+        "traffic.70.1"
       ]
     },
     {

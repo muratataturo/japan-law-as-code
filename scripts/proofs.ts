@@ -1665,6 +1665,82 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'followgap': {
+      equal(raw.length, 2)
+      const d = decide(kind, { gapPath: ['direct', 'another', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.applies, [undefined, 1, 0][y])
+      break
+    }
+    case 'highgap': {
+      equal(raw.length, 4)
+      const f: Facts = { gapSpeed: x }
+      if (x === 80 || x === 100) {
+        f.gapSurface = ['dry', 'rain', 'other'][y]
+        if (y !== 2) f.gapTyres = ['new', 'worn', 'other'][z]
+      }
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.approx, u || undefined)
+      equal(d.values.basis, u ? x : undefined)
+      break
+    }
+    case 'tramstop': {
+      equal(raw.length, 5)
+      const f: Facts = { tramStop: ['passengers', 'signal', 'other'][x] }
+      const opt = ['yes', 'no', 'other']
+      if (x === 0) f.tramZone = opt[y]
+      if (y === 1) f.tramPeople = opt[z]
+      if (z === 1) f.tramGap = u
+      const d = decide(kind, f)
+      equal(d.status, v ? 'calculated' : 'review')
+      equal(d.values.action, [undefined, 'stop', 'slow'][v])
+      break
+    }
+    case 'busstart': {
+      equal(raw.length, 4)
+      const f: Facts = { busPosition: ['behind', 'another', 'other'][x] }
+      if (!x) {
+        f.busSignal = ['light', 'hand', 'none', 'other'][y]
+        if (y < 2) f.busAbrupt = ['normal', 'brake', 'steer', 'other'][z]
+      }
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.departure, [undefined, 'yield', 'abrupt', 'signal'][u])
+      break
+    }
+    case 'passcut': {
+      equal(raw.length, 4)
+      const f: Facts = { queueCause: ['law', 'police', 'danger', 'other'][x] }
+      if (x < 3) {
+        f.queueState = ['front', 'line', 'other'][y]
+        if (y < 2) f.queueMove = ['insert', 'across', 'side', 'other'][z]
+      }
+      const d = decide(kind, f)
+      equal(d.status, !u ? 'review' : u === 3 ? 'calculated' : 'unmet')
+      equal(d.values.cut, [undefined, 'insert', 'across', 'side'][u])
+      break
+    }
+    case 'passgain': {
+      equal(raw.length, 3)
+      const f: Facts = { rearMaximum: ['higher', 'same', 'other'][x] }
+      if (x) f.rearSlower = ['yes', 'no', 'other'][y]
+      const d = decide(kind, f)
+      equal(d.status, !z ? 'review' : z === 1 ? 'unmet' : 'calculated')
+      equal(d.values.banAccel, [undefined, 1, 0][z])
+      break
+    }
+    case 'yieldpass': {
+      equal(raw.length, 5)
+      const f: Facts = { yieldBands: ['present', 'absent', 'other'][x] }
+      if (x === 1) f.yieldRoom = ['room', 'tight', 'other'][y]
+      if (y === 1) f.rearMaximum = ['higher', 'same', 'other'][z]
+      if (z) f.rearSlower = ['yes', 'no', 'other'][u]
+      const d = decide(kind, f)
+      equal(d.status, v ? 'calculated' : 'review')
+      equal(d.values.yield, [undefined, 'left', 'bands', 'room', 'speed'][v])
+      break
+    }
     case 'passkind': {
       equal(raw.length, 2)
       const d = decide(kind, { passAction: ['move', 'along', 'beside', 'other'][x] })
@@ -3906,6 +3982,13 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.followgap, 3)
+  assert.equal(counts.highgap, 298 + 2 * 7)
+  assert.equal(counts.tramstop, 2 + 2 + 2 + 10001)
+  assert.equal(counts.busstart, 12)
+  assert.equal(counts.passcut, 3 * 9 + 1)
+  assert.equal(counts.passgain, 7)
+  assert.equal(counts.yieldpass, 11)
   assert.equal(counts.passkind, 4)
   assert.equal(counts.passzone, 3 * 100001 + 3 * 3001 + 16 + 3 + 4 + 1)
   assert.equal(counts.passcentre, 10000 + 599 * 4 + 2)

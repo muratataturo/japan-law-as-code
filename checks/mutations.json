@@ -1,5 +1,2931 @@
 [
   {
+    "file": "spacing",
+    "title": "同じ進路の直後と別の進路を入れ替える",
+    "before": "return p === 'direct'",
+    "after": "return p === 'another'",
+    "caught": [
+      "followgap-direct",
+      "followgap-different"
+    ],
+    "differences": [
+      {
+        "id": "followgap-direct",
+        "rule": "followgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "followgap-different",
+        "rule": "followgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "真後ろでも保持義務を消す",
+    "before": "{ applies: 1 }",
+    "after": "{ applies: 0 }",
+    "caught": [
+      "followgap-direct"
+    ],
+    "differences": [
+      {
+        "id": "followgap-direct",
+        "rule": "followgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "別進路を直後に含める",
+    "before": "{ applies: 0 }",
+    "after": "{ applies: 1 }",
+    "caught": [
+      "followgap-different"
+    ],
+    "differences": [
+      {
+        "id": "followgap-different",
+        "rule": "followgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "教則の時速80kmの行を無視する",
+    "before": "v === 80 || v === 100",
+    "after": "v === 100",
+    "caught": [
+      "highgap-dry80",
+      "highgap-rain80",
+      "highgap-rain-new-80",
+      "highgap-dry-worn-80",
+      "highgap-rubber-80",
+      "highgap-snow-80"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 80,
+            "actual": null
+          },
+          {
+            "key": "basis",
+            "expected": 80,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 160,
+            "actual": null
+          },
+          {
+            "key": "basis",
+            "expected": 80,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain-new-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-snow-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "時速100kmに目安を返さない",
+    "before": "v === 80 || v === 100",
+    "after": "v === 80",
+    "caught": [
+      "highgap-dry100",
+      "highgap-rain100",
+      "highgap-rain-new-100",
+      "highgap-dry-worn-100",
+      "highgap-rubber-100",
+      "highgap-snow-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 100,
+            "actual": null
+          },
+          {
+            "key": "basis",
+            "expected": 100,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 200,
+            "actual": null
+          },
+          {
+            "key": "basis",
+            "expected": 100,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain-new-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-snow-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "教則掲載外の速度に路面を残す",
+    "before": "!supported && (s || t)",
+    "after": "!supported && t",
+    "caught": [
+      "highgap-old-road"
+    ],
+    "differences": [
+      {
+        "id": "highgap-old-road",
+        "rule": "highgap",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "掲載のない速度でタイヤを継承",
+    "before": "!supported && (s || t)",
+    "after": "!supported && s",
+    "caught": [
+      "highgap-old-speed"
+    ],
+    "differences": [
+      {
+        "id": "highgap-old-speed",
+        "rule": "highgap",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "積雪に新品タイヤの回答を残す",
+    "before": "s === 'other' && t",
+    "after": "false",
+    "caught": [
+      "highgap-old-tyre"
+    ],
+    "differences": [
+      {
+        "id": "highgap-old-tyre",
+        "rule": "highgap",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "新品なら雨でも乾燥時の目安",
+    "before": "s === 'dry' && t === 'new'",
+    "after": "t === 'new'",
+    "caught": [
+      "highgap-rain-new-80",
+      "highgap-rain-new-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-rain-new-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rain-new-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乾いた路面なら摩耗を無視",
+    "before": "s === 'dry' && t === 'new'",
+    "after": "s === 'dry'",
+    "caught": [
+      "highgap-dry-worn-80",
+      "highgap-rubber-80",
+      "highgap-dry-worn-100",
+      "highgap-rubber-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry-worn-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "新品でも雨だけで2倍",
+    "before": "s === 'rain' && t === 'worn'",
+    "after": "s === 'rain'",
+    "caught": [
+      "highgap-rain-new-80",
+      "highgap-rain-new-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-rain-new-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rain-new-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "路面を見ず摩耗だけで2倍",
+    "before": "s === 'rain' && t === 'worn'",
+    "after": "t === 'worn'",
+    "caught": [
+      "highgap-dry-worn-80",
+      "highgap-dry-worn-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry-worn-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "掲載条件が足りなくても基準値を出す",
+    "before": "if (!dry && !wet)",
+    "after": "if (false)",
+    "caught": [
+      "highgap-rain-new-80",
+      "highgap-dry-worn-80",
+      "highgap-rubber-80",
+      "highgap-snow-80",
+      "highgap-rain-new-100",
+      "highgap-dry-worn-100",
+      "highgap-rubber-100",
+      "highgap-snow-100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-rain-new-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-snow-80",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rain-new-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-dry-worn-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-rubber-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "highgap-snow-100",
+        "rule": "highgap",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乾燥時の2速度の目安を交換",
+    "before": "v === 80 ? 80 : 100",
+    "after": "v === 80 ? 100 : 80",
+    "caught": [
+      "highgap-dry80",
+      "highgap-dry100",
+      "highgap-rain80",
+      "highgap-rain100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 80,
+            "actual": 100
+          },
+          {
+            "key": "basis",
+            "expected": 80,
+            "actual": 100
+          }
+        ]
+      },
+      {
+        "id": "highgap-dry100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 100,
+            "actual": 80
+          },
+          {
+            "key": "basis",
+            "expected": 100,
+            "actual": 80
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 160,
+            "actual": 200
+          },
+          {
+            "key": "basis",
+            "expected": 80,
+            "actual": 100
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 200,
+            "actual": 160
+          },
+          {
+            "key": "basis",
+            "expected": 100,
+            "actual": 80
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "雨と摩耗がそろっても2倍にしない",
+    "before": "wet ? basis * 2 : basis",
+    "after": "wet ? basis : basis",
+    "caught": [
+      "highgap-rain80",
+      "highgap-rain100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-rain80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 160,
+            "actual": 80
+          }
+        ]
+      },
+      {
+        "id": "highgap-rain100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 200,
+            "actual": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乾燥新品の目安も倍にする",
+    "before": "wet ? basis * 2 : basis",
+    "after": "wet ? basis * 2 : basis * 2",
+    "caught": [
+      "highgap-dry80",
+      "highgap-dry100"
+    ],
+    "differences": [
+      {
+        "id": "highgap-dry80",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 80,
+            "actual": 160
+          }
+        ]
+      },
+      {
+        "id": "highgap-dry100",
+        "rule": "highgap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approx",
+            "expected": 100,
+            "actual": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "赤信号に乗降の安全地帯を引き継ぐ",
+    "before": "a !== 'passengers' && (z || p || d !== undefined)",
+    "after": "false",
+    "caught": [
+      "tramstop-old-zone"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-old-zone",
+        "rule": "tramstop",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "安全地帯ありの回答に乗降客の古い値を許す",
+    "before": "z !== 'no' && (p || d !== undefined)",
+    "after": "false",
+    "caught": [
+      "tramstop-old-people"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-old-people",
+        "rule": "tramstop",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乗降客がいても古い距離を受理",
+    "before": "p !== 'no' && d !== undefined",
+    "after": "false",
+    "caught": [
+      "tramstop-old-gap"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-old-gap",
+        "rule": "tramstop",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乗降目的以外の停車にも特則",
+    "before": "if (a !== 'passengers')",
+    "after": "if (a === 'other')",
+    "caught": [
+      "tramstop-signal"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-signal",
+        "rule": "tramstop",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "安全地帯が不明でも停止か徐行を確定",
+    "before": "if (z === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "tramstop-unclear"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-unclear",
+        "rule": "tramstop",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乗降客不明で結果を確定",
+    "before": "if (p === 'other') return review('乗降",
+    "after": "if (false) return review('乗降",
+    "caught": [
+      "tramstop-crowd"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-crowd",
+        "rule": "tramstop",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "安全地帯があっても徐行例外を適用しない",
+    "before": "const slow = z === 'yes' ||",
+    "after": "const slow = false ||",
+    "caught": [
+      "tramstop-zone"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-zone",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "slow",
+            "actual": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "1.5mちょうどを排除",
+    "before": "d! >= 150",
+    "after": "d! > 150",
+    "caught": [
+      "tramstop-equal"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-equal",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "slow",
+            "actual": "stop"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "左の間隔が1cm不足しても適用",
+    "before": "d! >= 150",
+    "after": "d! >= 149",
+    "caught": [
+      "tramstop-cm-149"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-cm-149",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "乗降客がいないだけで徐行例外にする",
+    "before": "z === 'yes' || (p === 'no' && d! >= 150)",
+    "after": "z === 'yes' || p === 'no' || d! >= 150",
+    "caught": [
+      "tramstop-cm-0",
+      "tramstop-cm-50",
+      "tramstop-cm-100",
+      "tramstop-cm-140",
+      "tramstop-cm-149"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-cm-0",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-50",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-100",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-140",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-149",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "停止とすべき場面を徐行とする",
+    "before": "{ action: 'stop' }",
+    "after": "{ action: 'slow' }",
+    "caught": [
+      "tramstop-people",
+      "tramstop-cm-0",
+      "tramstop-cm-50",
+      "tramstop-cm-100",
+      "tramstop-cm-140",
+      "tramstop-cm-149"
+    ],
+    "differences": [
+      {
+        "id": "tramstop-people",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-0",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-50",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-100",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-140",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "tramstop-cm-149",
+        "rule": "tramstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "stop",
+            "actual": "slow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "貸切バスに乗合の合図を残す",
+    "before": "p !== 'behind' && (s || a)",
+    "after": "false",
+    "caught": [
+      "busstart-old-signal"
+    ],
+    "differences": [
+      {
+        "id": "busstart-old-signal",
+        "rule": "busstart",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "発進の合図がないのに急操作を受理",
+    "before": "s !== 'light' && s !== 'hand' && a",
+    "after": "false",
+    "caught": [
+      "busstart-old-brake"
+    ],
+    "differences": [
+      {
+        "id": "busstart-old-brake",
+        "rule": "busstart",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "後方などの対象外でも合図の判定を続ける",
+    "before": "if (p !== 'behind')",
+    "after": "if (p === 'other')",
+    "caught": [
+      "busstart-tour"
+    ],
+    "differences": [
+      {
+        "id": "busstart-tour",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "手の合図を発進合図に含めない",
+    "before": "if (s === 'none')",
+    "after": "if (s === 'hand')",
+    "caught": [
+      "busstart-hand-yield",
+      "busstart-hand-brake",
+      "busstart-hand-steer",
+      "busstart-hand-check",
+      "busstart-none"
+    ],
+    "differences": [
+      {
+        "id": "busstart-hand-yield",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "yield",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-hand-brake",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-hand-steer",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-hand-check",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "busstart-none",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "signal",
+            "actual": "abrupt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "ウインカーを合図に含めない",
+    "before": "if (s === 'none')",
+    "after": "if (s === 'light')",
+    "caught": [
+      "busstart-light-yield",
+      "busstart-light-brake",
+      "busstart-light-steer",
+      "busstart-light-check",
+      "busstart-none"
+    ],
+    "differences": [
+      {
+        "id": "busstart-light-yield",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "yield",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-brake",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-steer",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "signal"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-check",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "busstart-none",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "signal",
+            "actual": "abrupt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "合図が不明でも例外を確定",
+    "before": "if (s === 'other') return review('発進",
+    "after": "if (false) return review('発進",
+    "caught": [
+      "busstart-signal"
+    ],
+    "differences": [
+      {
+        "id": "busstart-signal",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "急操作の必要性が不明でも例外とする",
+    "before": "if (a === 'other') return review('後方",
+    "after": "if (false) return review('後方",
+    "caught": [
+      "busstart-hand-check",
+      "busstart-light-check"
+    ],
+    "differences": [
+      {
+        "id": "busstart-hand-check",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "busstart-light-check",
+        "rule": "busstart",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "急な方向変更が必要な場合を除外しない",
+    "before": "return a === 'normal'",
+    "after": "return a !== 'brake'",
+    "caught": [
+      "busstart-hand-steer",
+      "busstart-light-steer"
+    ],
+    "differences": [
+      {
+        "id": "busstart-hand-steer",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "yield"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-steer",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "yield"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "急な速度変更が必要な場合を除外しない",
+    "before": "return a === 'normal'",
+    "after": "return a !== 'steer'",
+    "caught": [
+      "busstart-hand-brake",
+      "busstart-light-brake"
+    ],
+    "differences": [
+      {
+        "id": "busstart-hand-brake",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "yield"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-brake",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "abrupt",
+            "actual": "yield"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "急な操作が不要でも進路変更の保護から除く",
+    "before": "departure: 'yield'",
+    "after": "departure: 'abrupt'",
+    "caught": [
+      "busstart-hand-yield",
+      "busstart-light-yield"
+    ],
+    "differences": [
+      {
+        "id": "busstart-hand-yield",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "yield",
+            "actual": "abrupt"
+          }
+        ]
+      },
+      {
+        "id": "busstart-light-yield",
+        "rule": "busstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "departure",
+            "expected": "yield",
+            "actual": "abrupt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "渋滞の停止理由が不明でも列の回答を残す",
+    "before": "c === 'other' && (s || a)",
+    "after": "false",
+    "caught": [
+      "passcut-old-state"
+    ],
+    "differences": [
+      {
+        "id": "passcut-old-state",
+        "rule": "passcut",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "車列が不明でも横切る動作を残す",
+    "before": "s === 'other' && a",
+    "after": "false",
+    "caught": [
+      "passcut-old-move"
+    ],
+    "differences": [
+      {
+        "id": "passcut-old-move",
+        "rule": "passcut",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "警察官の命令を停止理由に含めない",
+    "before": "if (c === 'other')",
+    "after": "if (c === 'other'||c==='police')",
+    "caught": [
+      "passcut-police-front-ahead",
+      "passcut-police-front-cross",
+      "passcut-police-front-side",
+      "passcut-police-line-ahead",
+      "passcut-police-line-cross",
+      "passcut-police-line-side"
+    ],
+    "differences": [
+      {
+        "id": "passcut-police-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "危険防止を停止理由に含めない",
+    "before": "if (c === 'other')",
+    "after": "if (c === 'other'||c==='danger')",
+    "caught": [
+      "passcut-danger-front-ahead",
+      "passcut-danger-front-cross",
+      "passcut-danger-front-side",
+      "passcut-danger-line-ahead",
+      "passcut-danger-line-cross",
+      "passcut-danger-line-side"
+    ],
+    "differences": [
+      {
+        "id": "passcut-danger-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "赤信号を停止理由に含めない",
+    "before": "if (c === 'other')",
+    "after": "if (c === 'other'||c==='law')",
+    "caught": [
+      "passcut-law-front-ahead",
+      "passcut-law-front-cross",
+      "passcut-law-front-side",
+      "passcut-law-line-ahead",
+      "passcut-law-line-cross",
+      "passcut-law-line-side"
+    ],
+    "differences": [
+      {
+        "id": "passcut-law-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "後続の停止列に割込み禁止を適用しない",
+    "before": "if (s === 'other') return review('どの車",
+    "after": "if (s !== 'front') return review('どの車",
+    "caught": [
+      "passcut-law-line-ahead",
+      "passcut-law-line-cross",
+      "passcut-law-line-side",
+      "passcut-police-line-ahead",
+      "passcut-police-line-cross",
+      "passcut-police-line-side",
+      "passcut-danger-line-ahead",
+      "passcut-danger-line-cross",
+      "passcut-danger-line-side"
+    ],
+    "differences": [
+      {
+        "id": "passcut-law-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "side",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "前を横切るときは割込み等の禁止を適用しない",
+    "before": "if (a === 'other') return review('横を",
+    "after": "if (a === 'other'||a==='across') return review('横を",
+    "caught": [
+      "passcut-law-front-cross",
+      "passcut-law-line-cross",
+      "passcut-police-front-cross",
+      "passcut-police-line-cross",
+      "passcut-danger-front-cross",
+      "passcut-danger-line-cross"
+    ],
+    "differences": [
+      {
+        "id": "passcut-law-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "並走と前への割込みを混同",
+    "before": "return a === 'side'",
+    "after": "return a === 'insert'",
+    "caught": [
+      "passcut-law-front-ahead",
+      "passcut-law-front-side",
+      "passcut-law-line-ahead",
+      "passcut-law-line-side",
+      "passcut-police-front-ahead",
+      "passcut-police-front-side",
+      "passcut-police-line-ahead",
+      "passcut-police-line-side",
+      "passcut-danger-front-ahead",
+      "passcut-danger-front-side",
+      "passcut-danger-line-ahead",
+      "passcut-danger-line-side"
+    ],
+    "differences": [
+      {
+        "id": "passcut-law-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcut-law-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcut-police-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcut-police-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcut-danger-front-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-front-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcut-danger-line-ahead",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "insert",
+            "actual": "side"
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-side",
+        "rule": "passcut",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "横切りの禁止も割込みとして記録",
+    "before": "{ cut: a! }",
+    "after": "{ cut:'insert' }",
+    "caught": [
+      "passcut-law-front-cross",
+      "passcut-law-line-cross",
+      "passcut-police-front-cross",
+      "passcut-police-line-cross",
+      "passcut-danger-front-cross",
+      "passcut-danger-line-cross"
+    ],
+    "differences": [
+      {
+        "id": "passcut-law-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      },
+      {
+        "id": "passcut-law-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      },
+      {
+        "id": "passcut-police-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-front-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      },
+      {
+        "id": "passcut-danger-line-cross",
+        "rule": "passcut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cut",
+            "expected": "across",
+            "actual": "insert"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "法定最高速度の高い車が追い付いても速度要件外",
+    "before": "if (max === 'higher') return true",
+    "after": "if (max === 'higher') return false",
+    "caught": [
+      "passgain-higher",
+      "yieldpass-higher"
+    ],
+    "differences": [
+      {
+        "id": "passgain-higher",
+        "rule": "passgain",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-higher",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "speed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "引き続き遅く進むのに法定最高速度を特定できなければ保留",
+    "before": "if (slower === 'yes') return true",
+    "after": "if (slower === 'yes'&&max==='same') return true",
+    "caught": [
+      "passgain-continue",
+      "yieldpass-continue"
+    ],
+    "differences": [
+      {
+        "id": "passgain-continue",
+        "rule": "passgain",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-continue",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "相手の法定最高速度が不明でも義務なし",
+    "before": "max === 'same' && slower === 'no'",
+    "after": "slower === 'no'",
+    "caught": [
+      "passgain-unknown",
+      "yieldpass-unknown"
+    ],
+    "differences": [
+      {
+        "id": "passgain-unknown",
+        "rule": "passgain",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "yieldpass-unknown",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "今後の速度が不明でも義務なし",
+    "before": "max === 'same' && slower === 'no'",
+    "after": "max === 'same'",
+    "caught": [
+      "passgain-later",
+      "yieldpass-later"
+    ],
+    "differences": [
+      {
+        "id": "passgain-later",
+        "rule": "passgain",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "yieldpass-later",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "最高速度が高いケースで古い速度回答を受理",
+    "before": "!m || (m === 'higher' && s)",
+    "after": "!m",
+    "caught": [
+      "passgain-old-slower"
+    ],
+    "differences": [
+      {
+        "id": "passgain-old-slower",
+        "rule": "passgain",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "加速禁止の条件を満たしても解除",
+    "before": "{ banAccel: 1 }",
+    "after": "{ banAccel: 0 }",
+    "caught": [
+      "passgain-higher",
+      "passgain-same",
+      "passgain-continue"
+    ],
+    "differences": [
+      {
+        "id": "passgain-higher",
+        "rule": "passgain",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "passgain-same",
+        "rule": "passgain",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "passgain-continue",
+        "rule": "passgain",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "遅い速度を続けない場合にも加速の禁止を適用",
+    "before": "{ banAccel: 0 }",
+    "after": "{ banAccel: 1 }",
+    "caught": [
+      "passgain-faster"
+    ],
+    "differences": [
+      {
+        "id": "passgain-faster",
+        "rule": "passgain",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banAccel",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "通行帯があっても横の余地を入力可能",
+    "before": "b !== 'absent' && (r || m || s)",
+    "after": "false",
+    "caught": [
+      "yieldpass-old-room"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-old-room",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "十分な通行余地に最高速度の古い回答を残す",
+    "before": "r !== 'tight' && (m || s)",
+    "after": "false",
+    "caught": [
+      "yieldpass-old-max"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-old-max",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "加速禁止と左寄せの一方だけ古い速度を残す",
+    "before": "|| (m === 'higher' && s))\n      return invalid('道路や速度",
+    "after": "|| false)\n      return invalid('道路や速度",
+    "caught": [
+      "yieldpass-old-slower"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-old-slower",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "車両通行帯があっても速度の判定を続行",
+    "before": "if (b === 'present') return limited",
+    "after": "if (false) return limited",
+    "caught": [
+      "yieldpass-bands"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-bands",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "bands",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "通行の余地が十分でも速度を確認",
+    "before": "if (r === 'room') return limited",
+    "after": "if (false) return limited",
+    "caught": [
+      "yieldpass-room"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-room",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "room",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "左に寄るための速度条件を逆にする",
+    "before": "if (!applies)",
+    "after": "if (applies)",
+    "caught": [
+      "yieldpass-higher",
+      "yieldpass-same",
+      "yieldpass-continue",
+      "yieldpass-faster"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-higher",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "speed"
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-same",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "speed"
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-continue",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "speed"
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-faster",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "speed",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "spacing",
+    "title": "通行の余地が足りなくても左側端に寄る義務を消す",
+    "before": "{ yield: 'left' }",
+    "after": "{ yield:'room' }",
+    "caught": [
+      "yieldpass-higher",
+      "yieldpass-same",
+      "yieldpass-continue"
+    ],
+    "differences": [
+      {
+        "id": "yieldpass-higher",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "room"
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-same",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "room"
+          }
+        ]
+      },
+      {
+        "id": "yieldpass-continue",
+        "rule": "yieldpass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yield",
+            "expected": "left",
+            "actual": "room"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "passing",
     "title": "動作が不明でも並走扱い",
     "before": "if (a === 'other') return review('前の車",

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { SpacingResult, showSpacing, strictSpacing, SpacingBadge } from './spacing.tsx'
+import { spacingIds } from '../../src/router/spacing.ts'
 import { PassingResult, passingView, showPassing, blocked, PassingBadge } from './passing.tsx'
 import { MovementResult, MovementNext } from './manoeuvres.tsx'
 import { ReliefNext, ReliefResult } from './pension-relief.tsx'
@@ -326,24 +328,30 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showPassing(decision)
-            ? blocked(decision)
+          (showSpacing(decision)
+            ? strictSpacing(decision)
               ? 'outside'
               : 'blue'
-            : copyLabel
-              ? copyTone
-              : banCheck
-                ? decision.status === 'met'
-                  ? 'outside'
-                  : 'blue'
-                : garageProcedure
-                  ? 'blue'
-                  : loadOver || failedCondition || expired || notCarried
+            : showPassing(decision)
+              ? blocked(decision)
+                ? 'outside'
+                : 'blue'
+              : copyLabel
+                ? copyTone
+                : banCheck
+                  ? decision.status === 'met'
                     ? 'outside'
-                    : statusTone(decision.status))
+                    : 'blue'
+                  : garageProcedure
+                    ? 'blue'
+                    : loadOver || failedCondition || expired || notCarried
+                      ? 'outside'
+                      : statusTone(decision.status))
         }
       >
-        {showPassing(decision) ? (
+        {showSpacing(decision) ? (
+          <SpacingBadge d={decision} />
+        ) : showPassing(decision) ? (
           <PassingBadge d={decision} />
         ) : rule.id === 'jobletter' && decision.status === 'calculated' ? (
           <span className="badge">
@@ -460,6 +468,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <SpacingResult decision={decision} facts={session.facts} />
       <PassingResult decision={decision} facts={session.facts} />
       <MovementResult facts={session.facts} decision={decision} />
       <ReliefResult facts={session.facts} decision={decision} />
@@ -478,7 +487,8 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {(manoeuvreIds.has(rule.id) || passingView(rule.id)) && decision.refs.length ? (
+      {(spacingIds.has(rule.id) || manoeuvreIds.has(rule.id) || passingView(rule.id)) &&
+      decision.refs.length ? (
         <RoadSources decision={decision} rule={rule} open={open} />
       ) : householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (
         <HouseholdSources rule={rule} decision={decision} open={open} />
@@ -999,7 +1009,9 @@ function Single({
                   {safety ? (
                     <StopPayment id={urgent} />
                   ) : urgent ? (
-                    urgent === 'emergency-119' ? (
+                    urgent === 'tail-danger' ? (
+                      '安全な場所に避難し、車外に出ず110番へ'
+                    ) : urgent === 'emergency-119' ? (
                       '救急の通報は119番です'
                     ) : (
                       <>

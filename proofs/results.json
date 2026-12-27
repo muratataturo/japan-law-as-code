@@ -1,8 +1,15 @@
 {
   "version": "4.37.0",
-  "theorems": 1077,
-  "rows": 3718171,
+  "theorems": 1121,
+  "rows": 3728551,
   "counts": {
+    "followgap": 3,
+    "highgap": 312,
+    "tramstop": 10007,
+    "busstart": 12,
+    "passcut": 28,
+    "passgain": 7,
+    "yieldpass": 11,
     "passkind": 4,
     "passzone": 309030,
     "passcentre": 12398,
@@ -418,6 +425,7 @@
     "blueticket": 126,
     "break": 1441,
     "building": 3600,
+    "busstart": 12,
     "cancellation": 35,
     "carebreak": 1095,
     "carecover": 262,
@@ -506,6 +514,7 @@
     "flexdays": 367,
     "flexremote": 32,
     "flexwork": 6,
+    "followgap": 3,
     "footcross": 36,
     "fundcase": 80,
     "fundend": 4324,
@@ -525,6 +534,7 @@
     "giftperiod": 4380,
     "hardbrake": 12,
     "helmet": 3,
+    "highgap": 312,
     "hirein": 2191,
     "hireout": 4382,
     "holiday": 2191,
@@ -638,7 +648,9 @@
     "parkday": 2922,
     "parkuse": 180,
     "passcentre": 12398,
+    "passcut": 28,
     "passdouble": 6,
+    "passgain": 7,
     "passkeep": 14,
     "passkind": 4,
     "passside": 6,
@@ -752,6 +764,7 @@
     "ticketslip": 30,
     "tobacco": 126,
     "townfile": 24,
+    "tramstop": 10007,
     "turnpath": 14,
     "unionharm": 20,
     "unmarked": 3,
@@ -778,8 +791,9 @@
     "weekextra": 5400,
     "workload": 102366,
     "workpenalty": 12,
-    "yearadjust": 126
+    "yearadjust": 126,
+    "yieldpass": 11
   },
-  "proofHash": "3ec539f716e674d5e076b530b78b91ea3fe1c0667f970c2faa3831fd385988e4",
-  "witnessHash": "da74cfcf3354b6a7e279c7416caba71bde6826bd642d9d5bab3b0df0b9704de4"
+  "proofHash": "24ccec3598f6c44cf4209e4524e4e3c7a9edb28fb67741152140745dfab2389d",
+  "witnessHash": "64ec3d971595974d4c17be7d7504e5d7801b0ced0a09af2bd4c4bbf81d8209b3"
 }

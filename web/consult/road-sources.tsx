@@ -7,6 +7,19 @@ import './road-sources.css'
 // cite the general rule before the relevant paragraph appears.
 function anchor(d: Decision) {
   switch (d.rule) {
+    case 'followgap':
+    case 'highgap':
+      return 'traffic.26.1'
+    case 'tramstop':
+      return 'traffic.31.1'
+    case 'busstart':
+      return 'traffic.31_2.1'
+    case 'passcut':
+      return 'traffic.32.1'
+    case 'passgain':
+      return 'traffic.27.1'
+    case 'yieldpass':
+      return 'traffic.27.2'
     case 'passkind':
       return 'traffic.2.1'
     case 'passdouble':

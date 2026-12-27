@@ -114,6 +114,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.kokusen.go.jp' ||
       u.hostname === 'www.city.osaka.lg.jp' ||
       u.hostname === 'www.police.pref.kanagawa.jp' ||
+      u.href === 'https://www.driveplaza.com/safetydrive/base/2seconds_distance.html' ||
       u.hostname === 'www.city.minokamo.lg.jp' ||
       u.hostname === 'www.city.itabashi.tokyo.jp' ||
       u.hostname === 'www.city.ogaki.lg.jp' ||

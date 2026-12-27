@@ -875,6 +875,13 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  followgap: { applies: ['同じ進路の直後の車間保持義務', '条件'] },
+  highgap: { approx: ['教則の目安（概算）', 'm'], basis: ['乾いた路面と新しいタイヤの目安', 'm'] },
+  tramstop: { action: ['路面電車の後ろでの対応', '分類'] },
+  busstart: { departure: ['発進を妨げない義務', '分類'] },
+  passcut: { cut: ['車列の前での動き', '分類'] },
+  passgain: { banAccel: ['追越し終了までの加速を禁止', '条件'] },
+  yieldpass: { yield: ['左側端へ寄る義務', '分類'] },
   passkind: { kind: ['前車の横を通る動作', '分類'] },
   passzone: { zone: ['場所・相手による制限', '分類'] },
   passcentre: { centre: ['はみ出しの確認', '分類'] },
@@ -1080,6 +1087,15 @@ export function compareAmount(rule: string, key: string) {
   )
 }
 const roadLabels: Record<string, Record<string, string>> = {
+  tramstop: { stop: '後方で停止', slow: '左を徐行できる例外' },
+  busstart: { yield: '進路変更を妨げない', abrupt: '急な操作が必要な場合の例外', signal: '発進の合図なし' },
+  passcut: { insert: '前への割込みを禁止', across: '前を横切るのを禁止', side: '横に並ぶだけ' },
+  yieldpass: {
+    left: 'できる限り左側端に寄って譲る',
+    bands: '法27条2項の対象外（車両通行帯）',
+    room: '法27条2項の対象外（余地あり）',
+    speed: '法27条2項の速度要件外',
+  },
   passkind: { pass: '追越し', along: '進路を変えない追抜き', beside: '並んだ段階' },
   passzone: {
     junction: '交差点と手前30m以内',
