@@ -2,6 +2,10 @@
 
 [判定画面](https://muratataturo.github.io/japan-law-as-code/) か、Node.js 24 で `npm ci` → `npm run dev` を実行した端末の localhost で開きます。静的サイトとして配信する場合は `npm run build` の出力 `dist/` が対象です。
 
+## 税金と交通違反を一緒に聞く
+
+[年収5,000万円・無灯火・泥はねの質問](https://muratataturo.github.io/japan-law-as-code/#results/traffic/salary)で「この質問を相談する」を選びます。給与の入力を確認し、「反則金と基礎点数を確認」を開きます。普通車と自転車を切り替え、根拠の行と列、対応する点数の行がない場合の説明を確認できます。[32問と記録の照合手順](ask-traffic.md)も参照してください。
+
 ## 質問を入力して始める
 
 [スマートフォンでの操作を画像で確認する](interface.md#相談する)
