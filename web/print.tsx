@@ -133,7 +133,12 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
     </>
   )
   return (
-    <article className="print-sheet" data-rule={d.rule} data-folio={annual ? 'two' : undefined}>
+    <article
+      className="print-sheet"
+      data-rule={d.rule}
+      data-tariff={record.schedule || d.rule === 'speedfine' ? 'yes' : undefined}
+      data-folio={annual ? 'two' : undefined}
+    >
       {annual ? (
         <>
           <div className="sheet-page">
