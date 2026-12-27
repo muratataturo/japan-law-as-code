@@ -4,6 +4,13 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['pointcarry-stale-scope', { hidden: ['creditAfter'], status: 'review', values: {} }],
+  ['pointcarry-stale-before', { hidden: ['creditBefore'], status: 'unmet', values: { carryReason: 'year' } }],
+  ['pointcarry-stale-new', { hidden: ['creditNew'], status: 'met', values: { carryReason: 'add' } }],
+  [
+    'pointnotice-stale',
+    { hidden: ['creditHistory'], status: 'calculated', values: { noticeBasis: 'letter' } },
+  ],
   ...[
     'sigrate',
     'stoprate',

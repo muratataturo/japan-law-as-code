@@ -6510,6 +6510,96 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 免許が有効な通常の2件。b,aは前回直前・直後の確認済み無違反期間（経過した月数）。
+-- 日付から月数への変換、停止・失効・講習などは含まない。0:加算 1:1年 2:軽微な違反。
+def creditKind (b a p : Nat) : Nat :=
+  if 12 ≤ a then 1 else if 24 ≤ b ∧ p ≤ 3 ∧ 3 ≤ a then 2 else 0
+
+def creditSum (b a p q : Nat) : Nat :=
+  q + (if creditKind b a p = 0 then p else 0)
+
+theorem credit_year (b a p : Nat) : creditKind b a p = 1 ↔ 12 ≤ a := by
+  unfold creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_quarter (b a p : Nat) :
+    creditKind b a p = 2 ↔ 24 ≤ b ∧ p ≤ 3 ∧ 3 ≤ a ∧ a < 12 := by
+  unfold creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_early (b a p q : Nat) (h : a < 3) : creditSum b a p q = q + p := by
+  unfold creditSum creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_heavy (b a p q : Nat) (h : 3 < p) (k : a < 12) :
+    creditSum b a p q = q + p := by
+  unfold creditSum creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_one (b a p q : Nat) (h : 0 < p) :
+    creditSum b a p q = q ↔ 12 ≤ a ∨ (24 ≤ b ∧ p ≤ 3 ∧ 3 ≤ a) := by
+  unfold creditSum creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_bound (b a p q : Nat) :
+    q ≤ creditSum b a p q ∧ creditSum b a p q ≤ p + q := by
+  unfold creditSum
+  split <;> omega
+
+theorem credit_no_return (b a a' p q : Nat) (h : a ≤ a') :
+    creditSum b a' p q ≤ creditSum b a p q := by
+  unfold creditSum creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_older (b b' a p q : Nat) (h : b ≤ b') :
+    creditSum b' a p q ≤ creditSum b a p q := by
+  unfold creditSum creditKind
+  repeat' split
+  all_goals omega
+
+theorem credit_new (b a p q inc : Nat) :
+    creditSum b a p (q+inc) = creditSum b a p q + inc := by
+  unfold creditSum
+  omega
+
+-- hは行政処分の前歴。累積点数通知書の表の2行。
+def pointLetter (h p : Nat) : Nat :=
+  if (h = 0 ∧ (p = 4 ∨ p = 5)) ∨ (h = 1 ∧ (p = 2 ∨ p = 3)) then 1 else 0
+
+theorem point_letter_none (p : Nat) : pointLetter 0 p = 1 ↔ 4 ≤ p ∧ p ≤ 5 := by
+  unfold pointLetter
+  split <;> omega
+theorem point_letter_once (p : Nat) : pointLetter 1 p = 1 ↔ 2 ≤ p ∧ p ≤ 3 := by
+  unfold pointLetter
+  split <;> omega
+theorem point_letter_more (h p : Nat) (hs : 1 < h) : pointLetter h p = 0 := by
+  unfold pointLetter
+  split <;> omega
+theorem point_letter_shift (p : Nat) : pointLetter 0 (p+2) = pointLetter 1 p := by
+  unfold pointLetter
+  repeat' split
+  all_goals omega
+theorem point_letter_disjoint (p : Nat) : pointLetter 0 p + pointLetter 1 p ≤ 1 := by
+  unfold pointLetter
+  repeat' split
+  all_goals omega
+
+-- 照会目的を現在1、記録2、両方3、無事故期間4と符号化。返納後・不明は0。
+def pointDocKind (k : Nat) : Nat := if k < 4 then k + 1 else 0
+
+theorem point_doc_held (k : Nat) : pointDocKind k = 0 ↔ 4 ≤ k := by
+  unfold pointDocKind
+  split <;> omega
+theorem point_doc_separate (x y : Nat) (a : x < 4) (b : y < 4) :
+    pointDocKind x = pointDocKind y ↔ x = y := by
+  simp [pointDocKind, a, b]
+
 -- 施行令別表第二・第六のうち19種別。k は下記の種別順、v は普通・大型・二輪・小特・一般原付・自転車。
 -- u = 0 が通常の1件。金額・点数の 0 は参照しない場合の符号。違反の成立を仮定している。
 def offenceAllowed (k v u : Nat) : Nat :=

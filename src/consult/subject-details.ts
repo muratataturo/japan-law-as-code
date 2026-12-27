@@ -1,3 +1,4 @@
+import { driverPointChoices } from '../router/credits.ts'
 import { phoneDispute } from '../router/sales-story.ts'
 import { recordSubjects, unclearEnrollment, recordTaxQuestion } from '../router/enrollment.ts'
 import { selectedParkingSubject } from '../router/parking.ts'
@@ -166,6 +167,12 @@ const subjects = {
     label: 'サービスの種類',
     values: ['介護保険サービス', '障害福祉サービス', '通信サービス', '電力の小売契約'],
   },
+  driverPoints: {
+    title: '運転免許の点数について、何を確認しますか？',
+    help: '違反で付く点数と、記録に残る内容は別です。別の制度の場合は、その名前を入力してください。氏名や免許番号は不要です。',
+    label: '知りたいこと',
+    values: driverPointChoices,
+  },
   parkingBill: {
     title: '駐車違反の書類はどれですか？',
     label: '書類の名前や届いた状況',
@@ -279,6 +286,12 @@ const income =
 
 import { missingPremiumIssuer } from '../router/billing.ts'
 function topic(q: string): SubjectKey | undefined {
+  if (
+    /^(?:自分の|私の)?(?:(?:(?:自動車|運転)?免許(?:証)?(?:の)?(?:交通)?(?:違反|累積)?点数|(?:交通)?違反点数|累積点数)(?:のこと|について|のことについて|って|を|が|は)?(?:教えて(?:ほしい|ください)?|知りたい|相談したい|気になる|どうなるの|どうなる|どうなりますか|質問です)?|(?:[1-5一二三四五]点|点数)(?:は|が|って)?(?:いつ消える|いつリセット|何年で消える|(?:1年|3[ヶかカ]月)で消える)(?:の|のか|のですか)?)$/.test(
+      q,
+    )
+  )
+    return 'driverPoints'
   if (unclearEnrollment(q)) return 'recordScheme'
   if (needsParkingPaper(q)) return 'parkingBill'
   if (missingPremiumIssuer(q)) return 'premium'
@@ -435,6 +448,7 @@ function subjectKey(question: string) {
 // answer, candidate, emergency instruction or article lookup.
 export function needsSubjectBeforeRouting(question: string) {
   const key = subjectKey(question)
+  if (key === 'driverPoints') return true
   if (key === 'recordScheme')
     return !/別件|それと|それぞれ|ついでに|あわせて|併せて|ほかに|別の質問|残業|有給|労働時間|休憩|未払|支払期限|免許|交通/.test(
       question,
@@ -501,7 +515,15 @@ export function independentSubject(key: SubjectKey, other: string) {
     'benefit',
     'borrowing',
   ].includes(key)
-  const hasRoad = ['course', 'notice', 'parkingBill', 'liability', 'land', 'arrears'].includes(key)
+  const hasRoad = [
+    'course',
+    'notice',
+    'driverPoints',
+    'parkingBill',
+    'liability',
+    'land',
+    'arrears',
+  ].includes(key)
   if (/その|引き続き|あわせて|も含|そのとき|だと|の場合|それ(?!ぞれ)|この|上記|同じ|それなら/.test(other))
     return false
   if (key === 'recordScheme' && /影響|同じ|変化|減る|増える|加入|違い|未納/.test(other)) return false
@@ -552,6 +574,7 @@ const nextContext: Record<SubjectKey, string> = {
   child: '制度名と、数えたい子どもそれぞれの年齢や生活費の負担状況を整理してください。',
   certification: '申請の種類、申請日や更新日、問い合わせたい手続の段階を確認してください。',
   service: '利用中のサービス名と、契約書にある連絡先や変更の項目を確認してください。',
+  driverPoints: '免許の違反点数なら前回の違反の点数や時期、別の制度なら制度名を教えてください。',
   parkingBill:
     '手元の標章や書類にある表題、宛名の立場を確認してください。個人名や通知番号をここに入力する必要はありません。',
   notice: '書類の表題と発行元、期限や連絡先を手元で確認してください。番号や名前の入力は不要です。',
@@ -588,6 +611,7 @@ export function notACalculation(text: string) {
     if (key === 'agreement')
       return !/解除|取り消|取消|キャンセル|返品|解約|断り|撤回|届か|届きま/.test(original)
     if (key === 'recordScheme') return !recordTaxQuestion(original.normalize('NFKC').replace(/\s/g, ''))
+    if (key === 'driverPoints') return false
     if (key === 'parkingBill') return !selectedParkingSubject(supplied.detail, original)
     if (key === 'notice') return /出頭|弁明/.test(original)
     if (key === 'course' && supplied.detail !== '運転免許の更新時講習')

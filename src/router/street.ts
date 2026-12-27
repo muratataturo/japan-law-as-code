@@ -95,7 +95,8 @@ function notice(original: string, ids: Set<StreetGuide>) {
   if (
     ticket &&
     !/放置違反金|放置駐車違反金/.test(q) &&
-    (missed.test(q) || (/交通反則(?:告知|通告)書/.test(q) && /納付|支払|払|点数/.test(q))) &&
+    (missed.test(q.replace(/(?:信号(?:機)?|一時停止|止まれ|標識|標示|黄色|赤色)を?無視/g, '')) ||
+      (/交通反則(?:告知|通告)書/.test(q) && /納付|支払|払|点数/.test(q))) &&
     !/違反点数|署名|押印/.test(q)
   )
     ids.add('driver-notice')

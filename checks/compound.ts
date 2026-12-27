@@ -1,6 +1,7 @@
 import { spacingExamples } from './spacing-consult.ts'
 import { velocityExamples } from './velocity-consult.ts'
 import { offencesExamples } from './offences-consult.ts'
+import { creditsExamples } from './credits-consult.ts'
 import { passingExamples } from './passing-consult.ts'
 import { movementExamples } from './manoeuvre-consult.ts'
 import { reliefExamples } from './pension-relief-consult.ts'
@@ -12774,6 +12775,7 @@ export const compoundExamples = [
   ...spacingExamples,
   ...velocityExamples,
   ...offencesExamples,
+  ...creditsExamples,
   ...passingExamples,
   ...movementExamples,
   ...feeExamples,

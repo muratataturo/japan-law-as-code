@@ -1,3 +1,4 @@
+import { withoutCreditDays } from '../router/credits.ts'
 import { cite, supplement } from '../source.ts'
 import { internationalRequest } from '../router/international.ts'
 import { internationalGuides, type InternationalGuide } from './international-guides.ts'
@@ -494,6 +495,12 @@ export function guidesFor(text: string) {
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
     if ('street' in g) return street.has(g.id)
+    if (
+      g.id === 'road-payment' &&
+      withoutCreditDays(q) !== q &&
+      !/納付|支払|払う|納め|期限|いつまで|何日|手渡し|出頭|署名|指印/.test(withoutCreditDays(q))
+    )
+      return false
     if (g.id === 'road-payment' && street.has('driver-notice') && !/その場|手渡|現場|署名|押印|指印/.test(q))
       return false
     if ('trade' in g) return trade.guides.has(g.id)

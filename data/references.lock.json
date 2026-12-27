@@ -2138,6 +2138,23 @@
       "sha256": "2f15d7e860d90f27d1699421df9aa71cd741e835e23a4e237b71b49c22be9d7f"
     },
     {
+      "url": "https://www.jsdc.or.jp/certificate/tabid/109/Default.aspx",
+      "examples": [
+        "pointdoc-both",
+        "pointdoc-clear",
+        "pointdoc-current",
+        "pointdoc-history"
+      ],
+      "rules": [
+        "pointdoc"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 112602,
+      "sha256": "f10d877bb363d23d378af8b335be5cf6a917d52891799e70fdc502c05c8d7dec",
+      "htmlTitle": "運転経歴に係る証明書｜自動車安全運転センター"
+    },
+    {
       "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx",
       "examples": [
         "crashcert-driver",
@@ -2169,12 +2186,30 @@
       "url": "https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx",
       "examples": [
         "crashnet-agent",
-        "crashnet-interest"
+        "crashnet-interest",
+        "pointdoc-returned",
+        "pointnotice-letter",
+        "pointnotice-list",
+        "pointnotice-none-1",
+        "pointnotice-none-2",
+        "pointnotice-none-3",
+        "pointnotice-none-4",
+        "pointnotice-none-5",
+        "pointnotice-none-6",
+        "pointnotice-once-1",
+        "pointnotice-once-2",
+        "pointnotice-once-3",
+        "pointnotice-once-4",
+        "pointnotice-once-5",
+        "pointnotice-once-6"
       ],
       "rules": [
         "crashcert",
         "crashnet",
-        "crashyears"
+        "crashyears",
+        "pointcarry",
+        "pointdoc",
+        "pointnotice"
       ],
       "fragments": [],
       "type": "text/html",
@@ -2614,6 +2649,7 @@
         "giverate",
         "lanerate",
         "passrate",
+        "pointcarry",
         "saferate",
         "sectionrate",
         "sigrate",
@@ -2628,6 +2664,26 @@
       "bytes": 14560,
       "sha256": "7ef61dbb32f3c5b65dab63882817ebf7c85332dd05ac33866c4dc568f2e85837",
       "htmlTitle": "点数計算の原則 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/gyosei17.html",
+      "examples": [
+        "pointcarry-guide",
+        "pointcarry-one",
+        "pointcarry-pair-clear",
+        "pointcarry-pair-year",
+        "pointcarry-quarter",
+        "pointcarry-three",
+        "pointcarry-year"
+      ],
+      "rules": [
+        "pointcarry"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13816,
+      "sha256": "8fca7a29c4fa70627c01ac8082cab7fcf82189f6f63b7d7927c2a2dcdcd17b14",
+      "htmlTitle": "点数計算の優遇 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/tensu.html",

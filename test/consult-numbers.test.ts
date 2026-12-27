@@ -77,6 +77,8 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       assert.ok(examples.length)
       for (const { value, label } of examples) {
         let prefix = days ? '週の' : ''
+        if (rule.id === 'pointcarry') context.creditGoal = key === 'creditNew' ? 'pair' : 'prior'
+        if (rule.id === 'pointnotice') context.creditNotice = 'case'
         if (rule.id === 'speedfine') context.paceMode = key === 'paceOver' ? 'over' : 'pair'
         if (rule.id === 'nhiincome') context.lossBasis = key === 'lossWage' ? 'gross' : 'net'
         if (rule.id === 'fundsize' && key === 'capital') {
@@ -111,7 +113,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 356)
+  assert.equal(fields, 359)
   assert.ok(coverage >= 364)
 })
 

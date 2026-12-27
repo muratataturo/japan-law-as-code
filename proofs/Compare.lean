@@ -652,6 +652,18 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareCredits : IO Unit := do
+  for prior in [:37] do
+    for span in [:37] do
+      for p in [1:6] do
+        for q in [:6] do
+          emit "pointcarry" [prior,span,p,q,creditKind prior span p,creditSum prior span p q]
+  for h in [:4] do
+    for p in [1:100] do
+      if h < 2 || p = 1 then emit "pointnotice" [h,p,pointLetter h p]
+  for k in [:6] do
+    emit "pointdoc" [k,pointDocKind k]
+
 def compareOffences : IO Unit := do
   let cases : List (String × List Nat) := [
     ("sigrate", [0,1]),
@@ -1007,6 +1019,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareCredits
   compareOffences
   compareVelocity
   compareSpacing

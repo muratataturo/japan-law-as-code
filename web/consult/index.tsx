@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { creditIds } from '../../src/router/credits.ts'
+import { CreditBadge, CreditsResult, creditSummary, showCredits } from './credits.tsx'
 import { offenceSummary, OffenceResult, showOffence, OffenceBadge } from './offences.tsx'
 import { offenceIds } from '../../src/rules/offences.ts'
 import { VelocityResult, showVelocity, VelocityBadge } from './velocity.tsx'
@@ -331,7 +333,7 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showVelocity(decision) || showOffence(decision)
+          (showVelocity(decision) || showOffence(decision) || showCredits(decision)
             ? 'blue'
             : showSpacing(decision)
               ? strictSpacing(decision)
@@ -354,7 +356,9 @@ function Closing({
                         : statusTone(decision.status))
         }
       >
-        {showOffence(decision) ? (
+        {showCredits(decision) ? (
+          <CreditBadge d={decision} />
+        ) : showOffence(decision) ? (
           <OffenceBadge />
         ) : showVelocity(decision) ? (
           <VelocityBadge d={decision} />
@@ -421,6 +425,11 @@ function Closing({
         <h2 tabIndex={-1} data-ask-focus>
           {householdIds.has(rule.id) ? (
             <HouseholdHeadline title={decision.headline} />
+          ) : rule.id === 'pointdoc' && decision.values.pointCertificate === 'both' ? (
+            <>
+              {decision.headline.split(' と ')[0]} と{' '}
+              <span style={{ display: 'inline-block' }}>{decision.headline.split(' と ')[1]}</span>
+            </>
           ) : rule.id === 'renewwindow' ? (
             <RenewalHeadline decision={decision} />
           ) : rule.id === 'lessonfee' ? (
@@ -440,9 +449,11 @@ function Closing({
               '分です。自由に使えたのは' +
               session.facts.rest +
               '分です。'
-            : showOffence(decision)
-              ? offenceSummary(decision, session.facts)
-              : decision.detail}
+            : showCredits(decision)
+              ? creditSummary(decision)
+              : showOffence(decision)
+                ? offenceSummary(decision, session.facts)
+                : decision.detail}
         </p>
       </div>
       <CopiesResult rule={rule} d={decision} facts={session.facts} />
@@ -479,6 +490,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <CreditsResult decision={decision} facts={session.facts} edit={edit} />
       <OffenceResult decision={decision} facts={session.facts} />
       <VelocityResult decision={decision} facts={session.facts} />
       <SpacingResult decision={decision} facts={session.facts} />
@@ -500,7 +512,8 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {(offenceIds.has(rule.id) ||
+      {(creditIds.has(rule.id) ||
+        offenceIds.has(rule.id) ||
         rule.id === 'speedfine' ||
         spacingIds.has(rule.id) ||
         manoeuvreIds.has(rule.id) ||

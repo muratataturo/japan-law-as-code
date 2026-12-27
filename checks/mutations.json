@@ -1,5 +1,1740 @@
 [
   {
+    "file": "credits",
+    "title": "処分歴や事故があっても単純合算の入力欄を要求する",
+    "before": "f.creditScope === 'break' || f.creditScope === 'special'",
+    "after": "false",
+    "caught": [
+      "pointcarry-suspension",
+      "pointcarry-accident",
+      "pointcarry-stale-scope"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-suspension",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "pointcarry-accident",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "pointcarry-stale-scope",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "3点の違反を軽微な違反から外す",
+    "before": "Number(f.creditOld) > 3",
+    "after": "Number(f.creditOld) >= 3",
+    "caught": [
+      "pointcarry-three"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-three",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "4点でも前回より前の無違反期間を求める",
+    "before": "Number(f.creditOld) > 3",
+    "after": "Number(f.creditOld) > 4",
+    "caught": [
+      "pointcarry-four",
+      "pointcarry-pair-heavy"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-four",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-heavy",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": null
+          },
+          {
+            "key": "creditedOld",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "3か月未満でも以前の点数や期間を必須にする",
+    "before": "shortcut = f.creditAfter === 'early'",
+    "after": "shortcut = false",
+    "caught": [
+      "pointcarry-short",
+      "pointcarry-pair-close",
+      "pointcarry-stale-new"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-close",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": null
+          },
+          {
+            "key": "creditedOld",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-stale-new",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "invalid",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "1年未満でも無条件で累積から外す",
+    "before": "after === 'year'",
+    "after": "after === 'middle'",
+    "caught": [
+      "pointcarry-quarter",
+      "pointcarry-one",
+      "pointcarry-three",
+      "pointcarry-four",
+      "pointcarry-five",
+      "pointcarry-before",
+      "pointcarry-year",
+      "pointcarry-pair-short",
+      "pointcarry-pair-clear",
+      "pointcarry-pair-heavy",
+      "pointcarry-pair-year"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-quarter",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-one",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-three",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-four",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-five",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-before",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-year",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "year",
+            "actual": "add"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "year"
+          },
+          {
+            "key": "creditedOld",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-clear",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": "year"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-heavy",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "year"
+          },
+          {
+            "key": "creditedOld",
+            "expected": 4,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-year",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "year",
+            "actual": "add"
+          },
+          {
+            "key": "creditedOld",
+            "expected": 0,
+            "actual": 3
+          },
+          {
+            "key": "creditTotal",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "軽微な違反で前回直前までの確認を省く",
+    "before": "if (after === 'middle')",
+    "after": "if (false)",
+    "caught": [
+      "pointcarry-unsure-past"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-unsure-past",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "3点のときだけ累積する",
+    "before": "old <= 3 && before === 'clear'",
+    "after": "old <= 2 && before === 'clear'",
+    "caught": [
+      "pointcarry-three"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-three",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "quarter",
+            "actual": "add"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "前2年の条件未達でも加算しない",
+    "before": "old <= 3 && before === 'clear'",
+    "after": "old <= 3",
+    "caught": [
+      "pointcarry-before",
+      "pointcarry-pair-short"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-before",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "quarter"
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "carryReason",
+            "expected": "add",
+            "actual": "quarter"
+          },
+          {
+            "key": "creditedOld",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "1年経過後も加算する",
+    "before": "const omit = year ||",
+    "after": "const omit = false ||",
+    "caught": [
+      "pointcarry-year",
+      "pointcarry-pair-year"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-year",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "pointcarry-pair-year",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 0,
+            "actual": 3
+          },
+          {
+            "key": "creditTotal",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "除外した前回分を合算する",
+    "before": "const used = omit ? 0 : old",
+    "after": "const used = old",
+    "caught": [
+      "pointcarry-pair-clear",
+      "pointcarry-pair-year"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-pair-clear",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 0,
+            "actual": 2
+          },
+          {
+            "key": "creditTotal",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-year",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 0,
+            "actual": 3
+          },
+          {
+            "key": "creditTotal",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "必ず今回分だけを表示する",
+    "before": "const used = omit ? 0 : old",
+    "after": "const used = 0",
+    "caught": [
+      "pointcarry-pair-close",
+      "pointcarry-pair-short",
+      "pointcarry-pair-heavy",
+      "pointcarry-pair-upper"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-pair-close",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-heavy",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 4,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-upper",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditedOld",
+            "expected": 5,
+            "actual": 0
+          },
+          {
+            "key": "creditTotal",
+            "expected": 10,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "別の日の違反を同時違反として高い方だけにする",
+    "before": "const total = used + next",
+    "after": "const total = Math.max(used,next)",
+    "caught": [
+      "pointcarry-pair-close",
+      "pointcarry-pair-short",
+      "pointcarry-pair-heavy",
+      "pointcarry-pair-upper"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-pair-close",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-heavy",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-upper",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 10,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "前回の点数を減算する",
+    "before": "const total = used + next",
+    "after": "const total = next - used",
+    "caught": [
+      "pointcarry-pair-close",
+      "pointcarry-pair-short",
+      "pointcarry-pair-heavy",
+      "pointcarry-pair-upper"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-pair-close",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-short",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-heavy",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 5,
+            "actual": -3
+          }
+        ]
+      },
+      {
+        "id": "pointcarry-pair-upper",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "creditTotal",
+            "expected": 10,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "不要になった日数や点数の入力を残す",
+    "before": "if (stale) return invalid('前提",
+    "after": "if (false) return invalid('前提",
+    "caught": [
+      "pointcarry-stale-scope",
+      "pointcarry-stale-before",
+      "pointcarry-stale-new"
+    ],
+    "differences": [
+      {
+        "id": "pointcarry-stale-scope",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "pointcarry-stale-before",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "pointcarry-stale-new",
+        "rule": "pointcarry",
+        "status": {
+          "expected": "invalid",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "有効免許の現在の点数も自主返納として扱う",
+    "before": "if (k === 'returned')",
+    "after": "if (k === 'returned' || k === 'current')",
+    "caught": [
+      "pointdoc-current"
+    ],
+    "differences": [
+      {
+        "id": "pointdoc-current",
+        "rule": "pointdoc",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "pointCertificate",
+            "expected": "current",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "履歴と点数の同時照会を点数だけにする",
+    "before": "{ pointCertificate: k }",
+    "after": "{pointCertificate:k==='both'?'current':k}",
+    "caught": [
+      "pointdoc-both"
+    ],
+    "differences": [
+      {
+        "id": "pointdoc-both",
+        "rule": "pointdoc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "pointCertificate",
+            "expected": "both",
+            "actual": "current"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "無事故無違反の期間と過去の違反歴を取り違える",
+    "before": "{ pointCertificate: k }",
+    "after": "{pointCertificate:k==='clear'?'history':k}",
+    "caught": [
+      "pointdoc-clear"
+    ],
+    "differences": [
+      {
+        "id": "pointdoc-clear",
+        "rule": "pointdoc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "pointCertificate",
+            "expected": "clear",
+            "actual": "history"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "前歴なしと前歴1回の点数を逆転する",
+    "before": "const start = h === 'none' ? 4 : 2",
+    "after": "const start = h === 'none' ? 2 : 4",
+    "caught": [
+      "pointnotice-none-1",
+      "pointnotice-once-1",
+      "pointnotice-none-2",
+      "pointnotice-once-2",
+      "pointnotice-none-3",
+      "pointnotice-once-3",
+      "pointnotice-none-4",
+      "pointnotice-once-4",
+      "pointnotice-none-5",
+      "pointnotice-once-5",
+      "pointnotice-none-6",
+      "pointnotice-once-6"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-none-1",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-1",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-2",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-2",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-3",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-3",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": 2
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "通知対象の大きい方の点数を落とす",
+    "before": "total === start || total === start + 1",
+    "after": "total === start",
+    "caught": [
+      "pointnotice-once-3",
+      "pointnotice-none-5"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-once-3",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "pointnotice-none-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "通知対象の小さい方の点数を落とす",
+    "before": "total === start || total === start + 1",
+    "after": "total === start + 1",
+    "caught": [
+      "pointnotice-once-2",
+      "pointnotice-none-4"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-once-2",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "pointnotice-none-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "表の上限を超えた人も通知対象にする",
+    "before": "total === start || total === start + 1",
+    "after": "total >= start",
+    "caught": [
+      "pointnotice-once-4",
+      "pointnotice-once-5",
+      "pointnotice-none-6",
+      "pointnotice-once-6"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-once-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "pointnotice-once-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "pointnotice-none-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "pointnotice-once-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "前歴2回以上の通知の対象外を無視する",
+    "before": "if (h === 'more')",
+    "after": "if (false)",
+    "caught": [
+      "pointnotice-more"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-more",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "outside",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "累積点数通知書と分かっても案内しない",
+    "before": "if (f.creditNotice === 'unsure')",
+    "after": "if (true)",
+    "caught": [
+      "pointnotice-letter",
+      "pointnotice-list",
+      "pointnotice-none-1",
+      "pointnotice-once-1",
+      "pointnotice-none-2",
+      "pointnotice-once-2",
+      "pointnotice-none-3",
+      "pointnotice-once-3",
+      "pointnotice-none-4",
+      "pointnotice-once-4",
+      "pointnotice-none-5",
+      "pointnotice-once-5",
+      "pointnotice-none-6",
+      "pointnotice-once-6",
+      "pointnotice-more"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-letter",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "letter",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-list",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "list",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-1",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-1",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-2",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-2",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-3",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-3",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-4",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-5",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-none-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "none",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 4,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-once-6",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "once",
+            "actual": null
+          },
+          {
+            "key": "noticeFrom",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "noticeTo",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pointnotice-more",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "noticeBasis",
+            "expected": "outside",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "credits",
+    "title": "通知の趣旨だけの説明に古い入力を流用する",
+    "before": "if (stale) return invalid('今の質問",
+    "after": "if (false) return invalid('今の質問",
+    "caught": [
+      "pointnotice-stale"
+    ],
+    "differences": [
+      {
+        "id": "pointnotice-stale",
+        "rule": "pointnotice",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
     "file": "offences",
     "title": "信号無視（赤色等）の反則金の行を取り違える",
     "before": "name: '信号無視（赤色等）'",

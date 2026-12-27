@@ -120,6 +120,8 @@ const priority: Record<string, string[]> = {
   jobcover: ['applicability'],
   jobmonth: ['applicability'],
   jobqual: ['applicability'],
+  pointcarry: ['creditGoal', 'creditScope', 'creditAfter', 'creditOld', 'creditBefore'],
+  pointnotice: ['creditNotice', 'creditHistory'],
   speedfine: ['paceUse', 'paceMode', 'paceOver', 'paceActual', 'paceLimit', 'paceRoad'],
   highgap: ['gapSpeed', 'gapSurface'],
   tramstop: ['tramStop', 'tramZone', 'tramPeople'],

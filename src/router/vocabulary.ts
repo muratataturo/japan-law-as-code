@@ -1,5 +1,18 @@
 // Manually authored prototypes. Evaluation queries live separately in checks/questions.ts.
 export const vocabulary: Record<string, string[]> = {
+  pointcarry: [
+    '違反点数はいつ消える',
+    '免許の点数のリセット',
+    '違反の累積点数の計算',
+    '違反後に無事故無違反の期間',
+  ],
+  pointdoc: ['自分の免許の点数を調べたい', '運転記録証明書', '自分の違反歴を調べる方法', '累積点数等証明書'],
+  pointnotice: [
+    '累積点数通知書のはがき',
+    '違反点数を知らせるハガキ',
+    '前歴なしで通知点数',
+    '累積点数通知の対象',
+  ],
   sigrate: ['信号無視は何点', '赤信号の無視の反則金', '黄色で信号違反の点数', '点滅信号の違反の違反金額'],
   stoprate: [
     '一時不停止と踏切は何点',

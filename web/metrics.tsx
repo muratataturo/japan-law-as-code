@@ -2,6 +2,7 @@ import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
 import { collectionIds } from '../src/router/collection.ts'
+import { CreditsResult, showCredits } from './consult/credits.tsx'
 import { OffenceResult, showOffence } from './consult/offences.tsx'
 import { VelocityResult, showVelocity } from './consult/velocity.tsx'
 import { SpacingResult, showSpacing } from './consult/spacing.tsx'
@@ -25,6 +26,7 @@ export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
   if (showOffence(d)) return <OffenceResult decision={d} facts={facts} />
+  if (showCredits(d)) return <CreditsResult decision={d} facts={facts} />
   if (showVelocity(d)) return <VelocityResult decision={d} facts={facts} />
   if (showSpacing(d)) return <SpacingResult decision={d} facts={facts} />
   if (showPassing(d)) return <PassingResult decision={d} facts={facts} />

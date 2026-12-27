@@ -1,3 +1,4 @@
+import { withoutCreditDays } from './credits.ts'
 import { foreignTraffic, missingVehicle } from './traffic-inquiry.ts'
 
 export const ticketPaymentIds = ['ticketdays', 'ticketslip', 'ticketpay', 'ticketcase']
@@ -119,7 +120,7 @@ function payQuestions(q: string, result: Map<string, string>) {
     result.set('ticketpay', pay[0])
   if (court && !/起訴率|統計|起訴状|起訴猶予|起訴便宜|公訴時効|判例検索|不起訴証明/.test(parts))
     result.set('ticketcase', court[0])
-  const when = periodIntent(parts, !!lost)
+  const when = periodIntent(withoutCreditDays(parts), !!lost)
   if (when) result.set('ticketdays', when)
 }
 export function ticketRequests(text: string) {
