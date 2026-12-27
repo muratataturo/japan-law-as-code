@@ -524,6 +524,9 @@ export function TrafficGrid({ fragment }: { fragment: string }) {
       <PageTitle title="交通違反の点数と反則金">
         <span className="tg-kicker">{asOf} 時点</span>
       </PageTitle>
+      <a href="#results/traffic" className="tg-back">
+        質問ごとに金額と保留の理由を確認する <ArrowRight size={16} aria-hidden />
+      </a>
       <section className="tg-filters" aria-label="違反を探す">
         <div className="tg-modes" role="group" aria-label="参照する別表">
           {(['fines', 'points'] as const).map((k) => (

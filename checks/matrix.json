@@ -11,7 +11,7 @@
   },
   "examples": 5278,
   "exampleDigest": "15b06cbc22aaea3b5b1ff2561a854ffeba2a07b6b739315cfcc7505596447503",
-  "scenariosHash": "7ebb4beac2a959e3f87c3f5b1b00c8c253a59034675019f19592225e1208a043",
+  "scenariosHash": "d375c1b47b4ba57c6926de36ed1aebca56dfe08232a33316f8bc4106a5c02c05",
   "results": [
     {
       "rule": "wage",

@@ -8,6 +8,7 @@ import { getRule, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { issue, replayLabels } from '../src/receipt.ts'
 import { compareVersions } from '../src/compare-versions.ts'
+import { trafficLabels } from '../src/traffic-record.ts'
 import { checkMessages, verifyFile } from '../src/check-log.ts'
 
 const [command, arg] = process.argv.slice(2)
@@ -70,7 +71,7 @@ try {
   } else if (command === 'compare') {
     const raw = load(arg, maxLogBytes)
     const { kind, result } = await verifyFile(raw, engineId, undefined, consultId)
-    if (result !== 'version' || kind === 'check' || kind === 'consult')
+    if (result !== 'version' || kind === 'check' || kind === 'consult' || kind === 'traffic')
       throw Error('異なる版の判定ログまたはレビュー付き判定ログを指定してください。')
     const receipt = kind === 'receipt' ? raw : (raw as { receipt: unknown }).receipt
     output(await compareVersions(receipt, engineId))
@@ -80,7 +81,12 @@ try {
     output({
       result,
       kind,
-      description: kind === 'check' ? checkMessages[result] : replayLabels[result],
+      description:
+        kind === 'traffic'
+          ? trafficLabels[result]
+          : kind === 'check'
+            ? checkMessages[result]
+            : replayLabels[result],
       ...(kind === 'review' ? { excluded: 'レビュー、日時、保存時のコミットは照合対象外です。' } : {}),
     })
     if (result !== 'match') process.exitCode = 1

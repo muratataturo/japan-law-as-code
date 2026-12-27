@@ -131,6 +131,8 @@ import { salary } from '../../src/consult/salary/model.ts'
 import { PlanBoard, PlanLink, Links, Notices } from './plan.tsx'
 import { PairNote, type PairControl } from './pay-comparison.tsx'
 import { SalaryResult, SalaryHelp } from './salary.tsx'
+import { trafficLookup } from '../../src/consult/traffic-lookup.ts'
+import { TrafficPanel } from './traffic-lookup.tsx'
 import './consult.css'
 import './compound.css'
 import { GroupView, addIndependent, openQuestions, type Group } from './requests.tsx'
@@ -613,6 +615,15 @@ function Single({
   const safety = urgent && urgent.startsWith('fraud-')
   const lookup = current.kind === 'entry' || urgent ? undefined : articleIntent(text)
   const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
+  const table =
+    current.kind === 'entry' ||
+    urgent ||
+    (part && (plan?.items.length ?? 0) > 1) ||
+    lookup?.lookup ||
+    emergency(text)
+      ? undefined
+      : trafficLookup(text, plan?.items.map((x) => x.session.rule.id) ?? (session ? [session.rule.id] : []))
+  const relatedTable = table && <TrafficPanel key={text} owner={current} source={table} />
   const context =
     current.kind === 'choose' &&
     !lookup?.lookup &&
@@ -986,6 +997,7 @@ function Single({
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
               {linkedText}
+              {relatedTable}
               <GuideList
                 items={guides}
                 preview
@@ -1049,6 +1061,22 @@ function Single({
                 質問を書き直す
               </button>
             </div>
+          ) : current.kind === 'choose' && table && !current.matches.length && !lookup ? (
+            <div className="ask-topic-list">
+              <QuestionQuote text={current.question} edit={rewrite} />
+              <TrafficPanel key={text} owner={current} source={table} primary />
+              {!!guides.length && <GuideList items={guides} preview expanded={false} headed />}
+              <div className="ask-footer-links">
+                <button type="button" className="plain" onClick={rewrite}>
+                  <ArrowLeft size={15} />
+                  質問を書き直す
+                </button>
+                <button type="button" className="plain" onClick={() => setPicker(true)}>
+                  <ListFilter size={16} />
+                  ほかのテーマを選ぶ
+                </button>
+              </div>
+            </div>
           ) : current.kind === 'choose' ? (
             <div className="ask-topic-list">
               {safety ? (
@@ -1060,6 +1088,7 @@ function Single({
                 <QuestionQuote text={current.question} edit={rewrite} />
               )}
               {linkedText}
+              {relatedTable}
               <div className="ask-body">
                 {!safety && <Nameplate />}
                 <h2 tabIndex={-1} data-ask-focus>
@@ -1222,6 +1251,7 @@ function Single({
                   {plan && <PlanLink plan={plan} board={() => update(focusTopic(plan))} />}
                   {session.question && <QuestionQuote text={session.question} edit={rewrite} />}
                   {linkedText}
+                  {relatedTable}
                   {plan &&
                     contractWarnings(plan, session.rule.id).map((text) => (
                       <div key={text} className="plan-notices" role="note">
