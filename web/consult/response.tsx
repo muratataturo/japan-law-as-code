@@ -1,3 +1,4 @@
+import { swapIssuers, swapRegions } from '../../src/rules/exchange.ts'
 import { internationalReplies } from '../../src/consult/international-inputs.ts'
 import { CargoMeasure } from './cargo.tsx'
 import { DistrictHelp } from './roadside.tsx'
@@ -158,7 +159,7 @@ export function Response({
   const year =
     rule.id === 'period' && id === 'event' && !editing ? incompleteStart(session.question) : undefined
   const signal = !editing && confirmCrossing(session)
-  const options = year
+  const baseOptions = year
     ? yearOptions(year.suffix, today)
     : optionsFor(rule, id, facts, today).filter(
         (o) =>
@@ -167,6 +168,13 @@ export function Response({
             ? salaryScopeWarnings(session.question).length === 0
             : o.value !== 'example' || (!preview && !offer)),
       )
+  const options =
+    id === 'swapIssuer' && /(?:アメリカ|米国|米州|州の免許|USA)/i.test(session.question)
+      ? (['in', 'hi', 'wa', 'or', 'oh', 'md', 'va', 'co', 'other', 'unknown'] as const).map((value) => ({
+          value,
+          label: swapIssuers[value],
+        }))
+      : baseOptions
   const shortRow =
     options.length === 3 &&
     ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
@@ -330,6 +338,29 @@ export function Response({
             ))}
           </select>
           <ChevronDown size={17} />
+        </label>
+      )}
+      {id === 'swapIssuer' && (
+        <label className="ask-prefecture">
+          <select
+            aria-label="発給国・地域・州の一覧から選ぶ"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) reply(e.target.value)
+            }}
+          >
+            <option value="">国・地域・州の一覧から選ぶ</option>
+            {swapRegions.map(([region, keys]) => (
+              <optgroup key={region} label={region}>
+                {keys.map((k) => (
+                  <option key={k} value={k}>
+                    {swapIssuers[k]}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+          <ChevronDown size={17} aria-hidden />
         </label>
       )}
       {typed && (

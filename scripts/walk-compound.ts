@@ -54,6 +54,8 @@ export async function walkCompound(page: Page, j: Journey) {
           : formatValue(field, answer)
       if (rule.id === 'garagearea' && key === 'district')
         await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(answer))
+      else if (key === 'swapIssuer')
+        await page.getByLabel('発給国・地域・州の一覧から選ぶ', { exact: true }).selectOption(String(answer))
       else if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(answer))
       else if (field.type === 'choice')
         await page.locator('.ask-options').getByRole('button', { name: label, exact: true }).click()

@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　366ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　369ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3691 件のうち、出典付きは 892 件です。公的設例 66 件、公的資料を基に設定した例 771 件、公表事例を再構成した例 55 件に分かれます。残り 2799 件は独自に作成しました。出典と補足資料は計 417 点です。
-- 収録した 2721 項のうち 1195 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,178,800 件には、項目の欠落 29,500 件、入力エラー 338,561 件、個別確認 449,959 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 846 件です。TypeScript との比較は 3,080,931 行、延べ 3,322,214 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 826 種類中 826 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3758 件のうち、出典付きは 915 件です。公的設例 66 件、公的資料を基に設定した例 794 件、公表事例を再構成した例 55 件に分かれます。残り 2843 件は独自に作成しました。出典と補足資料は計 419 点です。
+- 収録した 2733 項のうち 1199 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 12,316,030 件には、項目の欠落 29,773 件、入力エラー 339,530 件、個別確認 450,004 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 870 件です。TypeScript との比較は 3,206,502 行、延べ 3,447,785 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 858 種類中 858 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -319,6 +319,9 @@
 | [失効後に同じ運転免許を再取得する際の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/licagain) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [5 / 15](#licagain) | [239](https://muratataturo.github.io/japan-law-as-code/#results/rule/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licagain) |
 | [免許失効後の仮免許の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/lictemp) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [4 / 13](#lictemp) | [83](https://muratataturo.github.io/japan-law-as-code/#results/rule/lictemp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lictemp) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lictemp) |
 | [マイナ免許証の免許情報の抹消義務](https://muratataturo.github.io/japan-law-as-code/#rule/licerasure) | [道路交通法第106条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_4.1) | [1 / 10](#licerasure) | [26](https://muratataturo.github.io/japan-law-as-code/#results/rule/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licerasure) |
+| [外免切替の免許と発給国での滞在期間](https://muratataturo.github.io/japan-law-as-code/#rule/swapstay) | [道路交通法第97条の2第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3) | [6 / 26](#swapstay) | [120,133](https://muratataturo.github.io/japan-law-as-code/#results/rule/swapstay) | [15](https://muratataturo.github.io/japan-law-as-code/#results/mutations/swapstay) | [9](https://muratataturo.github.io/japan-law-as-code/#results/proofs/swapstay) |
+| [外免切替で必要な知識・技能の確認](https://muratataturo.github.io/japan-law-as-code/#rule/swapcheck) | [道路交通法第97条の2第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3) | [12 / 21](#swapcheck) | [235](https://muratataturo.github.io/japan-law-as-code/#results/rule/swapcheck) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/swapcheck) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/swapcheck) |
+| [外免切替の正解数と実技点の基準](https://muratataturo.github.io/japan-law-as-code/#rule/swapmarks) | [道路交通法第97条の2第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3) | [5 / 20](#swapmarks) | [16,862](https://muratataturo.github.io/japan-law-as-code/#results/rule/swapmarks) | [11](https://muratataturo.github.io/japan-law-as-code/#results/mutations/swapmarks) | [9](https://muratataturo.github.io/japan-law-as-code/#results/proofs/swapmarks) |
 | [外国の免許で日本を運転するための証書](https://muratataturo.github.io/japan-law-as-code/#rule/visitdocs) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [11 / 26](#visitdocs) | [2,983](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitdocs) | [13](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitdocs) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitdocs) |
 | [日本での国際免許等の上陸日と運転期間](https://muratataturo.github.io/japan-law-as-code/#rule/visitperiod) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [7 / 31](#visitperiod) | [243,699](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitperiod) | [11](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitperiod) | [17](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitperiod) |
 | [国際免許等で日本を運転する用途と携帯](https://muratataturo.github.io/japan-law-as-code/#rule/visituse) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [1 / 15](#visituse) | [493](https://muratataturo.github.io/japan-law-as-code/#results/rule/visituse) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visituse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visituse) |
@@ -2087,6 +2090,42 @@
 - 生成方法　取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/1)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/20)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/21)
 - Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3203)
+
+### swapstay
+
+**外免切替の免許と発給国での滞在期間**　[実装](../src/rules/exchange.ts#L24)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+日本の第一種免許への切替えによる運転免許試験の一部免除について、相当する外国免許と取得後の滞在を確認します。日数入力は神奈川県警の通算90日の案内に基づく目安です。
+
+- 公開ログ 26件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapstay-ninety)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapstay-missing-class)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapstay-negative)
+- 出典付きの例　[発給国の有効期間内の滞在が合計90日](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapstay-ninety)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83046.html)
+- 生成方法　0日から40000日までの全日数と通算90日の境界、免許・車種と証明の組合せを独立に検査
+- 各区分の件数と先頭の入力　[条件を満たす 119,736](https://muratataturo.github.io/japan-law-as-code/#probe/swapstay/1)　[条件に届かない 345](https://muratataturo.github.io/japan-law-as-code/#probe/swapstay/2)　[個別確認 31](https://muratataturo.github.io/japan-law-as-code/#probe/swapstay/3)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/swapstay/120119)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/swapstay/4)
+- Lean 照合 120,078 回　[swap_eligible](../proofs/JapanLaw.lean#L5311)　[swap_review](../proofs/JapanLaw.lean#L5317)　[swap_forbidden](../proofs/JapanLaw.lean#L5323)　[swap_wrong_class](../proofs/JapanLaw.lean#L5329)　[swap_stay_monotone](../proofs/JapanLaw.lean#L5335)　[swap_stay_total](../proofs/JapanLaw.lean#L5340)　[swap_stay_gap](../proofs/JapanLaw.lean#L5343)　[swap_stay_least](../proofs/JapanLaw.lean#L5347)　[swap_stay_edge](../proofs/JapanLaw.lean#L5352)
+
+### swapcheck
+
+**外免切替で必要な知識・技能の確認**　[実装](../src/rules/exchange.ts#L231)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+神奈川県警の公表一覧で、発給機関による知識・技能確認の特例を照合します。国・地域・州の指定や手続の例外は変更され得ます。申請先で最新の取扱いを確認してください。
+
+- 公開ログ 21件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapcheck-taiwan)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapcheck-pending)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapcheck-wrong)
+- 出典付きの例　[台湾発給の免許での取扱い](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapcheck-taiwan)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83046.html)
+- 生成方法　両方の免除対象28か国・地域と米国7州、インディアナ州、一覧外、発給地不明を免許歴と直積
+- 各区分の件数と先頭の入力　[計算結果 212](https://muratataturo.github.io/japan-law-as-code/#probe/swapcheck/1)　[個別確認 14](https://muratataturo.github.io/japan-law-as-code/#probe/swapcheck/213)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/swapcheck/211)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/swapcheck/230)
+- Lean 照合 190 回　[swap_both_waived](../proofs/JapanLaw.lean#L5365)　[swap_skill_only](../proofs/JapanLaw.lean#L5369)　[swap_ordinary](../proofs/JapanLaw.lean#L5373)　[swap_unknown_origin](../proofs/JapanLaw.lean#L5377)　[swap_extra](../proofs/JapanLaw.lean#L5380)　[swap_order](../proofs/JapanLaw.lean#L5383)
+
+### swapmarks
+
+**外免切替の正解数と実技点の基準**　[実装](../src/rules/exchange.ts#L302)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+警察庁の取扱い要領にある令和7年10月以降の通常の知識確認と実技の基準です。入力した項目だけを比較します。免除、特例、合否通知や免許交付を判定しません。
+
+- 公開ログ 20件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapmarks-both)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapmarks-pending)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapmarks-impossible)
+- 出典付きの例　[知識45問・実技70点の両境界](https://muratataturo.github.io/japan-law-as-code/#logs/public/swapmarks-both)　[参照資料](https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf)
+- 生成方法　両方・知識だけ・実技だけで全得点と範囲外、未入力の直積。知識未達時に技能の入力を求めない
+- 各区分の件数と先頭の入力　[条件を満たす 2,410](https://muratataturo.github.io/japan-law-as-code/#probe/swapmarks/4961)　[条件に届かない 13,240](https://muratataturo.github.io/japan-law-as-code/#probe/swapmarks/209)　[情報不足 265](https://muratataturo.github.io/japan-law-as-code/#probe/swapmarks/1)　[入力エラー 947](https://muratataturo.github.io/japan-law-as-code/#probe/swapmarks/2)
+- Lean 照合 5,303 回　[swap_knowledge](../proofs/JapanLaw.lean#L5390)　[swap_practical](../proofs/JapanLaw.lean#L5394)　[swap_full_iff](../proofs/JapanLaw.lean#L5398)　[swap_no_compensation](../proofs/JapanLaw.lean#L5405)　[swap_exact_edges](../proofs/JapanLaw.lean#L5412)　[swap_score_monotone](../proofs/JapanLaw.lean#L5415)　[swap_deficits](../proofs/JapanLaw.lean#L5420)　[swap_gaps_bound](../proofs/JapanLaw.lean#L5426)　[swap_remaining](../proofs/JapanLaw.lean#L5431)
 
 ### visitdocs
 

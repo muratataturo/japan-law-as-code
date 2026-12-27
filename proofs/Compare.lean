@@ -646,6 +646,30 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareExchange : IO Unit := do
+  for p in [:3] do
+    for n in [:40001] do
+      emit "swapstay" [p,0,n,swapStay p 0 n,swapDaysLeft n]
+  for p in [:7] do
+    for c in [:4] do
+      for n in [0,89,90] do
+        if p ≥ 3 ∨ c ≠ 0 then emit "swapstay" [p,c,n,swapStay p c n,swapDaysLeft n]
+  for id in [:38] do
+    let origin : SwapOrigin := match id with
+      | 37 => .unknown
+      | 36 => .regular
+      | 35 => .skillWaived
+      | _ => .bothWaived
+    for k in [:5] do
+      emit "swapcheck" [id,k,swapChecks origin (decide (k = 0))]
+  for a in [:51] do
+    for b in [:101] do
+      let gaps := swapGaps a b
+      emit "swapmarks" [0,a,b,gaps.1,gaps.2,bit (swapBoth a b)]
+    emit "swapmarks" [1,a,70,(swapGaps a 70).1,0,bit (swapBoth a 70)]
+  for b in [:101] do
+    emit "swapmarks" [2,45,b,0,(swapGaps 45 b).2,bit (swapBoth 45 b)]
+
 def compareVisitors : IO Unit := do
   let countries : Array VisitState := #[.swiss, .german, .french, .belgian, .monaco, .taiwan, .other]
   let translations : Array VisitText := #[.authority, .consulate, .jaf, .zip, .support, .taa, .adac, .unlisted, .missing, .unknown]
@@ -767,6 +791,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareExchange
   compareVisitors
   compareIDP
   compareJobDaily

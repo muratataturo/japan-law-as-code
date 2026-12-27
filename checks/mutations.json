@@ -1,5 +1,2039 @@
 [
   {
+    "file": "exchange",
+    "title": "有効な本免許でも以降の質問を省略",
+    "before": "p !== 'domestic' && ",
+    "after": "",
+    "caught": [
+      "swapstay-missing-class",
+      "swapstay-howlong"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-missing-class",
+        "rule": "swapstay",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "swapstay-howlong",
+        "rule": "swapstay",
+        "status": {
+          "expected": "missing",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "単独で運転できる暫定免許で車種の確認を省略",
+    "before": " && p !== 'provisional'",
+    "after": "",
+    "caught": [
+      "swapstay-temp-class"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-temp-class",
+        "rule": "swapstay",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "附属書9での滞在確認を省略",
+    "before": " && p !== 'nine'",
+    "after": "",
+    "caught": [
+      "swapstay-nine-class"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-nine-class",
+        "rule": "swapstay",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "効力不明の免許の個別確認を省く",
+    "before": "if (p === 'unknown')",
+    "after": "if (false)",
+    "caught": [
+      "swapstay-doubt"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-doubt",
+        "rule": "swapstay",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "練習免許を受け付ける",
+    "before": "p === 'learner' || ",
+    "after": "",
+    "caught": [
+      "swapstay-learner"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-learner",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "blockedAt",
+            "expected": "foreignPermit",
+            "actual": "correspondingClass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "附属書10の証書だけで現地の免許を扱う",
+    "before": " || p === 'ten'",
+    "after": "",
+    "caught": [
+      "swapstay-ten"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-ten",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "blockedAt",
+            "expected": "foreignPermit",
+            "actual": "correspondingClass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "失効した免許を有効とみなす",
+    "before": " || p === 'expired'",
+    "after": "",
+    "caught": [
+      "swapstay-lapsed"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-lapsed",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "blockedAt",
+            "expected": "foreignPermit",
+            "actual": "correspondingClass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "限定の組み合わせが不明でも不適合にする",
+    "before": "if (c === 'unknown')",
+    "after": "if (false)",
+    "caught": [
+      "swapstay-restricted"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-restricted",
+        "rule": "swapstay",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "第一種の条件を反転",
+    "before": "if (c !== 'first')",
+    "after": "if (c === 'first')",
+    "caught": [
+      "swapstay-ninety",
+      "swapstay-shortage",
+      "swapstay-over",
+      "swapstay-zero",
+      "swapstay-forty",
+      "swapstay-year",
+      "swapstay-standard",
+      "swapstay-short",
+      "swapstay-temporary",
+      "swapstay-nine",
+      "swapstay-bus",
+      "swapstay-type",
+      "swapstay-record"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-ninety",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-shortage",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 89,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": "correspondingClass"
+          }
+        ]
+      },
+      {
+        "id": "swapstay-over",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 91,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-zero",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": "correspondingClass"
+          }
+        ]
+      },
+      {
+        "id": "swapstay-forty",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 40,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 50,
+            "actual": null
+          },
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": "correspondingClass"
+          }
+        ]
+      },
+      {
+        "id": "swapstay-year",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 365,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-standard",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-short",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": "correspondingClass"
+          }
+        ]
+      },
+      {
+        "id": "swapstay-temporary",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-nine",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapstay-bus",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "blockedAt",
+            "expected": "correspondingClass",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-type",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "blockedAt",
+            "expected": "correspondingClass",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-record",
+        "rule": "swapstay",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "滞在の証明不足を十分とする",
+    "before": "if (b === 'unclear')",
+    "after": "if (false)",
+    "caught": [
+      "swapstay-record"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-record",
+        "rule": "swapstay",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "3か月未満でも一部免除の対象にする",
+    "before": "b === 'short' || ",
+    "after": "",
+    "caught": [
+      "swapstay-short"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-short",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "日数の内訳を削除",
+    "before": "if (b === 'count')",
+    "after": "if (false)",
+    "caught": [
+      "swapstay-ninety",
+      "swapstay-shortage",
+      "swapstay-over",
+      "swapstay-zero",
+      "swapstay-forty",
+      "swapstay-year"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-ninety",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-shortage",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 89,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-over",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 91,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-zero",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 90,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-forty",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 40,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 50,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapstay-year",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "confirmedDays",
+            "expected": 365,
+            "actual": null
+          },
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "基準までの日数を1日多く表示",
+    "before": "90 - d!",
+    "after": "91 - d!",
+    "caught": [
+      "swapstay-ninety",
+      "swapstay-shortage",
+      "swapstay-zero",
+      "swapstay-forty"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-ninety",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "stayGap",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "swapstay-shortage",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "stayGap",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "swapstay-zero",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "stayGap",
+            "expected": 90,
+            "actual": 91
+          }
+        ]
+      },
+      {
+        "id": "swapstay-forty",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "stayGap",
+            "expected": 50,
+            "actual": 51
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "90日ちょうどの滞在を除外",
+    "before": "d! < 90",
+    "after": "d! <= 90",
+    "caught": [
+      "swapstay-ninety"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-ninety",
+        "rule": "swapstay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "89日でも滞在条件を満たす",
+    "before": "d! < 90",
+    "after": "d! < 89",
+    "caught": [
+      "swapstay-shortage"
+    ],
+    "differences": [
+      {
+        "id": "swapstay-shortage",
+        "rule": "swapstay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "blockedAt",
+            "expected": "provenResidence",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "発給した州が不明で確認を免除",
+    "before": "if (s === 'unknown')",
+    "after": "if (false)",
+    "caught": [
+      "swapcheck-ambiguous"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-ambiguous",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "過去の免許歴などの確認を省略",
+    "before": "knowledge && k !== 'general'",
+    "after": "false",
+    "caught": [
+      "swapcheck-previous",
+      "swapcheck-retry",
+      "swapcheck-special",
+      "swapcheck-indiana-again",
+      "swapcheck-exception"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-previous",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-retry",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-special",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-indiana-again",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-exception",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "一覧外だけを技能免除にする",
+    "before": "const skill = s === 'other'",
+    "after": "const skill = s !== 'other'",
+    "caught": [
+      "swapcheck-taiwan",
+      "swapcheck-korea",
+      "swapcheck-austria",
+      "swapcheck-australia",
+      "swapcheck-germany",
+      "swapcheck-france",
+      "swapcheck-canada",
+      "swapcheck-uk",
+      "swapcheck-hawaii",
+      "swapcheck-wa",
+      "swapcheck-indiana",
+      "swapcheck-standard",
+      "swapcheck-previous",
+      "swapcheck-retry",
+      "swapcheck-special"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-taiwan",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-korea",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-austria",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-australia",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-germany",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-france",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-canada",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-uk",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-hawaii",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-wa",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-indiana",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-standard",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "skillNeeded",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-previous",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-retry",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-special",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "インディアナ州も知識確認を省略",
+    "before": "knowledge = skill || s === 'in'",
+    "after": "knowledge = skill",
+    "caught": [
+      "swapcheck-indiana",
+      "swapcheck-indiana-again",
+      "swapcheck-exception"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-indiana",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-indiana-again",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-exception",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "特例国以外で知識確認を省略",
+    "before": "knowledge = skill || s === 'in'",
+    "after": "knowledge = s === 'in'",
+    "caught": [
+      "swapcheck-standard",
+      "swapcheck-previous",
+      "swapcheck-retry",
+      "swapcheck-special"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-standard",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "knowledgeNeeded",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapcheck-previous",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-retry",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "swapcheck-special",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "技能確認を知識確認と同じ扱いにする",
+    "before": "skillNeeded: Number(skill)",
+    "after": "skillNeeded: Number(knowledge)",
+    "caught": [
+      "swapcheck-indiana"
+    ],
+    "differences": [
+      {
+        "id": "swapcheck-indiana",
+        "rule": "swapcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "skillNeeded",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "技能だけの照合にも知識の正解数を必須にする",
+    "before": "if (k === 'skill') return ['swapCorrect']",
+    "after": "if (k === 'skill') return []",
+    "caught": [
+      "swapmarks-drive",
+      "swapmarks-under",
+      "swapmarks-none",
+      "swapmarks-hundred"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-drive",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-under",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-none",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-hundred",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "44問正解で技能確認に進める",
+    "before": "n !== undefined && n < 45",
+    "after": "n !== undefined && n < 44",
+    "caught": [
+      "swapmarks-first"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-first",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "45問正解を知識の未達にする",
+    "before": "n! < 45",
+    "after": "n! <= 45",
+    "caught": [
+      "swapmarks-both",
+      "swapmarks-failed",
+      "swapmarks-know"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-both",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-failed",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-know",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "44問正解で知識基準を満たす",
+    "before": "n! < 45",
+    "after": "n! < 44",
+    "caught": [
+      "swapmarks-first",
+      "swapmarks-low"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-first",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-low",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "実技で70点ちょうどを除外",
+    "before": "v! < 70",
+    "after": "v! <= 70",
+    "caught": [
+      "swapmarks-both",
+      "swapmarks-drive"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-both",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-drive",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "実技69点でも基準を満たす",
+    "before": "v! < 70",
+    "after": "v! < 69",
+    "caught": [
+      "swapmarks-failed",
+      "swapmarks-under"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-failed",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-under",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "正解が45問を超えると不足を負数にする",
+    "before": "Math.max(0, 45 - n!)",
+    "after": "45 - n!",
+    "caught": [
+      "swapmarks-all",
+      "swapmarks-one",
+      "swapmarks-second",
+      "swapmarks-perfect"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-all",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": -5
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-one",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": -1
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-second",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": -5
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-perfect",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "実技が70点を超えると不足を負数にする",
+    "before": "Math.max(0, 70 - v!)",
+    "after": "70 - v!",
+    "caught": [
+      "swapmarks-all",
+      "swapmarks-one",
+      "swapmarks-hundred"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-all",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": -30
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-one",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": -1
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-hundred",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": -30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "知識と技能の両方を比べるときに知識を省く",
+    "before": "if (k !== 'skill')",
+    "after": "if (k === 'knowledge')",
+    "caught": [
+      "swapmarks-both",
+      "swapmarks-all",
+      "swapmarks-one",
+      "swapmarks-failed",
+      "swapmarks-second",
+      "swapmarks-first"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-both",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-all",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-one",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-failed",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-second",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-first",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "知識と技能の両方を比べるときに実技を省く",
+    "before": "if (k !== 'knowledge')",
+    "after": "if (k === 'skill')",
+    "caught": [
+      "swapmarks-both",
+      "swapmarks-all",
+      "swapmarks-one",
+      "swapmarks-failed",
+      "swapmarks-second"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-both",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-all",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-one",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-failed",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-second",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "skillGap",
+            "expected": 5,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "exchange",
+    "title": "知識だけの比較で実技点を必須にする",
+    "before": "if (k === 'knowledge' || (k === 'both'",
+    "after": "if (false || (k === 'both'",
+    "caught": [
+      "swapmarks-know",
+      "swapmarks-low",
+      "swapmarks-zero",
+      "swapmarks-perfect"
+    ],
+    "differences": [
+      {
+        "id": "swapmarks-know",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-low",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-zero",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 45,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "swapmarks-perfect",
+        "rule": "swapmarks",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "correctGap",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "visitors",
     "title": "日本で発給した国外免許の除外を削除",
     "before": "if (p === 'issuedHere') {",

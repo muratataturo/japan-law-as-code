@@ -434,6 +434,12 @@ export function guidesFor(text: string) {
   const times = workTimeRequest(q).guides
   const matched = guides.filter((g) => {
     if ('international' in g) return international.has(g.id)
+    if (
+      g.id === 'renew-picture' &&
+      international.has('swap-photo') &&
+      !/免許(?:証)?の?更新.{0,10}写真/.test(q)
+    )
+      return false
     // The income-tax and resident-tax guides already cover exempt benefits.
     // Keep the separate filing procedure and re-employment questions.
     if (g.id === 'job-tax' && cases.add.has('untaxed-income') && !/確定申告|再就職手当/.test(q)) return false

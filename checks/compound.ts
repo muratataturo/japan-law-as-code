@@ -2302,6 +2302,466 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const exchangeExamples: ConsultExample[] = [
+  {
+    question: '外免切替でインディアナ州の免許はどの試験が免除？知識確認で50問中45問正解なら足りる？',
+    expected: ['swapcheck', 'swapmarks'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'in',
+        swapSpecial: null,
+      },
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: 45,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question:
+      'カリフォルニア州の免許で外免切替、初回の一般申請です。技能確認は免除される？技能69点は基準を満たす？',
+    expected: ['swapcheck', 'swapmarks'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'other',
+        swapSpecial: 'general',
+      },
+      swapmarks: {
+        swapPart: 'skill',
+        swapCorrect: null,
+        swapScore: 69,
+      },
+    },
+  },
+  {
+    question: 'カナダの免許を日本の免許に切り替え。通算した滞在期間の条件と免除になる試験を教えて',
+    expected: ['swapstay', 'swapcheck'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: 'ca',
+        swapSpecial: null,
+      },
+    },
+  },
+  {
+    question:
+      '韓国の免許を日本の運転免許に切り替えたい。免許取得後の発給国に通算3か月以上、証明できます。知識確認の免除と滞在の条件は？',
+    expected: ['swapstay', 'swapcheck'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: 'enough',
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: 'kr',
+        swapSpecial: null,
+      },
+    },
+  },
+  {
+    question: '外免切替でワシントン州の免許。滞在89日なら足りますか？実技も免除ですか？',
+    expected: ['swapstay', 'swapcheck'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: 'wa',
+        swapSpecial: null,
+      },
+    },
+  },
+  {
+    question: '台湾の免許で外免切替の試験免除はありますか？年収5000万の税金も気になります。',
+    expected: ['swapcheck', 'salary'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'tw',
+        swapSpecial: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: 'オーストラリアの免許を日本の免許に切替。実技免除の有無と取得後の滞在の条件は？',
+    expected: ['swapcheck', 'swapstay'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'au',
+        swapSpecial: null,
+      },
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+    },
+  },
+  {
+    question:
+      '外免切替したい。有効な現地の本免許で相当する第一種を希望。滞在期間と知識確認で何問必要か教えて',
+    expected: ['swapstay', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: 'domestic',
+        swapClass: 'first',
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: null,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question: 'オーストリアの免許で外免切替の知識確認は免除？単独で運転できる暫定免許でも切替できる？',
+    expected: ['swapcheck', 'swapstay'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'at',
+        swapSpecial: null,
+      },
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+    },
+  },
+  {
+    question:
+      '神奈川で外免切替、免許取得後の有効期間中に発給国に通算89日滞在したことは証明できる。日数は足りる？技能確認は何点から？',
+    expected: ['swapstay', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: 'count',
+        stayDays: 89,
+      },
+      swapmarks: {
+        swapPart: 'skill',
+        swapCorrect: null,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question:
+      '中国の免許で初回の一般申請。外免切替は試験免除になる？知識確認で45問正解、実技は70点。基準に届いた？',
+    expected: ['swapcheck', 'swapmarks'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'other',
+        swapSpecial: 'general',
+      },
+      swapmarks: {
+        swapPart: 'both',
+        swapCorrect: 45,
+        swapScore: 70,
+      },
+    },
+  },
+  {
+    question: 'テキサス州の免許で外免切替の免除と合格ラインを確認したい。知識50問中45問正解、技能確認69点。',
+    expected: ['swapcheck', 'swapmarks'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'other',
+        swapSpecial: null,
+      },
+      swapmarks: {
+        swapPart: 'both',
+        swapCorrect: 45,
+        swapScore: 69,
+      },
+    },
+  },
+  {
+    question: '外免切替の免許と滞在の条件、知識・技能確認の免除、正解数と実技の合格点をまとめて確認したい',
+    expected: ['swapstay', 'swapcheck', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: null,
+        swapSpecial: null,
+      },
+      swapmarks: {
+        swapPart: 'both',
+        swapCorrect: null,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question:
+      'ニューヨーク州の免許で外免切替。必要な滞在期間と試験免除を知りたい。知識確認44問正解、技能確認にも進める？',
+    expected: ['swapstay', 'swapcheck', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: 'other',
+        swapSpecial: null,
+      },
+      swapmarks: {
+        swapPart: 'both',
+        swapCorrect: 44,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question:
+      '外免切替、インディアナ州の免許で特例なし。発給国での滞在期間、免除と知識確認で45問正解した結果を知りたい',
+    expected: ['swapcheck', 'swapstay', 'swapmarks'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'in',
+        swapSpecial: 'general',
+      },
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: 45,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question: '外免切替で現地の滞在が短い。確認したいのは通算期間と知識確認の基準。50問中44問正解。',
+    expected: ['swapstay', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: 44,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question:
+      'インディアナ州の免許を日本の免許に切り替えたい。知識確認と技能確認は免除？年収5,000万円の税金も。',
+    expected: ['swapcheck', 'salary'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'in',
+        swapSpecial: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: 'フランスの免許で外免切替。必要な発給国での滞在と免除の有無は？年収5000万の税金の内訳も。',
+    expected: ['swapstay', 'swapcheck', 'salary'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: 'fr',
+        swapSpecial: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '外免切替で50問中45問正解。年収5千万円のそれぞれの税金についても教えて',
+    expected: ['swapmarks', 'salary'],
+    fields: {
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: 45,
+        swapScore: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '神奈川で外免切替の滞在日数を計算したい。年収5000万円ならそれぞれの税金はいくら？',
+    expected: ['swapstay', 'salary'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: null,
+        stayDays: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: 'ハワイ州の免許で外免切替は知識確認免除？離職時29歳、賃金日額17000円の基本手当日額はいくら？',
+    expected: ['swapcheck', 'jobdaily'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'hi',
+        swapSpecial: null,
+      },
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 29,
+        statedWage: 17000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question:
+      '外免切替の技能確認70点は基準以上？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    expected: ['swapmarks', 'rejob'],
+    fields: {
+      swapmarks: {
+        swapPart: 'skill',
+        swapCorrect: null,
+        swapScore: 70,
+      },
+      rejob: {
+        applicability: null,
+        jobDaily: 4000,
+        benefitDays: 90,
+        daysLeft: 90,
+        lossAge: null,
+      },
+    },
+  },
+  {
+    question: '外免切替で45問正解、実技は69点。年収5000万の税金も確認したい。',
+    expected: ['swapmarks', 'salary'],
+    fields: {
+      swapmarks: {
+        swapPart: 'both',
+        swapCorrect: 45,
+        swapScore: 69,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '外免切替で取得後の発給国に通算3か月以上いて証明できます。試験の免除はある？知識確認は50問中45問正解です。',
+    expected: ['swapstay', 'swapcheck', 'swapmarks'],
+    fields: {
+      swapstay: {
+        swapPermit: null,
+        swapClass: null,
+        stayBasis: 'enough',
+        stayDays: null,
+      },
+      swapcheck: {
+        swapIssuer: null,
+        swapSpecial: null,
+      },
+      swapmarks: {
+        swapPart: 'knowledge',
+        swapCorrect: 45,
+        swapScore: null,
+      },
+    },
+  },
+  {
+    question: '国際免許で日本でいつまで運転できる？外免切替で必要な滞在期間と知識確認の免除は？',
+    expected: ['visitperiod', 'swapstay', 'swapcheck'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: null,
+        issuedAbroad: null,
+        printedEnd: null,
+      },
+      swapstay: { swapPermit: null, swapClass: null, stayBasis: null, stayDays: null },
+      swapcheck: { swapIssuer: null, swapSpecial: null },
+    },
+  },
+  {
+    question: '台湾の免許を日本で使うには？台湾の免許から日本の免許に切り替えるときの試験免除も聞きたい。',
+    expected: ['visitdocs', 'swapcheck'],
+    fields: {
+      visitdocs: { visitorPaper: 'foreign', visitorForm: null, visitorState: 'taiwan', translator: null },
+      swapcheck: { swapIssuer: 'tw', swapSpecial: null },
+    },
+  },
+  {
+    question:
+      '附属書10の国際免許の発給日は2024年2月29日。日本での運転可能期間は？外免切替で50問中45問正解なら大丈夫？',
+    expected: ['visitperiod', 'swapmarks'],
+    fields: {
+      visitperiod: {
+        landingKind: null,
+        continuousAway: null,
+        priorLanding: null,
+        arrived: null,
+        lastEffective: null,
+        termPaper: 'idp',
+        issuedAbroad: '2024-02-29',
+        printedEnd: null,
+      },
+      swapmarks: { swapPart: 'knowledge', swapCorrect: 45, swapScore: null },
+    },
+  },
+  {
+    question:
+      'フランスの運転免許証と発給国の領事機関の翻訳文。日本で使う書類はこれでいい？外免切替で知識確認は免除？年収5000万の税金は？',
+    expected: ['visitdocs', 'swapcheck', 'salary'],
+    fields: {
+      visitdocs: {
+        visitorPaper: 'foreign',
+        visitorForm: null,
+        visitorState: 'french',
+        translator: 'consulate',
+      },
+      swapcheck: { swapIssuer: null, swapSpecial: null },
+    },
+    gross: 50000000,
+  },
+]
+
 export const visitorExamples: ConsultExample[] = [
   {
     question: 'ドイツの免許とADACの翻訳文で日本を運転する場合、必要な書類と運転期間は？',
@@ -11820,6 +12280,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...exchangeExamples,
   ...visitorExamples,
   ...internationalExamples,
   ...dailyExamples,

@@ -87,6 +87,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
           prefix = '交通違反の取締り事務。'
           context.route = 'control'
         }
+        if (rule.id === 'swapmarks') context.swapPart = key === 'swapCorrect' ? 'knowledge' : 'skill'
         if (rule.id === 'paylate') context.kind = 'wage'
         if (rule.id === 'jobletter') {
           prefix = '本人が離職票を希望しない。'
@@ -108,7 +109,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 328)
+  assert.equal(fields, 331)
   assert.ok(coverage >= 364)
 })
 

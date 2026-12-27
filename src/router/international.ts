@@ -1,8 +1,9 @@
+import { drivingAndExchange, exchangeIds, exchangeRequest } from './exchange.ts'
 import { visitorIds, visitorRequest } from './visitors.ts'
 import type { InternationalGuide } from '../consult/international-guides.ts'
 import type { Clarification } from '../consult/clarify.ts'
 
-export const internationalIds = new Set(['idpissue', 'idpreturn', 'idpphoto', ...visitorIds])
+export const internationalIds = new Set(['idpissue', 'idpreturn', 'idpphoto', ...visitorIds, ...exchangeIds])
 const normalize = (text: string) => text.normalize('NFKC').replace(/\s+/g, '')
 const abroad = /国外(?:運転)?免許|海外(?:運転)?免許|国際(?:運転)?免許|国際運転許可証/
 const trip =
@@ -30,6 +31,22 @@ export function internationalRequest(input: string) {
   const answer = { rules, guides }
   if (input.length > 420) return answer
   const q = normalize(input)
+  const split = drivingAndExchange(q)
+  const change =
+    (split &&
+      (exchangeRequest(split.other) ||
+        (domestic.test(split.other) && exchangeRequest('外国免許から' + split.other)))) ||
+    exchangeRequest(q)
+  if (change) {
+    if (split) {
+      const other = visitorRequest(split.driving)
+      if (other) {
+        for (const [k, v] of other.rules) change.rules.set(k, v)
+        for (const g of other.guides) change.guides.add(g)
+      }
+    }
+    return change
+  }
   const visit = visitorRequest(q)
   if (visit) return visit
   if (!side(q)) return answer
@@ -179,7 +196,14 @@ export function internationalRequest(input: string) {
 }
 export function internationalQuestion(text: string): Clarification | undefined {
   const q = normalize(text)
-  if (other.test(q) || skip.test(q) || inboundLanguage.test(q) || /外免|切替|切り替/.test(q)) return
+  if (
+    other.test(q) ||
+    skip.test(q) ||
+    inboundLanguage.test(q) ||
+    /外免|切替|切り替/.test(q) ||
+    exchangeRequest(q)
+  )
+    return
   if (
     !side(q) &&
     domestic.test(q) &&

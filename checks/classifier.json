@@ -9,9 +9,9 @@
   },
   "source": "開発者が用意した合成質問。未知の利用者に対する精度を保証しません。",
   "single": {
-    "total": 1103,
-    "first": 1103,
-    "any": 1103,
+    "total": 1112,
+    "first": 1112,
+    "any": 1112,
     "abstained": 27
   },
   "outside": {

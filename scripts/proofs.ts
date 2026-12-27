@@ -1664,6 +1664,50 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'swapstay': {
+      equal(raw.length, 5)
+      const d = decide(kind, {
+        swapPermit: ['domestic', 'provisional', 'nine', 'learner', 'ten', 'expired', 'unknown'][x],
+        swapClass: ['first', 'different', 'second', 'unknown'][y],
+        stayBasis: 'count',
+        stayDays: z,
+      })
+      equal(d.status, ['unmet', 'met', 'review'][u])
+      equal(d.values.covers, u === 2 ? undefined : u)
+      const dayCheck = x < 3 && y === 0
+      equal(d.values.confirmedDays, dayCheck ? z : undefined)
+      equal(d.values.stayGap, dayCheck ? v : undefined)
+      equal(
+        d.values.blockedAt,
+        u !== 0 ? undefined : x >= 3 ? 'foreignPermit' : y !== 0 ? 'correspondingClass' : 'provenResidence',
+      )
+      break
+    }
+    case 'swapcheck': {
+      equal(raw.length, 3)
+      const issuers =
+        'is ie gb it au at nl ca kr gr ch se es si cz dk de nz no hu fi fr be pl pt mc lu tw oh or co va hi md wa in other unknown'.split(
+          ' ',
+        )
+      const d = decide(kind, {
+        swapIssuer: issuers[x],
+        swapSpecial: ['general', 'previous', 'retry', 'special', 'unknown'][y],
+      })
+      equal(d.status, z === 3 ? 'review' : 'calculated')
+      equal(d.values.knowledgeNeeded, z === 3 ? undefined : Number(z !== 0))
+      equal(d.values.skillNeeded, z === 3 ? undefined : Number(z === 2))
+      break
+    }
+    case 'swapmarks': {
+      equal(raw.length, 6)
+      const ok = Number(raw[5])
+      const d = decide(kind, { swapPart: ['both', 'knowledge', 'skill'][x], swapCorrect: y, swapScore: z })
+      equal(d.status, ok ? 'met' : 'unmet')
+      equal(d.values.covers, ok)
+      equal(d.values.correctGap, x === 2 ? undefined : u)
+      equal(d.values.skillGap, x === 1 || u > 0 ? undefined : v)
+      break
+    }
     case 'visitdocs': {
       equal(raw.length, 3)
       const facts =
@@ -3505,6 +3549,9 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.swapstay, 3 * 40001 + (7 * 4 - 3) * 3)
+  assert.equal(counts.swapcheck, 38 * 5)
+  assert.equal(counts.swapmarks, 51 * 101 + 51 + 101)
   assert.equal(counts.visitdocs, 7 * 10 + 4)
   assert.equal(counts.visitperiod, 11688 * 8 + 6)
   assert.equal(counts.visituse, 5 * 3 * 3 * 4)

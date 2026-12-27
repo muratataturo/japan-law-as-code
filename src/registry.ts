@@ -40,6 +40,7 @@ import { collectionRules } from './rules/collection.ts'
 import { insolvencyRules } from './rules/insolvency.ts'
 import { averageRules } from './rules/average.ts'
 import { lectureRules } from './rules/lecture.ts'
+import { exchangeRules } from './rules/exchange.ts'
 import { visitorRules } from './rules/visitors.ts'
 import { internationalRules } from './rules/international.ts'
 import { licenceRules } from './rules/licence.ts'
@@ -79,6 +80,7 @@ export const rules = [
   ...averageRules,
   ...lectureRules,
   ...licenceRules,
+  ...exchangeRules,
   ...visitorRules,
   ...internationalRules,
   ...renewalRules,

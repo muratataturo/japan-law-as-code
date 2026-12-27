@@ -2289,6 +2289,19 @@
       "htmlTitle": "国外運転免許証取得手続（本人による申請） 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai05.html",
+      "examples": [],
+      "rules": [
+        "swapcheck",
+        "swapstay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 37416,
+      "sha256": "28f161108ee15415906d5b2d7a7728599c74c8842139a17816ce61b5e489e86b",
+      "htmlTitle": "外国で取得した運転免許証を日本の運転免許証に切り替えるには 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html",
       "examples": [
         "visitdocs-geneva",
@@ -4717,12 +4730,23 @@
     {
       "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf",
       "examples": [
+        "swapmarks-both",
+        "swapmarks-drive",
+        "swapmarks-failed",
+        "swapmarks-first",
+        "swapmarks-know",
+        "swapstay-learner",
+        "swapstay-nine",
+        "swapstay-temporary",
         "visitdocs-austrian",
         "visitperiod-annex9",
         "visitperiod-annex9-long",
         "visitperiod-post-last"
       ],
       "rules": [
+        "swapcheck",
+        "swapmarks",
+        "swapstay",
         "visitdocs",
         "visitperiod"
       ],
@@ -5982,6 +6006,36 @@
       "bytes": 34771,
       "sha256": "02398f748352524629e7393d4b4978ab16b5a62b60dbb7c5a29357de8f4847e7",
       "htmlTitle": "オンライン更新時講習について/神奈川県警察"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83046.html",
+      "examples": [
+        "swapcheck-australia",
+        "swapcheck-austria",
+        "swapcheck-canada",
+        "swapcheck-france",
+        "swapcheck-germany",
+        "swapcheck-hawaii",
+        "swapcheck-indiana",
+        "swapcheck-korea",
+        "swapcheck-standard",
+        "swapcheck-taiwan",
+        "swapcheck-uk",
+        "swapcheck-wa",
+        "swapstay-ninety",
+        "swapstay-over",
+        "swapstay-shortage"
+      ],
+      "rules": [
+        "swapcheck",
+        "swapmarks",
+        "swapstay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 33617,
+      "sha256": "edd9c66e4712b65c38ed8a3b56c773a71f99255c0f75d1e286ae00ffa0f5ef1c",
+      "htmlTitle": "外国の運転免許から日本の運転免許への切替手続について（外国の免許を日本の免許に切り替えるための試験）/神奈川県警察"
     },
     {
       "url": "https://www.police.pref.nara.jp/0000005068.html",

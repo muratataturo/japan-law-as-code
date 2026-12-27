@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 846,
-  "rows": 3080931,
+  "theorems": 870,
+  "rows": 3206502,
   "counts": {
+    "swapstay": 120078,
+    "swapcheck": 190,
+    "swapmarks": 5303,
     "visitdocs": 74,
     "visituse": 180,
     "visitperiod": 93510,
@@ -685,6 +688,9 @@
     "svcgoods": 60,
     "svcqual": 19680,
     "svcquit": 24,
+    "swapcheck": 190,
+    "swapmarks": 5303,
+    "swapstay": 120078,
     "ticketcase": 60,
     "ticketcredit": 6,
     "ticketdays": 93507,
@@ -722,6 +728,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "20a449437b9a6325b76d88de1938d6f988c21ec7f1b3d4e5e07054c29ac601b3",
-  "witnessHash": "cb105b54f4afc1c3c4e95a62cd38720fdc9af8f37b143bd455ef4ad9f623e704"
+  "proofHash": "da15d78048d5450a696f184d1e7e29151fbf33af132177f1af5fec5830cc70ae",
+  "witnessHash": "6d050c044c26ab11ccf14713745b25685b69ac402a855dd6f6b85ad7964fe946"
 }

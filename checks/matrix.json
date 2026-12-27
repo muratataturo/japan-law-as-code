@@ -1,17 +1,17 @@
 {
-  "engineId": "f3b68251251a7ff96347bc79be7cf73adbbdbe8cebfc8589be5867f07e79d294",
-  "overall": 12178800,
+  "engineId": "f1ac8ca989e0f8f3bc8f9983db4cd81ebdce798febeecbd2a6fe0ac31091b9ec",
+  "overall": 12316030,
   "counts": {
-    "unmet": 2890638,
-    "met": 3518178,
-    "review": 449959,
-    "missing": 29500,
-    "invalid": 338561,
-    "calculated": 4951964
+    "unmet": 2904223,
+    "met": 3640324,
+    "review": 450004,
+    "missing": 29773,
+    "invalid": 339530,
+    "calculated": 4952176
   },
-  "examples": 3691,
-  "exampleDigest": "c182914715c23f35d1ff73a3f21d1102ee4128a679f0213ee1958af4156f3ad7",
-  "scenariosHash": "e37a1b22a3346730b69960d21084a3e17914a26dc04c06488bf5a6f4f8c04d14",
+  "examples": 3758,
+  "exampleDigest": "0bcf890aebd763b74803f940beb0d48e4bff52f63b4303e6df29fc78c54f587c",
+  "scenariosHash": "b1ff4812a7c86bbcde49caa217df90d5dfb455cb3fb33ccb6ceebfc3daf45df2",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,79 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "swapstay",
+      "source": "checks/exchange.ts",
+      "method": "0日から40000日までの全日数と通算90日の境界、免許・車種と証明の組合せを独立に検査",
+      "rows": 120133,
+      "counts": {
+        "met": 119736,
+        "unmet": 345,
+        "review": 31,
+        "invalid": 17,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "invalid": 4,
+        "missing": 120119
+      },
+      "sequenceHash": "44c0e47e1045130494e56283987f13a332b690337c7cbed853c98f3e786b4d5d",
+      "refs": [
+        "traffic.97_2.3",
+        "trafficOrder.34_4.2",
+        "trafficRules.18.1"
+      ]
+    },
+    {
+      "rule": "swapcheck",
+      "source": "checks/exchange.ts",
+      "method": "両方の免除対象28か国・地域と米国7州、インディアナ州、一覧外、発給地不明を免許歴と直積",
+      "rows": 235,
+      "counts": {
+        "calculated": 212,
+        "missing": 4,
+        "review": 14,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 211,
+        "review": 213,
+        "invalid": 230
+      },
+      "sequenceHash": "b462539280e7ecb5a7cd3aebfb2d6788fab19a74857153d2c8bcfde22bdc4b54",
+      "refs": [
+        "traffic.97_2.3",
+        "trafficOrder.34_4.1",
+        "trafficOrder.34_4.2"
+      ]
+    },
+    {
+      "rule": "swapmarks",
+      "source": "checks/exchange.ts",
+      "method": "両方・知識だけ・実技だけで全得点と範囲外、未入力の直積。知識未達時に技能の入力を求めない",
+      "rows": 16862,
+      "counts": {
+        "missing": 265,
+        "invalid": 947,
+        "unmet": 13240,
+        "met": 2410
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "invalid": 2,
+        "unmet": 209,
+        "met": 4961
+      },
+      "sequenceHash": "1e4dbfa65ba09704d3442f3d8dfb4b552d1dd9c2e178014a18e672fd76c6f021",
+      "refs": [
+        "traffic.97_2.3",
+        "trafficOrder.34_4.1"
       ]
     },
     {
