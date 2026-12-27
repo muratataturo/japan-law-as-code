@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 1273,
-  "rows": 3986892,
+  "theorems": 1299,
+  "rows": 4127280,
   "counts": {
     "phonefine": 336,
     "licfine": 294,
@@ -10,6 +10,10 @@
     "termlong": 60,
     "termcap": 10,
     "termrenew": 60,
+    "carlamp": 20280,
+    "parklamp": 48048,
+    "lowbeam": 72044,
+    "mudsplash": 16,
     "buslane": 320,
     "arrowlane": 720,
     "towlane": 54540,
@@ -474,6 +478,7 @@
     "carepriority": 1500,
     "careturn": 10957,
     "carework": 527,
+    "carlamp": 20280,
     "cashsale": 72000,
     "childage": 1827,
     "childamount": 29791,
@@ -642,6 +647,7 @@
     "loadlength": 4356,
     "loadmass": 210,
     "loadwidth": 4356,
+    "lowbeam": 72044,
     "mail-return": 367,
     "marriage": 22801,
     "maternity": 802,
@@ -658,6 +664,7 @@
     "movein": 2191,
     "moveout": 6573,
     "movewithin": 2191,
+    "mudsplash": 16,
     "napspace": 8,
     "national": 262,
     "nhi": 365,
@@ -687,6 +694,7 @@
     "parkamount": 15,
     "parkcredit": 16,
     "parkday": 2922,
+    "parklamp": 48048,
     "parkuse": 180,
     "passcentre": 12398,
     "passcut": 28,
@@ -856,6 +864,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "79a64265cfe4f0f37e5215c3c5b6cdca44dc066322e8276f4a2d0a6b85a73812",
-  "witnessHash": "f7ac7eade9adcc59e4f9937ad579dbd80efa360a297c161b551aa031385f6e86"
+  "proofHash": "9ee42ce8cd9ccbcbf5a8b2e129dae9819c3859db1adde2fbdb71b98ce011839c",
+  "witnessHash": "8079c5c70db69f8edb10c4c415c5b86ae456e34a80170f5fde1b1f9497f97870"
 }

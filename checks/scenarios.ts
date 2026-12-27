@@ -10,6 +10,7 @@ import { garageSuites } from './garage.ts'
 import { offenceSuites } from './offences.ts'
 import { phoneFineSuites } from './phone-fine.ts'
 import { licFineSuites } from './lic-fine.ts'
+import { lightingSuites } from './lighting.ts'
 import { laneSuites } from './lanes.ts'
 import { termSuites } from './term.ts'
 import { creditsSuites } from './credits.ts'
@@ -954,6 +955,7 @@ const suites: Suite[] = [
   ...licFineSuites,
   ...termSuites,
   ...laneSuites,
+  ...lightingSuites,
   ...velocitySuites,
   ...spacingSuites,
   ...passingSuites,
