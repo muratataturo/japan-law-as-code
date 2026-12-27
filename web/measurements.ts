@@ -899,6 +899,15 @@ const amounts: Record<string, Row> = {
     noticeFrom: ['通知対象の下限', '点'],
     noticeTo: ['通知対象の上限', '点'],
   },
+  phonefine: {
+    holdingYen: ['保持の反則金', '円'],
+    holdingPoints: ['保持の基礎点数', '点'],
+    holdingMax: ['保持の罰金の上限', '円'],
+    holdingMonths: ['保持の拘禁刑の上限', 'か月'],
+    dangerPoints: ['交通の危険の基礎点数', '点'],
+    dangerMax: ['交通の危険の罰金の上限', '円'],
+    dangerMonths: ['交通の危険の拘禁刑の上限', 'か月'],
+  },
   speedfine: {
     streetFrom: ['一般道路で反則対象外となる超過幅', 'km/h'],
     expressFrom: ['高速道路で反則対象外となる超過幅', 'km/h'],

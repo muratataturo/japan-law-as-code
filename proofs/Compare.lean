@@ -652,6 +652,15 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareMobile : IO Unit := do
+  for u in [:7] do
+    for k in [:6] do
+      for v in [:8] do
+        let h := (mobilePenalty u k v 0).getD (0,0)
+        let d := (mobilePenalty u k v 1).getD (0,0)
+        emit "phonefine" [u,k,v,mobileState u k v,(mobileCharge u k v).getD 0,
+          (mobileBase u k v 0).getD 0,(mobileBase u k v 1).getD 0,h.1,h.2,d.1,d.2]
+
 def compareCredits : IO Unit := do
   for prior in [:37] do
     for span in [:37] do
@@ -1019,6 +1028,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareMobile
   compareCredits
   compareOffences
   compareVelocity

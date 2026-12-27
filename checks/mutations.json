@@ -1,5 +1,2523 @@
 [
   {
+    "file": "phone-fine",
+    "title": "事故などのときにも違反名を要求する",
+    "before": "f.mobileUse && f.mobileUse !== 'plain'",
+    "after": "false",
+    "caught": [
+      "phonefine-injury",
+      "phonefine-drink",
+      "phonefine-licence",
+      "phonefine-minor",
+      "phonefine-combined",
+      "phonefine-other",
+      "phonefine-stale"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-injury",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-drink",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-licence",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-minor",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-combined",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-other",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-stale",
+        "rule": "phonefine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "選択後に残った車種を見逃す",
+    "before": "if (stale) return invalid",
+    "after": "if (false) return invalid",
+    "caught": [
+      "phonefine-stale",
+      "phonefine-stale-car"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-stale",
+        "rule": "phonefine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-stale-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "比較から保持を落とす",
+    "before": "kind === 'holding' || kind === 'compare'",
+    "after": "kind === 'holding'",
+    "caught": [
+      "phonefine-compare-car",
+      "phonefine-compare-large",
+      "phonefine-compare-moto",
+      "phonefine-compare-special",
+      "phonefine-compare-moped",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 18000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": null
+          },
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": null
+          },
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "比較から交通の危険を落とす",
+    "before": "kind === 'danger' || kind === 'compare'",
+    "after": "kind === 'danger'",
+    "caught": [
+      "phonefine-compare-car",
+      "phonefine-compare-large",
+      "phonefine-compare-moto",
+      "phonefine-compare-special",
+      "phonefine-compare-moped",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": null
+          },
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "保持に赤信号の反則金を使う",
+    "before": "'携帯電話使用等（保持）', v",
+    "after": "'信号無視（赤色等）', v",
+    "caught": [
+      "phonefine-holding-car",
+      "phonefine-compare-car",
+      "phonefine-holding-large",
+      "phonefine-compare-large",
+      "phonefine-holding-moto",
+      "phonefine-compare-moto",
+      "phonefine-holding-special",
+      "phonefine-compare-special",
+      "phonefine-holding-moped",
+      "phonefine-compare-moped",
+      "phonefine-holding-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 18000,
+            "actual": 9000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 18000,
+            "actual": 9000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": 12000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": 12000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": 7000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": 7000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          },
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 6000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "交通の危険に保持の基礎点数を使う",
+    "before": "'携帯電話使用等（交通の危険）', v",
+    "after": "'携帯電話使用等（保持）', v",
+    "caught": [
+      "phonefine-danger-car",
+      "phonefine-compare-car",
+      "phonefine-danger-large",
+      "phonefine-compare-large",
+      "phonefine-danger-moto",
+      "phonefine-compare-moto",
+      "phonefine-danger-special",
+      "phonefine-compare-special",
+      "phonefine-danger-moped",
+      "phonefine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-danger-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "反則者の除外にかかわらず金額を確定する",
+    "before": "if (exception) return review(exception)",
+    "after": "if (exception) return result('calculated',exception,exception)",
+    "caught": [
+      "phonefine-injury",
+      "phonefine-drink",
+      "phonefine-licence",
+      "phonefine-minor",
+      "phonefine-combined",
+      "phonefine-other"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-injury",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-drink",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-licence",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-minor",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-combined",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-other",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "自転車の保持にも運転免許の点数を表示する",
+    "before": "if (p) values.holdingPoints = p.points",
+    "after": "values.holdingPoints = p?.points ?? 3",
+    "caught": [
+      "phonefine-holding-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": null,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": null,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "自転車の交通の危険を0点の処分と表示する",
+    "before": "if (p) values.dangerPoints = p.points",
+    "after": "values.dangerPoints = p?.points ?? 0",
+    "caught": [
+      "phonefine-danger-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-danger-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "保持の罰金上限を反則金と混同する",
+    "before": "values.holdingMax = 100000",
+    "after": "values.holdingMax = row.fee.yen",
+    "caught": [
+      "phonefine-holding-car",
+      "phonefine-compare-car",
+      "phonefine-holding-large",
+      "phonefine-compare-large",
+      "phonefine-holding-moto",
+      "phonefine-compare-moto",
+      "phonefine-holding-special",
+      "phonefine-compare-special",
+      "phonefine-holding-moped",
+      "phonefine-compare-moped",
+      "phonefine-holding-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMax",
+            "expected": 100000,
+            "actual": 12000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "普通車の反則金を全車種に適用する",
+    "before": "values.holdingYen = row.fee.yen",
+    "after": "values.holdingYen = 18000",
+    "caught": [
+      "phonefine-holding-large",
+      "phonefine-compare-large",
+      "phonefine-holding-moto",
+      "phonefine-compare-moto",
+      "phonefine-holding-special",
+      "phonefine-compare-special",
+      "phonefine-holding-moped",
+      "phonefine-compare-moped",
+      "phonefine-holding-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 18000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "保持の拘禁刑を1年とする",
+    "before": "values.holdingMonths = 6",
+    "after": "values.holdingMonths = 12",
+    "caught": [
+      "phonefine-holding-car",
+      "phonefine-compare-car",
+      "phonefine-holding-large",
+      "phonefine-compare-large",
+      "phonefine-holding-moto",
+      "phonefine-compare-moto",
+      "phonefine-holding-special",
+      "phonefine-compare-special",
+      "phonefine-holding-moped",
+      "phonefine-compare-moped",
+      "phonefine-holding-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "交通の危険の1年を1か月とする",
+    "before": "values.dangerMonths = 12",
+    "after": "values.dangerMonths = 1",
+    "caught": [
+      "phonefine-danger-car",
+      "phonefine-compare-car",
+      "phonefine-danger-large",
+      "phonefine-compare-large",
+      "phonefine-danger-moto",
+      "phonefine-compare-moto",
+      "phonefine-danger-special",
+      "phonefine-compare-special",
+      "phonefine-danger-moped",
+      "phonefine-compare-moped",
+      "phonefine-danger-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-danger-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMonths",
+            "expected": 12,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "交通の危険に保持の罰金上限を使う",
+    "before": "values.dangerMax = 300000",
+    "after": "values.dangerMax = 100000",
+    "caught": [
+      "phonefine-danger-car",
+      "phonefine-compare-car",
+      "phonefine-danger-large",
+      "phonefine-compare-large",
+      "phonefine-danger-moto",
+      "phonefine-compare-moto",
+      "phonefine-danger-special",
+      "phonefine-compare-special",
+      "phonefine-danger-moped",
+      "phonefine-compare-moped",
+      "phonefine-danger-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-danger-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerMax",
+            "expected": 300000,
+            "actual": 100000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "交通の危険に反則金0円を追加する",
+    "before": "values.dangerMax = 300000",
+    "after": "values.dangerMax = 300000; values.holdingYen = 0",
+    "caught": [
+      "phonefine-danger-car",
+      "phonefine-compare-car",
+      "phonefine-danger-large",
+      "phonefine-compare-large",
+      "phonefine-danger-moto",
+      "phonefine-compare-moto",
+      "phonefine-danger-special",
+      "phonefine-compare-special",
+      "phonefine-danger-moped",
+      "phonefine-compare-moped",
+      "phonefine-danger-bike",
+      "phonefine-compare-bike"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-danger-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 18000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 25000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 15000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-danger-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-bike",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingYen",
+            "expected": 12000,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "比較する基礎点数を合算する",
+    "before": "if (p) values.dangerPoints = p.points",
+    "after": "if (p) values.dangerPoints = p.points + Number(values.holdingPoints??0)",
+    "caught": [
+      "phonefine-compare-car",
+      "phonefine-compare-large",
+      "phonefine-compare-moto",
+      "phonefine-compare-special",
+      "phonefine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dangerPoints",
+            "expected": 6,
+            "actual": 9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "保持を一律6点にする",
+    "before": "if (p) values.holdingPoints = p.points",
+    "after": "if (p) values.holdingPoints = 6",
+    "caught": [
+      "phonefine-holding-car",
+      "phonefine-compare-car",
+      "phonefine-holding-large",
+      "phonefine-compare-large",
+      "phonefine-holding-moto",
+      "phonefine-compare-moto",
+      "phonefine-holding-special",
+      "phonefine-compare-special",
+      "phonefine-holding-moped",
+      "phonefine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-holding-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-large",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moto",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-special",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-holding-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "phonefine-compare-moped",
+        "rule": "phonefine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holdingPoints",
+            "expected": 3,
+            "actual": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "phone-fine",
+    "title": "固定画面の注視のみでも車種を要求する",
+    "before": "return ['mobileCar']",
+    "after": "return []",
+    "caught": [
+      "phonefine-fixed",
+      "phonefine-unknown",
+      "phonefine-stale-car"
+    ],
+    "differences": [
+      {
+        "id": "phonefine-fixed",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-unknown",
+        "rule": "phonefine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "phonefine-stale-car",
+        "rule": "phonefine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
     "file": "credits",
     "title": "処分歴や事故があっても単純合算の入力欄を要求する",
     "before": "f.creditScope === 'break' || f.creditScope === 'special'",

@@ -1665,6 +1665,36 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'phonefine': {
+      equal(raw.length, 11)
+      const mobileUse = ['plain', 'injury', 'drink', 'licence', 'minor', 'combined', 'other'][x]
+      const mobileKind = ['holding', 'danger', 'compare', 'fixed', 'other'][y]
+      const mobileCar = ['large', 'car', 'moto', 'special', 'moped', 'bike', 'other'][z]
+      // This model predicts missing inputs and stale answers too. Check the exact
+      // state before accepting any of the four outcomes, including empty values.
+      const d = evaluate(kind, {
+        mobileUse,
+        ...(mobileKind ? { mobileKind } : {}),
+        ...(mobileCar ? { mobileCar } : {}),
+      })
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      equal(d.status, ['calculated', 'review', 'missing', 'invalid'][u])
+      // Zero is an encoding for none only at the Lean pipe. The receipt omits the field.
+      const fields = [
+        'holdingYen',
+        'holdingPoints',
+        'dangerPoints',
+        'holdingMonths',
+        'holdingMax',
+        'dangerMonths',
+        'dangerMax',
+      ]
+      const expected = Object.fromEntries(
+        fields.flatMap((k, i) => (Number(raw[4 + i]) ? [[k, Number(raw[4 + i])]] : [])),
+      )
+      assert.deepEqual({ ...d.values }, expected, line)
+      break
+    }
     case 'pointcarry': {
       equal(raw.length, 6)
       const creditAfter = y < 3 ? 'early' : y < 12 ? 'middle' : 'year'
@@ -4134,6 +4164,7 @@ try {
     assert.equal(counts[id], 13)
   for (const id of ['sigrate', 'gaprate', 'winkrate']) assert.equal(counts[id], 27)
   for (const id of ['stoprate']) assert.equal(counts[id], 34)
+  assert.equal(counts.phonefine, 7 * 6 * 8)
   assert.equal(counts.pointcarry, 37 * 37 * 5 * 6)
   assert.equal(counts.pointnotice, 200)
   assert.equal(counts.pointdoc, 6)
