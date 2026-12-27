@@ -50,7 +50,7 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
   test.setTimeout(batchTimeout + 50_000)
   await page.setViewportSize({ width: 320, height: 780 })
   // On retry, the actual server must deliver all but the four injected faults.
-  // Count every request separately from the fault handlers, including duplicates.
+  // Count every request, including duplicates, and inspect the actual report.
   const delivered: string[] = []
   const files = new Set(examples.map((e) => e.id + '.json'))
   let fetched = 0
@@ -80,27 +80,40 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
   await expect(phase).toHaveText('途中で中止')
   release!()
   await page.unroute('**/data/receipts/*.json')
-  await page.route(
-    /\/data\/receipts\/(income-nta|break-overtime|gift-general|wage-tokyo)\.json$/,
-    async (r) => {
-      const file = r.request().url().split('/').at(-1)!
-      if (file === 'income-nta.json') return r.fulfill({ status: 404 })
-      if (file === 'break-overtime.json') return r.fulfill({ body: '{', contentType: 'application/json' })
-      if (file === 'gift-general.json')
-        return r.fulfill({ path: 'dist/data/receipts/gift-mixed.json', contentType: 'application/json' })
-      const json = JSON.parse(readFileSync('dist/data/receipts/wage-tokyo.json', 'utf8'))
-      json.record.decision.headline = '編集後'
-      await r.fulfill({ json })
-    },
-    { times: 4 },
-  )
-  page.on('request', (request) => {
-    if (request.url().includes('/data/receipts/')) delivered.push(request.url().split('/').at(-1)!)
+  // Keep routing enabled until the last response. Removing the final
+  // handler in the middle of a burst switches the browser's interception
+  // mode while requests are in flight. Count exactly once before dispatch.
+  const faults = new Set(['income-nta.json', 'break-overtime.json', 'gift-general.json', 'wage-tokyo.json'])
+  await page.route('**/data/receipts/*.json', async (r) => {
+    const file = r.request().url().split('/').at(-1)!
+    delivered.push(file)
+    if (!faults.delete(file)) return r.continue()
+    if (file === 'income-nta.json') return r.fulfill({ status: 404 })
+    if (file === 'break-overtime.json') return r.fulfill({ body: '{', contentType: 'application/json' })
+    if (file === 'gift-general.json')
+      return r.fulfill({ path: 'dist/data/receipts/gift-mixed.json', contentType: 'application/json' })
+    const json = JSON.parse(readFileSync('dist/data/receipts/wage-tokyo.json', 'utf8'))
+    json.record.decision.headline = '編集後'
+    await r.fulfill({ json })
   })
   await expect(page.getByRole('button', { name: '結果を保存' })).toHaveCount(0)
   await retry.click()
   await expect(phase).toHaveText('要確認のログがあります', { timeout: batchTimeout })
+  expect([...faults]).toEqual([])
   expect(delivered.sort()).toEqual([...files].sort())
+  const downloaded = page.waitForEvent('download')
+  await page.getByRole('button', { name: '結果を保存' }).click()
+  const report = JSON.parse(readFileSync(await (await downloaded).path(), 'utf8'))
+  expect(report.ok).toBe(false)
+  expect(report.matched).toBe(files.size - 4)
+  expect(report.digest).toBeNull()
+  expect(report.checks.map((row: { id: string }) => row.id + '.json').sort()).toEqual([...files].sort())
+  expect(
+    report.checks
+      .filter((row: { result: string }) => row.result !== 'match')
+      .map((row: { id: string }) => row.id)
+      .sort(),
+  ).toEqual(['break-overtime', 'gift-general', 'income-nta', 'wage-tokyo'])
   await expect(page.locator('.check-squares .failed')).toHaveCount(4)
   await expect(page.locator('.check-squares .passed')).toHaveCount(files.size - 4)
   await expect(page.locator('.audit-line')).toHaveCount(4)
