@@ -321,7 +321,7 @@ test('70件の自然文から145の論点と入力247欄を確認。未確定85�
   for (const r of v) assert.equal(r.matched, r.rows.length)
 })
 
-import { sagaTable, sagaDelivery } from '../scripts/saga-cache.ts'
+import { sagaTable, sagaDelivery, sagaSize } from '../scripts/saga-cache.ts'
 test('佐賀県警のURL・末尾コメント・実在する日時だけを識別し、数値・追記・余白の変更まで除外しない', () => {
   const block = (stamp: string) =>
     '33.33m\n</html>\n<!-- cache datetime:' + stamp + ', cache file name:koutsu/jikoboshi/_6705.html --> '
@@ -357,4 +357,16 @@ test('佐賀県警のURL・末尾コメント・実在する日時だけを識�
     assert.notEqual(digest(s), base)
   assert.equal(digest(src, sagaTable + '?x'), undefined)
   assert.equal(digest(src, sagaTable.replace('police', 'www')), undefined)
+})
+
+test('佐賀県警の配信時刻コメントなしの例外は照合済みの全21576バイトだけ', () => {
+  const hash = 'd85677947ff068baced1eddc5f8f03434c9844bf06f3f11480281801fddb3fd8'
+  assert.equal(sagaSize(21576, hash), true)
+  assert.equal(sagaSize(21576, hash.replace('d', 'a')), false)
+  assert.equal(sagaSize(21575, hash), false)
+  assert.equal(sagaSize(21577, hash), false)
+  assert.equal(sagaSize(speedSource.bytes, speedSource.sha256), true)
+  const altered = Buffer.from(' '.repeat(21576 - 8) + '</html>\n')
+  assert.equal(sagaDelivery(sagaTable, altered), undefined)
+  assert.throws(() => verifiedDistances(altered))
 })

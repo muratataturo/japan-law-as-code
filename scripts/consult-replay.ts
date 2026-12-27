@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { examples } from '../src/examples/index.ts'
-import { walkConsult } from './walk-consult.ts'
-import { browseConsult, verifyFooter } from './consult-browser.ts'
+import { playConsult } from './play-replay.ts'
+import { browseConsult } from './consult-browser.ts'
 import { engineId } from './engine-id.ts'
 
 const compare = process.argv.includes('--compare')
@@ -17,44 +17,12 @@ const selected = ids.length
     })
   : examples
 
-await browseConsult('replay', async ({ page, base, commit, folder, browserName, browser, checkSite }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto(base + '#ask')
-  await verifyFooter(page, commit)
-  const rows = []
-  for (const e of selected) {
-    try {
-      const result = await walkConsult(page, e)
-      rows.push({ id: e.id, rule: e.rule, status: e.status, ...result })
-      await page.getByRole('button', { name: '新しい相談', exact: true }).click()
-      if (rows.length % 25 === 0) console.log(rows.length, '/', selected.length)
-    } catch (error) {
-      console.error(e.id, 'failed after', rows.length, 'completed')
-      throw error
-    }
-  }
-  await checkSite()
-  const path = join(folder, 'results.json')
-  const totals: Record<string, number> = {}
-  for (const row of rows) totals[row.reason] = (totals[row.reason] ?? 0) + 1
-  await writeFile(
-    path,
-    JSON.stringify(
-      {
-        format: 'jp-law-consult-replay/v1',
-        base,
-        commit,
-        engine: engineId,
-        browserName,
-        browser,
-        checkedAt: new Date().toISOString(),
-        totals,
-        rows,
-      },
-      null,
-      2,
-    ) + '\n',
-  )
+await browseConsult('replay', async (run) => {
+  const result = await playConsult(run, selected, true)
+
+  const { rows, totals } = result
+  const path = join(run.folder, 'results.json')
+  await writeFile(path, JSON.stringify(result, null, 2) + '\n')
   console.log(rows.length, totals, path)
   if (compare) {
     // Ignore the date, browser and site commit. Compare every field of each requested trace.

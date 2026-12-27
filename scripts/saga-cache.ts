@@ -1,11 +1,17 @@
 import { createHash } from 'node:crypto'
 
 export const sagaTable = 'https://www.police.pref.saga.jp/koutsu/jikoboshi/_6705.html'
-// This single HTML document ends in a CMS comment after </html>.
-// Keep every byte, including whitespace, the file path and the rest of the
-// comment. Only a calendar timestamp at that exact location is variable.
+// Only this reviewed HTML can be served without the terminal cache comment.
+// No HTML, including whitespace at the end of the page, is stripped.
+const plain = 'd85677947ff068baced1eddc5f8f03434c9844bf06f3f11480281801fddb3fd8'
+const tag = '<!-- cache datetime:YYYY/MM/DD hh:mm:ss, cache file name:koutsu/jikoboshi/_6705.html --> '
+export function sagaSize(bytes: number, sha256: string) {
+  return bytes === 21665 || (bytes === 21576 && sha256 === plain)
+}
 export function sagaDelivery(url: string, bytes: Uint8Array) {
   if (url !== sagaTable) return
+  if (bytes.byteLength === 21576 && createHash('sha256').update(bytes).digest('hex') === plain)
+    return createHash('sha256').update(bytes).update(tag).digest('hex')
   const s = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
   const matches = s.match(/<!-- cache datetime:/g)
   if (matches?.length !== 1) return

@@ -5,6 +5,8 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
   reviewedPermit,
+  reviewedApplication,
+  reviewedCommuting,
   gunmaPermit,
   guideFooters,
   insurerDelivery,
@@ -39,6 +41,7 @@ import links from '../data/guide-links.json' with { type: 'json' }
 const footerPage = (url: string) => guideFooters.has(url) || url === supportPage
 const sickFaq = 'https://www.kyoukaikenpo.or.jp/electronic_application/faq/'
 const target = 'data/guide-links.lock.json'
+let differences = 0
 const online = process.argv.includes('--online')
 const update = process.argv.includes('--update')
 const extend = process.argv.includes('--extend')
@@ -294,7 +297,11 @@ if (online || update || extend) {
         !!previous &&
         l.url === gunmaPermit &&
         reviewedPermit(previous, result[k], withoutTrailingScript(data, l.url))
+      const knownCache = !!previous && reviewedCommuting(previous, result[k])
+      const knownForm = !!previous && reviewedApplication(previous, result[k])
       const restored =
+        knownCache ||
+        knownForm ||
         alternate ||
         onlyNotice ||
         restoredAsset ||
@@ -302,7 +309,19 @@ if (online || update || extend) {
         variant === 'trailing-script' ||
         variant === 'wage-template' ||
         variant === 'break-template'
-      if (alternate)
+      if (knownCache)
+        console.log(
+          l.title + '　配信タグ末尾の指定パラメーター2個だけが異なる確認済みの別版です。',
+          result[k].bytes,
+          result[k].sha256,
+        )
+      else if (knownForm)
+        console.log(
+          l.title + '　非表示フォーム値だけが異なる確認済みの別版です。',
+          result[k].bytes,
+          result[k].sha256,
+        )
+      else if (alternate)
         console.log(l.title + '　本文・リンクを確認済みの別のHTMLです。配信の書式等に差分があります。')
       else if (onlyNotice)
         console.log(l.title + '　転出入届の緊急メンテナンス告知1件を除く全バイトが一致しました。')
@@ -317,7 +336,13 @@ if (online || update || extend) {
         (!raw && (sameBody || restored) && !process.argv.includes('--strict'))
       if (same && previous.url === l.url && previous.title === l.title) result[k] = previous
       if (!update && !extend && !same) {
-        console.error(l.title + '　配信内容の差分を確認してください。')
+        differences++
+        console.error(
+          l.title + '　配信内容の差分を確認してください。',
+          l.url,
+          result[k].bytes,
+          result[k].sha256,
+        )
         process.exitCode = 1
       }
     },
@@ -335,8 +360,8 @@ console.log(
     (update || extend
       ? 'のファイル指紋を記録しました。'
       : online
-        ? process.exitCode
-          ? 'に配信元との差分があります。'
+        ? differences
+          ? 'のうち、' + differences + '件は配信元との差分の確認が必要です。'
           : 'を配信元と照合しました。'
         : 'とファイル指紋の対応を確認しました。'),
 )
