@@ -1,3 +1,4 @@
+import type { TopicTarget } from './topic-navigation.tsx'
 import type { ReactNode } from 'react'
 import { BookOpen, ChevronDown, Scale } from 'lucide-react'
 import { NightHours } from './night-hours.tsx'
@@ -18,6 +19,7 @@ export function TopicNote({
   id,
   open,
   index,
+  target,
   children,
   related,
   question,
@@ -25,6 +27,7 @@ export function TopicNote({
   id: string
   open: Open
   index?: number
+  target?: TopicTarget
   children?: ReactNode
   related?: ReactNode
   question?: string
@@ -32,7 +35,16 @@ export function TopicNote({
   const info = overview(id)
   const Heading = index === undefined ? 'h2' : 'h3'
   return (
-    <div data-overview={id} className="topic-note">
+    <div
+      data-overview={id}
+      className="topic-note"
+      id={target?.id}
+      data-tone={target?.tone}
+      data-destination={target?.selected || undefined}
+      tabIndex={target ? -1 : undefined}
+      role={target ? 'group' : undefined}
+      aria-label={target ? info.name + 'の要点' : undefined}
+    >
       <Heading>
         {index !== undefined && (
           <span aria-hidden className="plan-no">

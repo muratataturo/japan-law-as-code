@@ -46,6 +46,17 @@ for (const { rows: group, range } of batches(compoundExamples, 110)) {
               }
             }),
           )
+          const menu = await page.locator('.ask-way button').evaluateAll((buttons) =>
+            buttons.map((b) => {
+              const to = document.getElementById(b.getAttribute('aria-controls') ?? '')
+              return {
+                id: to?.getAttribute('data-overview'),
+                fits: b.scrollWidth <= b.clientWidth + 1 && b.getBoundingClientRect().height >= 44,
+                unique: !!to && document.querySelectorAll('#' + CSS.escape(to.id)).length === 1,
+              }
+            }),
+          )
+          if (menu.length) expect(menu, q).toEqual(ids.map((id) => ({ id, fits: true, unique: true })))
           expect(ids.sort(), q).toEqual([...expected].sort())
         }
         if (gross !== undefined) {

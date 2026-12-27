@@ -4,6 +4,8 @@
 
 日本法の条文と判定コード、計算過程を読み比べる実験サイトです。[質問から条文を探す](https://muratataturo.github.io/japan-law-as-code/#laws/find)では、近い表現がある条と出典を最大5件表示し、[順位や抜粋を保存・照合](docs/evidence-search.md)できます。
 
+[複合相談の目次](docs/topic-navigation.md)から、税金、仕事、交通の各回答と根拠へ直接移動できます。目次を選んだだけでは回答は確定しません。
+
 [トンネルで視界50mならライトは必要？](docs/lighting.md)　昼間の暗さと夜間の照明を図で比べられます。[給与の税金、確定申告、点灯、泥はねの複合相談](https://muratataturo.github.io/japan-law-as-code/#results/compound/light-full)では、入力欄ごとに読み取った値を確認できます。
 
 [年収5,000万円の税金と、無灯火・泥はね運転の反則金を一度に質問](https://muratataturo.github.io/japan-law-as-code/#results/traffic/salary)できます。金額・点数を別々の表で照合し、一致しない欄は空けます。[32問の検証結果と、出典の行・列を保存して再計算する方法](docs/ask-traffic.md)も公開しています。

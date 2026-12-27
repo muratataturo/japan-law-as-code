@@ -1,3 +1,4 @@
+import { useTopicIndex } from './topic-navigation.tsx'
 import { Fragment, useState } from 'react'
 import { LicenceFineBadge, showLicenceFine } from './lic-fine.tsx'
 import { LightingBadge, showLighting } from './lighting.tsx'
@@ -185,6 +186,7 @@ export function PlanBoard({
   const healthOptions = focus && ids.includes('voluntary') && ids.includes('nhi')
   const insuranceIndex = healthOptions ? ids.findIndex((id) => id === 'voluntary' || id === 'nhi') : -1
   const deadlines = focus ? deadlineIndex(plan) : undefined
+  const nav = useTopicIndex(plan, focus && !hasTaxAgenda(plan) && !deadlines)
   return (
     <div className="ask-body plan-board">
       <div className="plan-kicker">
@@ -215,6 +217,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      {nav.index}
       <LaneNotice plan={plan} choose={choose} />
       <OffenceNotice plan={plan} choose={choose} />
       <VelocityNotice plan={plan} />
@@ -252,7 +255,15 @@ export function PlanBoard({
       {!started && (
         <div className="principle-mode">
           <span>{asOf.replaceAll('-', '.')} 時点の原則</span>
-          <button type="button" className="plain" aria-expanded={focus} onClick={() => setConcise(!concise)}>
+          <button
+            type="button"
+            className="plain"
+            aria-expanded={focus}
+            onClick={() => {
+              nav.reset()
+              setConcise(!concise)
+            }}
+          >
             {focus ? '要点を閉じる' : '要点を開く'} <ChevronRight size={15} />
           </button>
         </div>
@@ -269,8 +280,10 @@ export function PlanBoard({
                   id={rule.id}
                   question={item.session.question || plan.question}
                   index={i}
+                  target={nav.target(i)}
                   open={open}
                 >
+                  {nav.controls(i)}
                   <ReadCandidates item={item} />
                   <button
                     type="button"
@@ -278,7 +291,7 @@ export function PlanBoard({
                     data-topic={rule.id}
                     onClick={() => choose(rule.id)}
                   >
-                    <span>{title}</span>
+                    <span>{title === '条件を確認' ? '回答の候補あり' : title}</span>
                     <strong>
                       条件を確認する
                       <span className="sr-only">（{rule.name}）</span>
