@@ -1,7 +1,7 @@
 import type { Facts } from '../engine.ts'
 import { offenceById, offenceIds } from '../rules/offences.ts'
 import { roadQuestion } from '../router/velocity.ts'
-import { jointCharge, tariffSubject, separateGap } from '../router/offences.ts'
+import { tariffContext, jointCharge, tariffSubject, separateGap } from '../router/offences.ts'
 import { vehicleCandidate, roadCandidate, useCandidate, speedReplies } from './velocity.ts'
 
 const comparison = {
@@ -107,9 +107,9 @@ function scene(id: string, q: string) {
 export function offenceFacts(id: string, text: string): Facts {
   const q = roadQuestion(text)
   const facts: Facts = {}
-  const use = useCandidate(q)
-  if (use && use !== 'plain') return { rateUse: use }
+  const use = useCandidate(tariffContext(q, id))
   if (jointCharge(q)) return { rateUse: 'combined' }
+  if (use && use !== 'plain') return { rateUse: use }
   if (use) facts.rateUse = use
   const subject = tariffSubject(id === 'gaprate' ? (separateGap(q)?.speed ?? q) : q, id)
   const v = vehicleCandidate(subject)

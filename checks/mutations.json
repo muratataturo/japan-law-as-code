@@ -1,5 +1,3031 @@
 [
   {
+    "file": "lic-fine",
+    "title": "事故の場合にも違反名を要求する",
+    "before": "f.licenceCase && f.licenceCase !== 'plain'",
+    "after": "false",
+    "caught": [
+      "licfine-injury",
+      "licfine-drink",
+      "licfine-minor",
+      "licfine-foreign",
+      "licfine-combined",
+      "licfine-other",
+      "licfine-stale"
+    ],
+    "differences": [
+      {
+        "id": "licfine-injury",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-drink",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-minor",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-foreign",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-combined",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-other",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-stale",
+        "rule": "licfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "条件を変えた後の古い車種を無視する",
+    "before": "if (stale) return invalid",
+    "after": "if (false) return invalid",
+    "caught": [
+      "licfine-stale",
+      "licfine-stale-car"
+    ],
+    "differences": [
+      {
+        "id": "licfine-stale",
+        "rule": "licfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-stale-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "違反名不明でも車種を要求する",
+    "before": "f.licenceIssue === 'other') return ['licenceCar']",
+    "after": "false) return ['licenceCar']",
+    "caught": [
+      "licfine-unknown",
+      "licfine-stale-car"
+    ],
+    "differences": [
+      {
+        "id": "licfine-unknown",
+        "rule": "licfine",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "licfine-stale-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "比較から不携帯を除く",
+    "before": "issue === 'forgot' || issue === 'compare'",
+    "after": "issue === 'forgot'",
+    "caught": [
+      "licfine-compare-car",
+      "licfine-compare-large",
+      "licfine-compare-moto",
+      "licfine-compare-special",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "比較から条件違反を除く",
+    "before": "issue === 'condition' || issue === 'compare'",
+    "after": "issue === 'condition'",
+    "caught": [
+      "licfine-compare-car",
+      "licfine-compare-large",
+      "licfine-compare-moto",
+      "licfine-compare-special",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 7000,
+            "actual": null
+          },
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": null
+          },
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 9000,
+            "actual": null
+          },
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": null
+          },
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 6000,
+            "actual": null
+          },
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": null
+          },
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": null
+          },
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": null
+          },
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "比較から無免許を除く",
+    "before": "issue === 'absent' || issue === 'compare'",
+    "after": "issue === 'absent'",
+    "caught": [
+      "licfine-compare-car",
+      "licfine-compare-large",
+      "licfine-compare-moto",
+      "licfine-compare-special",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "不携帯の入力を条件違反と混同する",
+    "before": "issue === 'forgot' ||",
+    "after": "issue === 'condition' ||",
+    "caught": [
+      "licfine-forgot-car",
+      "licfine-condition-car",
+      "licfine-forgot-large",
+      "licfine-condition-large",
+      "licfine-forgot-moto",
+      "licfine-condition-moto",
+      "licfine-forgot-special",
+      "licfine-condition-special",
+      "licfine-forgot-moped",
+      "licfine-condition-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-forgot-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": null,
+            "actual": 3000
+          },
+          {
+            "key": "forgotMax",
+            "expected": null,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": null,
+            "actual": 3000
+          },
+          {
+            "key": "forgotMax",
+            "expected": null,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": null,
+            "actual": 3000
+          },
+          {
+            "key": "forgotMax",
+            "expected": null,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": null,
+            "actual": 3000
+          },
+          {
+            "key": "forgotMax",
+            "expected": null,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": null,
+            "actual": 3000
+          },
+          {
+            "key": "forgotMax",
+            "expected": null,
+            "actual": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "不携帯に無免許運転の点数も加える",
+    "before": "issue === 'absent' ||",
+    "after": "issue === 'forgot' ||",
+    "caught": [
+      "licfine-forgot-car",
+      "licfine-absent-car",
+      "licfine-forgot-large",
+      "licfine-absent-large",
+      "licfine-forgot-moto",
+      "licfine-absent-moto",
+      "licfine-forgot-special",
+      "licfine-absent-special",
+      "licfine-forgot-moped",
+      "licfine-absent-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-forgot-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": null,
+            "actual": 500000
+          },
+          {
+            "key": "absentMonths",
+            "expected": null,
+            "actual": 36
+          },
+          {
+            "key": "absentPoints",
+            "expected": null,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": null,
+            "actual": 500000
+          },
+          {
+            "key": "absentMonths",
+            "expected": null,
+            "actual": 36
+          },
+          {
+            "key": "absentPoints",
+            "expected": null,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": null,
+            "actual": 500000
+          },
+          {
+            "key": "absentMonths",
+            "expected": null,
+            "actual": 36
+          },
+          {
+            "key": "absentPoints",
+            "expected": null,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": null,
+            "actual": 500000
+          },
+          {
+            "key": "absentMonths",
+            "expected": null,
+            "actual": 36
+          },
+          {
+            "key": "absentPoints",
+            "expected": null,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": null,
+            "actual": 500000
+          },
+          {
+            "key": "absentMonths",
+            "expected": null,
+            "actual": 36
+          },
+          {
+            "key": "absentPoints",
+            "expected": null,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": null
+          },
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": null
+          },
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "不携帯の桁が一つ大きい",
+    "before": "values.forgotYen = c.yen",
+    "after": "values.forgotYen = c.yen * 10",
+    "caught": [
+      "licfine-forgot-car",
+      "licfine-compare-car",
+      "licfine-forgot-large",
+      "licfine-compare-large",
+      "licfine-forgot-moto",
+      "licfine-compare-moto",
+      "licfine-forgot-special",
+      "licfine-compare-special",
+      "licfine-forgot-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-forgot-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotYen",
+            "expected": 3000,
+            "actual": 30000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "不携帯の刑を反則金で置き換える",
+    "before": "values.forgotMax = 20000",
+    "after": "values.forgotMax = 3000",
+    "caught": [
+      "licfine-forgot-car",
+      "licfine-compare-car",
+      "licfine-forgot-large",
+      "licfine-compare-large",
+      "licfine-forgot-moto",
+      "licfine-compare-moto",
+      "licfine-forgot-special",
+      "licfine-compare-special",
+      "licfine-forgot-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-forgot-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotMax",
+            "expected": 20000,
+            "actual": 3000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "点数表にない不携帯に数値の0点を作る",
+    "before": "values.forgotMax = 20000",
+    "after": "values.forgotMax = 20000; values.forgotPoints = 0",
+    "caught": [
+      "licfine-forgot-car",
+      "licfine-compare-car",
+      "licfine-forgot-large",
+      "licfine-compare-large",
+      "licfine-forgot-moto",
+      "licfine-compare-moto",
+      "licfine-forgot-special",
+      "licfine-compare-special",
+      "licfine-forgot-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-forgot-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-forgot-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "forgotPoints",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "条件違反を普通車一律で扱う",
+    "before": "values.conditionYen = c.yen",
+    "after": "values.conditionYen = 7000",
+    "caught": [
+      "licfine-condition-large",
+      "licfine-compare-large",
+      "licfine-condition-moto",
+      "licfine-compare-moto",
+      "licfine-condition-special",
+      "licfine-compare-special",
+      "licfine-condition-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-condition-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 9000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 9000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 6000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 6000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 7000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 7000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "条件違反を無免許の点数にしてしまう",
+    "before": "values.conditionPoints = p.points",
+    "after": "values.conditionPoints = 25",
+    "caught": [
+      "licfine-condition-car",
+      "licfine-compare-car",
+      "licfine-condition-large",
+      "licfine-compare-large",
+      "licfine-condition-moto",
+      "licfine-compare-moto",
+      "licfine-condition-special",
+      "licfine-compare-special",
+      "licfine-condition-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-condition-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionPoints",
+            "expected": 2,
+            "actual": 25
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "条件違反の拘禁刑の単位を間違える",
+    "before": "values.conditionMonths = 3",
+    "after": "values.conditionMonths = 36",
+    "caught": [
+      "licfine-condition-car",
+      "licfine-compare-car",
+      "licfine-condition-large",
+      "licfine-compare-large",
+      "licfine-condition-moto",
+      "licfine-compare-moto",
+      "licfine-condition-special",
+      "licfine-compare-special",
+      "licfine-condition-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-condition-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMonths",
+            "expected": 3,
+            "actual": 36
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "条件違反の罰金上限を倍にする",
+    "before": "values.conditionMax = 50000",
+    "after": "values.conditionMax = 100000",
+    "caught": [
+      "licfine-condition-car",
+      "licfine-compare-car",
+      "licfine-condition-large",
+      "licfine-compare-large",
+      "licfine-condition-moto",
+      "licfine-compare-moto",
+      "licfine-condition-special",
+      "licfine-compare-special",
+      "licfine-condition-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-condition-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionMax",
+            "expected": 50000,
+            "actual": 100000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "無免許を免許条件違反と混同する",
+    "before": "values.absentPoints = p.points",
+    "after": "values.absentPoints = 2",
+    "caught": [
+      "licfine-absent-car",
+      "licfine-compare-car",
+      "licfine-absent-large",
+      "licfine-compare-large",
+      "licfine-absent-moto",
+      "licfine-compare-moto",
+      "licfine-absent-special",
+      "licfine-compare-special",
+      "licfine-absent-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-absent-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentPoints",
+            "expected": 25,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "無免許の刑を1桁落とす",
+    "before": "values.absentMax = 500000",
+    "after": "values.absentMax = 50000",
+    "caught": [
+      "licfine-absent-car",
+      "licfine-compare-car",
+      "licfine-absent-large",
+      "licfine-compare-large",
+      "licfine-absent-moto",
+      "licfine-compare-moto",
+      "licfine-absent-special",
+      "licfine-compare-special",
+      "licfine-absent-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-absent-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMax",
+            "expected": 500000,
+            "actual": 50000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "無免許の刑を年のまま月数とする",
+    "before": "values.absentMonths = 36",
+    "after": "values.absentMonths = 3",
+    "caught": [
+      "licfine-absent-car",
+      "licfine-compare-car",
+      "licfine-absent-large",
+      "licfine-compare-large",
+      "licfine-absent-moto",
+      "licfine-compare-moto",
+      "licfine-absent-special",
+      "licfine-compare-special",
+      "licfine-absent-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-absent-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentMonths",
+            "expected": 36,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "無免許の反則金を0円と記録する",
+    "before": "values.absentMonths = 36",
+    "after": "values.absentMonths = 36; values.absentYen = 0",
+    "caught": [
+      "licfine-absent-car",
+      "licfine-compare-car",
+      "licfine-absent-large",
+      "licfine-compare-large",
+      "licfine-absent-moto",
+      "licfine-compare-moto",
+      "licfine-absent-special",
+      "licfine-compare-special",
+      "licfine-absent-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-absent-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-large",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-absent-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "absentYen",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lic-fine",
+    "title": "全車種で大型車欄を転記する",
+    "before": "'免許条件違反', v)",
+    "after": "'免許条件違反', 'large')",
+    "caught": [
+      "licfine-condition-car",
+      "licfine-compare-car",
+      "licfine-condition-moto",
+      "licfine-compare-moto",
+      "licfine-condition-special",
+      "licfine-compare-special",
+      "licfine-condition-moped",
+      "licfine-compare-moped"
+    ],
+    "differences": [
+      {
+        "id": "licfine-condition-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 7000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-car",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 7000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 6000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moto",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 6000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-special",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-condition-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "licfine-compare-moped",
+        "rule": "licfine",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "conditionYen",
+            "expected": 5000,
+            "actual": 9000
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "phone-fine",
     "title": "事故などのときにも違反名を要求する",
     "before": "f.mobileUse && f.mobileUse !== 'plain'",

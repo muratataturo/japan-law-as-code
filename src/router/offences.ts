@@ -1,3 +1,4 @@
+import { licenceLabel, licenceFineRequest } from './lic-fine.ts'
 import { phoneLabel, phoneRequest } from './phone-fine.ts'
 import { offenceIds } from '../rules/offences.ts'
 import { roadQuestion, velocityRequest, independentGap } from './velocity.ts'
@@ -103,13 +104,14 @@ const mentionsVehicle =
   /(?:普通|軽|大型|準?中型)?(?:自動二輪|乗用車|貨物車|トラック|自動車)|(?:普通|軽|大型|準?中型)車|(?:普通|原動機付(?:き)?)?自転車|(?:一般|特定小型|新基準|50cc)?原付|二輪|バイク|オートバイ|(?:電動)?キックボード|ミニカー|小型特殊/
 const taggedSpeeder = /速度(?:超過|違反)|スピード違反|(?:キロ|km)(?:オーバー|超過)|制限速度/
 function named(id: string, s: string) {
+  if (id === 'licfine') return !!licenceLabel(s)
   if (id === 'phonefine') return phoneLabel(s)
   return id === 'speedfine' ? taggedSpeeder.test(s) : labels[id]?.test(s)
 }
 // Different vehicles, or different roads, may belong to different
 // questions. Use a local hint only when its association is unambiguous.
 export function tariffSubject(q: string, id: string) {
-  if (!phoneLabel(q) && !Object.values(labels).some((re) => re.test(q))) return q
+  if (!licenceLabel(q) && !phoneLabel(q) && !Object.values(labels).some((re) => re.test(q))) return q
   const nextVehicle = new RegExp('と(?=' + mentionsVehicle.source + ')')
   const sentences = q.split(queryParts).filter(Boolean)
   const parts = sentences
@@ -130,11 +132,34 @@ export function tariffSubject(q: string, id: string) {
     others.some(
       (p) =>
         mentionsVehicle.test(p) &&
-        (phoneLabel(p) || taggedSpeeder.test(p) || Object.values(labels).some((re) => re.test(p))),
+        (licenceLabel(p) ||
+          phoneLabel(p) ||
+          taggedSpeeder.test(p) ||
+          Object.values(labels).some((re) => re.test(p))),
     )
   )
     return matching.join('。')
   return q
+}
+// Keep an explicit question about the licence offence separate from the
+// same words used as a circumstance of a different driver or offence.
+export function tariffContext(q: string, id: string) {
+  if (!licenceFineRequest(q)) return q
+  const split = q
+    .split(
+      /[。?!;、,]|別件|それと|それから|と(?=普通車|大型車|軽自動車|一般原付|二輪車|自転車|(?:車|原付)の|無免許運転|免許条件違反|免許証不携帯|信号無視|速度超過|ながらスマホ)/,
+    )
+    .filter(Boolean)
+  const own = split.filter((p) => named(id, p))
+  if (!own.length) return q
+  const different = split.filter(
+    (p) =>
+      !named(id, p) &&
+      (id === 'licfine'
+        ? phoneLabel(p) || taggedSpeeder.test(p) || Object.values(labels).some((re) => re.test(p))
+        : licenceLabel(p)),
+  )
+  return different.length && !own.some((p) => id !== 'licfine' && licenceLabel(p)) ? own.join('。') : q
 }
 export function jointCharge(q: string) {
   if (
@@ -143,7 +168,10 @@ export function jointCharge(q: string) {
   )
     return false
   const found = offenceRequests(q)
-  return found.size + Number(!!velocityRequest(q)) + Number(!!phoneRequest(q)) > 1
+  return (
+    found.size + Number(!!velocityRequest(q)) + Number(!!phoneRequest(q)) + Number(!!licenceFineRequest(q)) >
+    1
+  )
 }
 export function offenceContext(text: string, found: Map<string, string>) {
   const remove = new Set<string>()

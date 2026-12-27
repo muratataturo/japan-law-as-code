@@ -25,6 +25,7 @@ const individual =
   /有効な免許|運転(?:して|でき|する|可能)|車に乗|乗って|条件|義務|携帯|免除|必要(?:ですか|があり|か|なの)|申請でき|申請は可能|要件/
 const different =
   /保険証|旅券|パスポート|在留カード|クレジットカード|会員証|学生証|社員証|資格証|診断書|登記|賃貸|車検証|住民票|契約|更新通知|(?:免許証|免許)を(?:本人確認|身分証)/
+const substitute = /(?:写真|画像|アプリ|画面|コピー).{0,14}代用/
 const penalty = /違反点数|点数|何点|いくら|罰則|罰金|刑罰|反則金|前科|反則切符|青切符|刑事罰/
 // A driver's licence may merely be an ID for an unrelated application.
 // Reject the unrelated predicate, not a separately requested licence procedure.
@@ -60,6 +61,7 @@ export function drivingCredential(q: string) {
     return false
   if (
     penalty.test(q) &&
+    !substitute.test(q) &&
     !/(?:手数料|費用|料金|価格|必要な金額|義務|対象|運転できる|条件)|(?:提示|携帯|変更届出|変更届)し?なければ/.test(
       q,
     )
@@ -206,7 +208,10 @@ export function licenceRequests(text: string) {
     )
       add('licaddress', change)
   }
-  if (!proof && (!penalty.test(q) || (individual.test(q) && /義務|必要|携帯し|提示し/.test(q)))) {
+  if (
+    !proof &&
+    (!penalty.test(q) || (individual.test(q) && /義務|必要|携帯し|提示し/.test(q)) || substitute.test(q))
+  ) {
     if (official.test(q) || /免許証の提示義務|免許証の提示を(?:拒|断)/.test(q)) add('licshow', present)
     if (
       !licencePin.test(q) &&

@@ -6616,6 +6616,120 @@ theorem mobile_not_added (u k v : Nat) :
   simp [mobilePenalty,mobileHeld,mobileRisk,mobile_scope]
   omega
 
+-- 国内の普通の1件。区分は 0 不携帯 / 1 条件 / 2 無免許 / 3 比較 / 4 不明 / 5 未入力。
+-- 車種は大型・普通・二輪・小特・一般原付・対象外・未入力。金額と点数には欠値を用いる。
+def licenceState (u k v : Nat) : Nat :=
+  if u ≠ 0 then (if k = 5 ∧ v = 6 then 1 else 3)
+  else if k = 5 then 2
+  else if 4 ≤ k then (if v = 6 then 1 else 3)
+  else if v = 6 then 2
+  else if 5 ≤ v then 1
+  else 0
+
+def licenceRate (v : Nat) : Nat :=
+  if v = 0 then 9000 else if v = 1 then 7000 else if v = 2 then 6000 else 5000
+
+def licenceSelected (u k v b : Nat) : Prop :=
+  licenceState u k v = 0 ∧ b < 3 ∧ (k = 3 ∨ k = b)
+
+instance (u k v b : Nat) : Decidable (licenceSelected u k v b) := by unfold licenceSelected; infer_instance
+
+def licenceYen (u k v b : Nat) : Option Nat :=
+  if licenceSelected u k v b then
+    if b = 0 then some 3000 else if b = 1 then some (licenceRate v) else none
+  else none
+
+def licencePoints (u k v b : Nat) : Option Nat :=
+  if licenceSelected u k v b then
+    if b = 1 then some 2 else if b = 2 then some 25 else none
+  else none
+
+def licenceMax (u k v b : Nat) : Option Nat :=
+  if licenceSelected u k v b then
+    some (if b = 0 then 20000 else if b = 1 then 50000 else 500000)
+  else none
+
+def licenceMonths (u k v b : Nat) : Option Nat :=
+  if licenceSelected u k v b then
+    if b = 1 then some 3 else if b = 2 then some 36 else none
+  else none
+
+theorem licence_scope (u k v : Nat) :
+    licenceState u k v = 0 ↔ u = 0 ∧ k < 4 ∧ v < 5 := by
+  unfold licenceState
+  repeat' split
+  all_goals omega
+
+theorem licence_hidden (u k v : Nat) (h : u ≠ 0) :
+    licenceState u k v = 3 ↔ k ≠ 5 ∨ v ≠ 6 := by
+  unfold licenceState
+  repeat' split
+  all_goals omega
+
+theorem licence_unknown (v : Nat) : licenceState 0 4 v = 1 ↔ v = 6 := by
+  simp [licenceState]
+
+theorem licence_omitted (k : Nat) (h : k < 4) : licenceState 0 k 6 = 2 := by
+  unfold licenceState
+  repeat' split
+  all_goals omega
+
+theorem licence_withhold (u k v b : Nat) (h : licenceState u k v ≠ 0) :
+    licenceYen u k v b = none ∧ licencePoints u k v b = none ∧
+    licenceMax u k v b = none ∧ licenceMonths u k v b = none := by
+  simp [licenceYen,licencePoints,licenceMax,licenceMonths,licenceSelected,h]
+
+theorem licence_no_points (u k v : Nat) :
+    licencePoints u k v 0 = none ∧ licenceMonths u k v 0 = none := by
+  simp [licencePoints,licenceMonths]
+
+theorem licence_no_fee (u k v : Nat) : licenceYen u k v 2 = none := by
+  simp [licenceYen]
+
+theorem licence_forgot (v : Nat) (h : v < 5) :
+    licenceYen 0 0 v 0 = some 3000 ∧ licenceMax 0 0 v 0 = some 20000 := by
+  simp [licenceYen,licenceMax,licenceSelected,licence_scope,h]
+
+theorem licence_absent (v : Nat) (h : v < 5) :
+    licencePoints 0 2 v 2 = some 25 ∧ licenceMax 0 2 v 2 = some 500000 ∧
+    licenceMonths 0 2 v 2 = some 36 := by
+  simp [licencePoints,licenceMax,licenceMonths,licenceSelected,licence_scope,h]
+
+theorem licence_condition (v : Nat) (h : v < 5) :
+    licencePoints 0 1 v 1 = some 2 ∧ licenceMax 0 1 v 1 = some 50000 ∧
+    licenceMonths 0 1 v 1 = some 3 := by
+  simp [licencePoints,licenceMax,licenceMonths,licenceSelected,licence_scope,h]
+
+theorem licence_limits (v : Nat) : 5000 ≤ licenceRate v ∧ licenceRate v ≤ 9000 := by
+  unfold licenceRate
+  repeat' split
+  all_goals omega
+
+theorem licence_vehicles (a b : Nat) (h : a ≤ b) : licenceRate b ≤ licenceRate a := by
+  unfold licenceRate
+  repeat' split
+  all_goals omega
+
+theorem licence_car_fee : licenceYen 0 1 1 1 = some 7000 := by decide
+
+theorem licence_fees_differ (v : Nat) (h : v < 5) :
+    licenceYen 0 3 v 0 ≠ licenceYen 0 3 v 1 := by
+  simp [licenceYen,licenceSelected,licence_scope,h]
+  have b := licence_limits v
+  omega
+
+theorem licence_compare (v b : Nat) (h : v < 5) (hb : b < 3) :
+    licenceYen 0 3 v b = licenceYen 0 b v b ∧ licencePoints 0 3 v b = licencePoints 0 b v b ∧
+    licenceMax 0 3 v b = licenceMax 0 b v b ∧ licenceMonths 0 3 v b = licenceMonths 0 b v b := by
+  have hk : b < 4 := by omega
+  simp [licenceYen,licencePoints,licenceMax,licenceMonths,licenceSelected,licence_scope,h,hb,hk]
+
+theorem licence_three (u k v : Nat) :
+    (licenceMax u k v 0 ≠ none ∧ licenceMax u k v 1 ≠ none ∧ licenceMax u k v 2 ≠ none) ↔
+    (u = 0 ∧ k = 3 ∧ v < 5) := by
+  simp [licenceMax,licenceSelected,licence_scope]
+  omega
+
 -- 免許が有効な通常の2件。b,aは前回直前・直後の確認済み無違反期間（経過した月数）。
 -- 日付から月数への変換、停止・失効・講習などは含まない。0:加算 1:1年 2:軽微な違反。
 def creditKind (b a p : Nat) : Nat :=

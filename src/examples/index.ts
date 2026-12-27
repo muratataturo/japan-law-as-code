@@ -29,6 +29,7 @@ import { averageExamples } from './average.ts'
 import { lectureExamples } from './lecture.ts'
 import { offenceExamples } from './offences.ts'
 import { phoneFineExamples } from './phone-fine.ts'
+import { licFineExamples } from './lic-fine.ts'
 import { creditsExamples } from './credits.ts'
 import { velocityExamples } from './velocity.ts'
 import { spacingExamples } from './spacing.ts'
@@ -92,6 +93,7 @@ export const examples = [
   ...offenceExamples,
   ...creditsExamples,
   ...phoneFineExamples,
+  ...licFineExamples,
   ...velocityExamples,
   ...spacingExamples,
   ...passingExamples,

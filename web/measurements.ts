@@ -899,6 +899,17 @@ const amounts: Record<string, Row> = {
     noticeFrom: ['通知対象の下限', '点'],
     noticeTo: ['通知対象の上限', '点'],
   },
+  licfine: {
+    forgotYen: ['不携帯の反則金', '円'],
+    forgotMax: ['不携帯の罰金の上限', '円'],
+    conditionYen: ['免許条件違反の反則金', '円'],
+    conditionPoints: ['免許条件違反の基礎点数', '点'],
+    conditionMax: ['免許条件違反の罰金の上限', '円'],
+    conditionMonths: ['免許条件違反の拘禁刑の上限', 'か月'],
+    absentPoints: ['無免許運転の基礎点数', '点'],
+    absentMax: ['無免許運転の罰金の上限', '円'],
+    absentMonths: ['無免許運転の拘禁刑の上限', 'か月'],
+  },
   phonefine: {
     holdingYen: ['保持の反則金', '円'],
     holdingPoints: ['保持の基礎点数', '点'],

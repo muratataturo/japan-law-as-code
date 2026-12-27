@@ -52,6 +52,7 @@ import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
 import { creditIds, creditRequests, creditContext } from '../../router/credits.ts'
 import { offenceIds, offenceRequests, offenceContext } from '../../router/offences.ts'
+import { licenceFineRequest } from '../../router/lic-fine.ts'
 import { phoneRequest } from '../../router/phone-fine.ts'
 import { velocityRequest, speedContext } from '../../router/velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from '../../router/spacing.ts'
@@ -425,6 +426,11 @@ export function topicsFor(question: string): Intake {
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }
+  const licenceFine = licenceFineRequest(s)
+  if (licenceFine) {
+    topics.set('licfine', licenceFine.word)
+    if (!licenceFine.carry && topics.delete('liccarry')) withheld.push('liccarry')
+  } else if (topics.delete('licfine')) withheld.push('licfine')
   const phone = phoneRequest(s)
   if (phone) topics.set('phonefine', phone.word)
   else if (topics.delete('phonefine')) withheld.push('phonefine')

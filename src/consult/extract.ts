@@ -2,6 +2,7 @@ import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { creditFacts } from './credits.ts'
 import { creditIds } from '../router/credits.ts'
+import { licenceFineFacts } from './lic-fine.ts'
 import { phoneFacts } from './phone-fine.ts'
 import { offenceFacts } from './offences.ts'
 import { offenceIds } from '../router/offences.ts'
@@ -293,6 +294,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (insolvency) return insolvency
   if (creditIds.has(rule.id)) return creditFacts(rule.id, question === rule.name ? '' : question)
   if (offenceIds.has(rule.id)) return offenceFacts(rule.id, question === rule.name ? '' : question)
+  if (rule.id === 'licfine') return licenceFineFacts(question === rule.name ? '' : question)
   if (rule.id === 'phonefine') return phoneFacts(question === rule.name ? '' : question)
   if (rule.id === 'speedfine') return speedFacts(question === rule.name ? '' : question)
   const distances = spacingFacts(rule.id, question === rule.name ? '' : question)

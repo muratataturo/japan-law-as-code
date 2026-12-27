@@ -1695,6 +1695,28 @@ function compare(line: string) {
       assert.deepEqual({ ...d.values }, expected, line)
       break
     }
+    case 'licfine': {
+      equal(raw.length, 16)
+      const licenceCase = ['plain', 'injury', 'drink', 'combined', 'minor', 'foreign', 'other'][x]
+      const licenceIssue = ['forgot', 'condition', 'absent', 'compare', 'other'][y]
+      const licenceCar = ['large', 'car', 'moto', 'special', 'moped', 'other'][z]
+      const d = evaluate(kind, {
+        licenceCase,
+        ...(licenceIssue ? { licenceIssue } : {}),
+        ...(licenceCar ? { licenceCar } : {}),
+      })
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      equal(d.status, ['calculated', 'review', 'missing', 'invalid'][u])
+      // The Lean stream uses 0 only as a sentinel for an absent amount, term or point entry.
+      const fields = ['forgot', 'condition', 'absent'].flatMap((label) =>
+        ['Yen', 'Points', 'Max', 'Months'].map((key) => label + key),
+      )
+      const expected = Object.fromEntries(
+        fields.flatMap((k, i) => (Number(raw[4 + i]) ? [[k, Number(raw[4 + i])]] : [])),
+      )
+      assert.deepEqual({ ...d.values }, expected, line)
+      break
+    }
     case 'pointcarry': {
       equal(raw.length, 6)
       const creditAfter = y < 3 ? 'early' : y < 12 ? 'middle' : 'year'
@@ -4165,6 +4187,7 @@ try {
   for (const id of ['sigrate', 'gaprate', 'winkrate']) assert.equal(counts[id], 27)
   for (const id of ['stoprate']) assert.equal(counts[id], 34)
   assert.equal(counts.phonefine, 7 * 6 * 8)
+  assert.equal(counts.licfine, 7 * 6 * 7)
   assert.equal(counts.pointcarry, 37 * 37 * 5 * 6)
   assert.equal(counts.pointnotice, 200)
   assert.equal(counts.pointdoc, 6)
