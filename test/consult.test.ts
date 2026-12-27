@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fieldError, type Facts } from '../src/engine.ts'
 import { rules, getRule, decide } from '../src/registry.ts'
+import { unreachableInputs } from './inactive-cases.ts'
 import { examples } from '../src/examples/index.ts'
 import { answer, ask, progress, proposals, start } from '../src/consult/dialog.ts'
 import { formatValue, japanDay, optionsFor } from '../src/consult/options.ts'
@@ -107,7 +108,31 @@ test('入力例から回答する全経路で、元の判定と一致するか�
     if (expected.status === 'invalid') {
       assert.equal(progress(base).stage, 'question', e.id)
       assert.ok(expected.fieldsToCheck?.includes(progress(base).key), e.id)
-      // Invalid examples must also be reachable from an empty Ask session.
+      const stale = unreachableInputs.get(e.id)
+      if (stale) {
+        let walk = start(r)
+        const asked: string[] = []
+        for (let n = 0; n <= Object.keys(r.fields).length; n++) {
+          const step = progress(walk)
+          if (step.stage !== 'question') break
+          assert.ok(!asked.includes(step.key) && !stale.hidden.includes(step.key), e.id + ' ' + step.key)
+          asked.push(step.key)
+          assert.ok(Object.hasOwn(e.facts, step.key), e.id)
+          walk = answer(walk, step.key, e.facts[step.key])
+        }
+        assert.deepEqual(
+          Object.keys(e.facts).filter((k) => !asked.includes(k)),
+          stale.hidden,
+          e.id,
+        )
+        assert.deepEqual(walk.facts, Object.fromEntries(asked.map((k) => [k, e.facts[k]])), e.id)
+        const live = progress(walk)
+        assert.equal(live.stage, 'ready', e.id)
+        assert.equal(live.decision.status, stale.status, e.id)
+        assert.deepEqual(live.decision.values, stale.values, e.id)
+        continue
+      }
+      // For other invalid records the error must be reachable in a fresh session.
       // A malformed field skipped by an early review belongs in an engine test.
       let walk = start(r)
       for (let turn = 0; ; turn++) {
