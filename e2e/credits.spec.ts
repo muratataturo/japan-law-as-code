@@ -13,6 +13,8 @@ test('期間を変えると前回分だけが変わる。試算から判定ロ�
   await p.locator('summary').focus()
   await page.keyboard.press('Enter')
   await expect(p.locator('.pc-demo')).toContainText('前回の2点は加えません')
+  const choice = p.getByRole('button', { name: '2年未満', exact: true })
+  await expect(choice).toHaveCSS('transition-property', /^(?:none|border-color, box-shadow)$/)
   await p.getByRole('button', { name: '2年未満', exact: true }).click()
   await expect(p.locator('.pc-demo')).toContainText('＝ 5点')
   await p.getByRole('button', { name: '1年以上', exact: true }).click()
