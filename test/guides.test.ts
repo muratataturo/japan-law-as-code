@@ -200,7 +200,7 @@ const examples: Record<string, string> = {
   'resident-enquiry': '区民税のことはどこに相談できますか',
   'income-enquiry': '所得税の相談窓口の連絡先が知りたいです',
   'leave-buy': '退職時、残った年休の買い取りは会社の義務ですか',
-  'renewal-notice': '雇止めの予告は何日前？',
+  'renewal-notice': '雇止めの予告を受けた',
   'break-freedom': '職場の休憩時間に私用の電話をかけてもいいですか',
   'trial-grounds': '試用期間中に本採用を拒否されたら？',
   'economic-dismissal': '経営悪化を理由に解雇と言われた。辞めなければならない？',
@@ -674,6 +674,12 @@ async function read(v: VolumeEntry) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), v.sha256)
   return parseVolume(bytes.toString('utf8'))
 }
+test('雇止めの予告を聞いた人への案内と、必要な日数の判定を分ける', () => {
+  const q = '雇止めの予告は何日前？'
+  assert.deepEqual(guidesFor(q), [])
+  assert.deepEqual(observe(q).selected, ['termnotice'])
+})
+
 test('手続の案内を再現する。窓口や書類だけなら個別計算を始めず、遅れた申請には開始月・期限の確認を添える', async () => {
   assert.equal(new Set(guides.map((g) => g.id)).size, guides.length)
   assert.deepEqual(

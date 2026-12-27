@@ -47,6 +47,25 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
           assert.deepEqual(partial.values, { group: 'lossOld' }, label)
           continue
         }
+        // Under articles 2 and 3 of the notice on fixed-term contracts, both
+        // numeric criteria can fail, or continuous service alone can qualify.
+        if (
+          mode === 'missing' &&
+          ((key === 'termPrior' &&
+            ['termnotice-one-year', 'termnotice-two', 'termletter-short'].includes(e.id)) ||
+            (key === 'termCount' &&
+              ['termnotice-over', 'termnotice-first', 'termletter-plan'].includes(e.id)))
+        ) {
+          const excluded = key === 'termPrior'
+          assert.equal(full.status, excluded ? 'unmet' : 'met', label)
+          assert.equal(
+            full.values[e.rule === 'termnotice' ? 'noticeRequired' : 'letterScope'],
+            excluded ? 0 : 1,
+            label,
+          )
+          assert.deepEqual(partial, full, label)
+          continue
+        }
         // Only an established exclusion can make another otherwise-required field irrelevant.
         if (
           mode === 'missing' &&
