@@ -6730,6 +6730,150 @@ theorem licence_three (u k v : Nat) :
   simp [licenceMax,licenceSelected,licence_scope]
   omega
 
+-- 雇止め。結論 0 ＝該当しない、1 ＝該当、2 ＝評価を保留。
+-- p 事前の不更新明示（無・有・不明）、c 更新回数（3は3回以上、4は不明）、
+-- y 継続勤務（1年未満・同じ・超える・不明）。同じ範囲を告示第3条でも使う。
+def termGate (p c y : Nat) : Nat :=
+  if p = 1 then 0
+  else if c < 3 ∧ y ≤ 1 then 0
+  else if p = 0 ∧ (c = 3 ∨ y = 2) then 1 else 2
+
+def termCheck (p c y d : Nat) : Nat :=
+  if termGate p c y = 1 then (if 30 ≤ d then 1 else 0) else termGate p c y
+
+def termShort (p c y d : Nat) : Option Nat :=
+  if termGate p c y = 1 then some (30 - d) else none
+
+def termPart (p c y t : Nat) : Option Nat :=
+  if termGate p c y = 1 then some (if t = 0 then 1 else 2) else none
+
+-- 新設、短縮、維持等、当初から、変更内容不明。
+def termCap (k : Nat) : Nat :=
+  if k < 2 then 1 else if k < 4 then 0 else 2
+
+def termExtend (a c y : Nat) : Nat :=
+  if a = 1 then 0 else if a = 2 then 2
+  else if c = 0 ∨ y ≤ 1 then 0
+  else if c = 4 ∨ y = 3 then 2 else 1
+
+-- a 申込みの時期、g 第19条1号・2号・両方・いずれでもない・未評価、
+-- r 拒絶について条文の要件を満たす・該当しない・未評価。個別の法的評価は外部入力。
+def termDeemed (a g r : Nat) : Nat :=
+  if 2 ≤ a then 2 else if g = 3 then 0 else if g = 4 ∨ r = 2 then 2
+  else if r = 1 then 0 else 1
+
+theorem term_scope (p c y : Nat) :
+    termGate p c y = 1 ↔ p = 0 ∧ (c = 3 ∨ y = 2) := by
+  unfold termGate
+  repeat' split
+  all_goals omega
+
+theorem term_excluded (p c y : Nat) :
+    termGate p c y = 0 ↔ p = 1 ∨ (c < 3 ∧ y ≤ 1) := by
+  unfold termGate
+  repeat' split
+  all_goals omega
+
+theorem term_boundary (c : Nat) (h : c < 3) :
+    termGate 0 c 1 = 0 ∧ termGate 0 c 2 = 1 := by
+  simp [term_excluded,term_scope,h]
+
+theorem term_unsure (c y : Nat) (h : c = 3 ∨ y = 2) :
+    termGate 2 c y = 2 := by
+  unfold termGate
+  repeat' split
+  all_goals omega
+
+theorem term_thirty (p c y d : Nat) :
+    termCheck p c y d = 1 ↔ termGate p c y = 1 ∧ 30 ≤ d := by
+  unfold termCheck
+  repeat' split
+  all_goals omega
+
+theorem term_difference (p c y d : Nat) :
+    termShort p c y d = some 0 ↔ termCheck p c y d = 1 := by
+  rw [term_thirty]
+  by_cases hx : termGate p c y = 1 <;> simp [termShort,hx] <;> omega
+
+theorem term_balance (p c y d : Nat) (h : termGate p c y = 1) (hd : d ≤ 30) :
+    d + (termShort p c y d).getD 0 = 30 := by
+  simp [termShort,h]
+  omega
+
+theorem term_gap_mono (p c y a b : Nat) (h : a ≤ b) :
+    (termShort p c y b).getD 0 ≤ (termShort p c y a).getD 0 := by
+  unfold termShort
+  split <;> simp <;> omega
+
+theorem term_part_scope (p c y t : Nat) :
+    termPart p c y t ≠ none ↔ termGate p c y = 1 := by
+  simp [termPart]
+
+theorem term_before (p c y : Nat) (h : termGate p c y = 1) :
+    termPart p c y 0 = some 1 ∧ termPart p c y 1 = some 2 := by
+  simp [termPart,h]
+
+theorem term_cap_reason (k : Nat) :
+    termCap k = 1 ↔ k = 0 ∨ k = 1 := by
+  unfold termCap
+  repeat' split
+  all_goals omega
+
+theorem term_cap_same (k : Nat) :
+    termCap k = 0 ↔ k = 2 ∨ k = 3 := by
+  unfold termCap
+  repeat' split
+  all_goals omega
+
+theorem term_cap_unknown (k : Nat) (h : 4 ≤ k) : termCap k = 2 := by
+  unfold termCap
+  repeat' split
+  all_goals omega
+
+theorem term_long_scope (a c y : Nat) (ha : a ≤ 2) (hc : c ≤ 4) (hy : y ≤ 3) :
+    termExtend a c y = 1 ↔ a = 0 ∧ 1 ≤ c ∧ c ≤ 3 ∧ y = 2 := by
+  unfold termExtend
+  repeat' split
+  all_goals omega
+
+theorem term_long_initial (y : Nat) : termExtend 0 0 y = 0 := by
+  simp [termExtend]
+
+theorem term_long_year (c : Nat) : termExtend 0 c 1 = 0 := by
+  simp [termExtend]
+
+theorem term_long_other (c y : Nat) (hc : c ≤ 4) (hy : y ≤ 3) :
+    termExtend 0 c y = 1 → termGate 0 c y = 1 := by
+  rw [term_long_scope 0 c y (by decide) hc hy,term_scope]
+  omega
+
+theorem term_deemed_scope (a g r : Nat) (hg : g ≤ 4) (hr : r ≤ 2) :
+    termDeemed a g r = 1 ↔ a < 2 ∧ g < 3 ∧ r = 0 := by
+  unfold termDeemed
+  repeat' split
+  all_goals omega
+
+theorem term_offer (a g r : Nat) (h : 2 ≤ a) : termDeemed a g r = 2 := by
+  simp [termDeemed,h]
+
+theorem term_two_routes (g r : Nat) : termDeemed 0 g r = termDeemed 1 g r := by
+  simp [termDeemed]
+
+theorem term_expectation (a r : Nat) :
+    termDeemed a 0 r = termDeemed a 1 r ∧ termDeemed a 1 r = termDeemed a 2 r := by
+  simp [termDeemed]
+
+theorem term_refusal (a g : Nat) : termDeemed a g 2 ≠ 1 := by
+  unfold termDeemed
+  repeat' split
+  all_goals omega
+
+theorem term_neither (a r : Nat) (h : a < 2) : termDeemed a 3 r = 0 := by
+  simp [termDeemed,Nat.not_le.mpr h]
+
+theorem term_unsolved (a r : Nat) : termDeemed a 4 r = 2 := by
+  simp [termDeemed]
+
 -- 免許が有効な通常の2件。b,aは前回直前・直後の確認済み無違反期間（経過した月数）。
 -- 日付から月数への変換、停止・失効・講習などは含まない。0:加算 1:1年 2:軽微な違反。
 def creditKind (b a p : Nat) : Nat :=

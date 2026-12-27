@@ -1,3 +1,4 @@
+import { termRequests, uncertainTerm } from '../router/term.ts'
 import { withoutCreditDays } from '../router/credits.ts'
 import { cite, supplement } from '../source.ts'
 import { internationalRequest } from '../router/international.ts'
@@ -436,7 +437,18 @@ export function guidesFor(text: string) {
   const lossContext =
     [...life.hints.keys()].some((id) => id === 'nhiloss' || id === 'nhispan' || id === 'nhiincome') ||
     [...life.guides].some((id) => id.startsWith('nhi-loss-'))
+  const fixedTerm = termRequests(q)
+  const uncertain = uncertainTerm(q)
   const matched = guides.filter((g) => {
+    if (
+      g.id === 'renewal-notice' &&
+      (uncertain ||
+        fixedTerm.has('termnotice') ||
+        (fixedTerm.has('termletter') && !/何日前|予告の期限/.test(q)))
+    )
+      return false
+    if (g.id === 'work-renewal' && (uncertain || (fixedTerm.size && !/無期|反復更新.{0,10}5年/.test(q))))
+      return false
     if (
       lossContext &&
       g.id === 'work-renewal' &&

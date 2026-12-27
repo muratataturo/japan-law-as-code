@@ -105,6 +105,16 @@ const unitStart = {
   after: /^(?:に|から)(?:最初の)?支給単位期間が始/,
 }
 const roles: Record<string, Record<string, Clue>> = {
+  termnotice: {
+    termEnd: {
+      before: /(?:契約)?満了(?:日|予定日)?(?:は|が|:|を)?$/,
+      after: /^(?:に|で|が|の)?(?:契約)?満了/,
+    },
+    termTold: {
+      before: /(?:雇い?止めの?)?(?:予告日|通知日|予告を受けた日|通知を受けた日|予告|通知)(?:は|が|:)?$/,
+      after: /^(?:に|が|の)?(?:会社から)?(?:雇い?止めの?)?(?:予告|通知)/,
+    },
+  },
   ticketdays: {
     ended: {
       before:

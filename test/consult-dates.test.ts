@@ -323,6 +323,11 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       '処分を知った日は2026/1/8、処分があった日は2026-01-01。取消訴訟はいつまで？',
       { made: '2026-01-01', learned: '2026-01-08' },
     ],
+    [
+      'termnotice',
+      '契約満了日は2026年3月31日、雇止めの予告日は令和8年3月2日。',
+      { termScene: 'end', termMode: 'dates', termEnd: '2026-03-31', termTold: '2026-03-02' },
+    ],
     ['court-day', '調整前の期限は令和8年9月22日。', { end: '2026-09-22' }],
     [
       'cooling',
@@ -346,7 +351,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 115)
+  assert.equal(checked.size, 117)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

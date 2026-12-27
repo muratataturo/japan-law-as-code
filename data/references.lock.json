@@ -576,6 +576,18 @@
       "htmlTitle": "有期契約労働者の無期転換サイト"
     },
     {
+      "url": "https://muki.mhlw.go.jp/rule.html",
+      "examples": [],
+      "rules": [
+        "termcap"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21589,
+      "sha256": "1e7cf9db777d861c4040c407a245eb6658221e7090b61f31ebc80cd50c3d7976",
+      "htmlTitle": "2024年4月から労働条件明示のルールが変わります | 有期契約労働者の無期転換サイト"
+    },
+    {
       "url": "https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.html",
       "examples": [],
       "rules": [
@@ -759,6 +771,20 @@
       "bytes": 68991,
       "sha256": "3732e1bddfff725256f400dbfb6df0c460aa63fc83ff97b6536a3f4549fc310a",
       "htmlTitle": "児童手当Q&amp;A｜こども家庭庁"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/hanrei/taisyoku/yatoidome.html",
+      "examples": [
+        "termrenew-hakuhodo"
+      ],
+      "rules": [
+        "termrenew"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22689,
+      "sha256": "0bd8047a53ed2a3cd6af76d9f75414126c5af4068a06d4e6ded9aecf7600ecc5",
+      "htmlTitle": "有期契約・雇止め｜裁判例｜確かめよう労働条件｜厚生労働省"
     },
     {
       "url": "https://www.check-roudou.mhlw.go.jp/pdf/shakaijinmukeshiryou_2_1.pdf",
@@ -3322,6 +3348,22 @@
       "sha256": "254ce52f33762ada07bb53391b6e335a3b13712a8c3eeda54fc29666a94ca6d1"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/001249464.pdf",
+      "examples": [],
+      "rules": [
+        "termcap",
+        "termletter",
+        "termlong",
+        "termnotice"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 292357,
+      "sha256": "d84ad9142b1151813b81185ec6cd42aa4f797598d3ca073df38547452a8f2bee"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/001684461.pdf",
       "examples": [],
       "rules": [
@@ -3439,6 +3481,21 @@
       "type": "application/pdf",
       "bytes": 41948,
       "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11201250/000885746.pdf",
+      "examples": [
+        "termrenew-express-limit"
+      ],
+      "rules": [
+        "termrenew"
+      ],
+      "fragments": [
+        "#page=24"
+      ],
+      "type": "application/pdf",
+      "bytes": 412031,
+      "sha256": "ee26c6f716206a283b88cef84cf974317f8c2bf1787f1e680f824c788efd9cdf"
     },
     {
       "url": "https://www.mhlw.go.jp/content/11201250/001418970.pdf",
@@ -4165,6 +4222,23 @@
       "htmlTitle": "・改正労働基準法の施行について(◆昭和63年01月01日基発第1号婦発第1号)"
     },
     {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc3845&dataType=1&pageNo=1",
+      "examples": [
+        "termrenew-after",
+        "termrenew-equal",
+        "termrenew-guide",
+        "termrenew-reason"
+      ],
+      "rules": [
+        "termrenew"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 157017,
+      "sha256": "076cd0dfd04ce94eda36c830a165326ab76266da1be3761c687b25884ceb574a",
+      "htmlTitle": "・「労働契約法の施行について」の一部改正について(◆平成30年12月28日基発第1228017号)"
+    },
+    {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc4731&dataType=1&pageNo=1",
       "examples": [
         "exampart-equal",
@@ -4209,6 +4283,51 @@
       "bytes": 56098,
       "sha256": "2de24db72f5212be13ff6dda7989b44ee142a8557816b436563fdb6705817595",
       "htmlTitle": "・賃金の支払の確保等に関する法律(◆昭和51年05月27日法律第34号)"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=73aa5469&dataType=0&pageNo=1",
+      "examples": [
+        "termcap-first",
+        "termcap-lower",
+        "termcap-raise",
+        "termcap-set",
+        "termletter-ended",
+        "termletter-plan",
+        "termletter-prior",
+        "termletter-short",
+        "termletter-told",
+        "termlong-first",
+        "termlong-none",
+        "termlong-once",
+        "termlong-three",
+        "termlong-year",
+        "termnotice-excluded",
+        "termnotice-first",
+        "termnotice-four-weeks",
+        "termnotice-late",
+        "termnotice-leap",
+        "termnotice-march",
+        "termnotice-newyear",
+        "termnotice-one-year",
+        "termnotice-over",
+        "termnotice-same",
+        "termnotice-service",
+        "termnotice-start",
+        "termnotice-thirty",
+        "termnotice-three",
+        "termnotice-two"
+      ],
+      "rules": [
+        "termcap",
+        "termletter",
+        "termlong",
+        "termnotice"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 8945,
+      "sha256": "8329396cd0147af62e9331c9449680b6639d152fbb45c19d442e00266795be41",
+      "htmlTitle": "・有期労働契約の締結、更新、雇止め等に関する基準(◆平成15年10月22日厚生労働省告示第357号)"
     },
     {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=2",
@@ -7430,6 +7549,20 @@
       "bytes": 26031,
       "sha256": "2c5739c9f9ff965029e2468ae14de56d41cbc1a5c15a6d053e4e939a3e54c856",
       "htmlTitle": "時間外労働の上限について｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q10.html",
+      "examples": [],
+      "rules": [
+        "termletter",
+        "termnotice",
+        "termrenew"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17753,
+      "sha256": "68bb080222a8d46dfd18e8826bba40933d79d733e1eb44b984e87f6ae75c76b3",
+      "htmlTitle": "有期雇用労働者の雇止めをする場合には、雇止めの予告や雇止め理由の説明が必要ですか。&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
     },
     {
       "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q2.html",

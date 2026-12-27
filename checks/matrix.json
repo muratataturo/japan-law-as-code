@@ -1,17 +1,17 @@
 {
-  "engineId": "4a3af21f1680da454242ec28fa511a4e22b716bc92198d05b301dc7dbaf40548",
-  "overall": 13381326,
+  "engineId": "d7cd7e7e0770d7bbf2cf88f500de273a2a02caae5e3379bbc182f5a3355536ff",
+  "overall": 13381904,
   "counts": {
-    "unmet": 3078435,
-    "met": 3640784,
-    "review": 547750,
-    "missing": 36566,
-    "invalid": 415602,
-    "calculated": 5662189
+    "unmet": 3078537,
+    "met": 3640878,
+    "review": 547842,
+    "missing": 36625,
+    "invalid": 415812,
+    "calculated": 5662210
   },
-  "examples": 5088,
-  "exampleDigest": "13497959a38daf0d1fcaa5755d78a577bc41743220a38a8c2dca7d1fed30aff7",
-  "scenariosHash": "0fec9d569a826616f44f7640240ec8cbf41bd52137cdaecd45c45e84766ea85c",
+  "examples": 5158,
+  "exampleDigest": "2d6ff64011348d8e5d39692db4fafb9bedfb07b91e2fd902c8c57c94223de0c4",
+  "scenariosHash": "07b8e1a8d99beb6d8ccafe326b8b654bf63874bc656d8824eab94297a3981125",
   "results": [
     {
       "rule": "wage",
@@ -5526,6 +5526,164 @@
         "traffic.95_2.7",
         "trafficOrder.33_2.3",
         "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "termnotice",
+      "source": "checks/term.ts",
+      "method": "更新回数×1年の境界×明示の有無。明示済み等の不要欄を省き、暦日と日数の両方で30日の前後、年越し、うるう日、旧日付と矛盾を確認。",
+      "rows": 209,
+      "counts": {
+        "met": 61,
+        "invalid": 41,
+        "unmet": 54,
+        "calculated": 20,
+        "review": 23,
+        "missing": 10
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 3,
+        "calculated": 12,
+        "review": 30,
+        "missing": 177
+      },
+      "sequenceHash": "98dd213a7a2b940c736916b1e2dfc3030ad8d56a88aa0ac8a433b2a51018a8ff",
+      "refs": [
+        "contract.17.1",
+        "contract.19.1",
+        "contract.20.1",
+        "contract.21.1",
+        "contract.21.2",
+        "labor.116.1",
+        "labor.116.2",
+        "labor.14.2",
+        "labor.14.3",
+        "labor.20.1"
+      ]
+    },
+    {
+      "rule": "termletter",
+      "source": "checks/term.ts",
+      "method": "第3条の各項ごとに更新回数・1年の境界・当初の明示・請求の有無と不明を交差し、予告前・中途を分ける。",
+      "rows": 122,
+      "counts": {
+        "missing": 15,
+        "review": 47,
+        "met": 20,
+        "unmet": 26,
+        "invalid": 14
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "met": 3,
+        "unmet": 5,
+        "invalid": 102
+      },
+      "sequenceHash": "e6b6cefc22186dd690ae69f467edb9ac45456820e51738e624e33d528a29085e",
+      "refs": [
+        "contract.17.1",
+        "contract.20.1",
+        "contract.21.1",
+        "contract.21.2",
+        "labor.116.1",
+        "labor.116.2",
+        "labor.14.2",
+        "labor.14.3",
+        "labor.20.1",
+        "labor.22.1",
+        "labor.22.2"
+      ]
+    },
+    {
+      "rule": "termcap",
+      "source": "checks/term.ts",
+      "method": "上限の種類と時期・変更方向を全交差。初回や延長を別扱いし、未回答・不明・余分な入力を含める。",
+      "rows": 35,
+      "counts": {
+        "missing": 4,
+        "unmet": 4,
+        "met": 4,
+        "review": 4,
+        "invalid": 19
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 2,
+        "met": 4,
+        "review": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "e1620caf1fc670450cfb25f9a484bc767a6c404e34c84003dbc2fb9951700324",
+      "refs": [
+        "labor.14.1",
+        "labor.14.2",
+        "labor.14.3",
+        "labor.15.1",
+        "workrules.5.1"
+      ]
+    },
+    {
+      "rule": "termlong",
+      "source": "checks/term.ts",
+      "method": "更新予定と更新回数・勤続年数を全交差。更新は1回から、1年ちょうどは対象外とし古い選択を排除。",
+      "rows": 100,
+      "counts": {
+        "missing": 12,
+        "unmet": 10,
+        "invalid": 69,
+        "met": 3,
+        "review": 6
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 6,
+        "invalid": 7,
+        "met": 12,
+        "review": 15
+      },
+      "sequenceHash": "0a9b1f84953a4f37902ac176f5e8cfce0fb28a4c9f13a43a2ba5072621733e30",
+      "refs": [
+        "contract.17.2",
+        "labor.14.2",
+        "labor.14.3"
+      ]
+    },
+    {
+      "rule": "termrenew",
+      "source": "checks/term.ts",
+      "method": "申込みの時期と第1・2号、拒絶の法的評価を全交差。未回答、事実だけでは確定できない条件、不要な回答を区別。",
+      "rows": 112,
+      "counts": {
+        "calculated": 1,
+        "review": 12,
+        "missing": 18,
+        "unmet": 8,
+        "met": 6,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 4,
+        "unmet": 9,
+        "met": 10,
+        "invalid": 21
+      },
+      "sequenceHash": "5021459104f7bf9db1dafed34655de4519e15db7e860752e9b88a95958449c4d",
+      "refs": [
+        "contract.17.1",
+        "contract.18.1",
+        "contract.19.1",
+        "contract.20.1",
+        "contract.21.1",
+        "contract.21.2",
+        "labor.116.1",
+        "labor.116.2",
+        "labor.14.2",
+        "labor.20.1"
       ]
     },
     {

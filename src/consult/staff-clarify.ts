@@ -1,3 +1,4 @@
+import { uncertainTerm } from '../router/term.ts'
 import type { Clarification } from './clarify.ts'
 
 const tasks: [RegExp, string, string, [string, string, string][]][] = [
@@ -114,6 +115,40 @@ const tasks: [RegExp, string, string, [string, string, string][]][] = [
 ]
 
 export function staffClarify(q: string): Clarification | undefined {
+  if (uncertainTerm(q))
+    return {
+      subject: 'staff',
+      prompt: '雇止めについて、まずどこを確認しますか？',
+      detail:
+        '更新の回数だけで、雇止めの心配がなくなる時期は決まりません。無期契約への転換と、有期契約を更新して働き続ける条件は別です。',
+      options: [
+        {
+          label: '無期転換はいつから？',
+          hint: '通算期間と申込み',
+          question: '有期雇用の無期転換を申し込める条件は？',
+        },
+        {
+          label: '更新を断られたら？',
+          hint: '更新への期待と労働契約法第19条',
+          question: '雇止めとみなし承諾の条件を知りたい',
+        },
+        {
+          label: 'いつまでに予告が必要？',
+          hint: '対象と満了日の30日前',
+          question: '雇止めの予告期限を確認したい',
+        },
+        {
+          label: '理由を書面でもらえる？',
+          hint: '予告後と雇止め後の証明書',
+          question: '雇止め理由証明書を請求できる？',
+        },
+        {
+          label: '更新の上限が変わったら？',
+          hint: '新設や短縮の理由の説明',
+          question: '有期契約の更新上限を変更する理由の説明は必要？',
+        },
+      ],
+    }
   const heading = q
     .replace(/[。!?]+$/, '')
     .replace(/(?:教えて(?:ください|下さい)?|知りたい|お願い(?:します)?)$/, '')

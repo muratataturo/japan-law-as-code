@@ -1,3 +1,4 @@
+import { fixedReplies } from './term.ts'
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
@@ -241,6 +242,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (
       field.type === 'choice' &&
       (Object.hasOwn(offenceReplies, rule.id + '.' + key) ||
+        Object.hasOwn(fixedReplies, rule.id + '.' + key) ||
         Object.hasOwn(licenceFineReplies, rule.id + '.' + key) ||
         Object.hasOwn(phoneReplies, rule.id + '.' + key) ||
         Object.hasOwn(speedReplies, rule.id + '.' + key) ||
@@ -249,7 +251,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       Object.hasOwn(field.choices, 'other')
     )
       return { kind: 'answer', value: 'other' }
-    if (field.type === 'choice' && Object.hasOwn(creditReplies, rule.id + '.' + key)) {
+    if (
+      field.type === 'choice' &&
+      (Object.hasOwn(creditReplies, rule.id + '.' + key) || Object.hasOwn(fixedReplies, rule.id + '.' + key))
+    ) {
       for (const value of ['unknown', 'unsure', 'special', 'other'])
         if (Object.hasOwn(field.choices, value)) return { kind: 'answer', value }
     }
@@ -277,6 +282,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       offenceReplies[rule.id + '.' + key] ??
+      fixedReplies[rule.id + '.' + key] ??
       licenceFineReplies[rule.id + '.' + key] ??
       phoneReplies[rule.id + '.' + key] ??
       speedReplies[rule.id + '.' + key] ??

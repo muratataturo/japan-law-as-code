@@ -4,6 +4,7 @@ import { offencesTitles } from './offences-consult.ts'
 import { creditsTitles } from './credits-consult.ts'
 import { mobileTitles } from './mobile-consult.ts'
 import { permitTitles } from './permit-consult.ts'
+import { fixedTitles } from './fixed-consult.ts'
 import { passingTitles } from './passing-consult.ts'
 import { movementTitles } from './manoeuvre-consult.ts'
 import { reliefTitles } from './pension-relief-consult.ts'
@@ -18,6 +19,7 @@ export const titles: Record<string, string> = {
   ...creditsTitles,
   ...mobileTitles,
   ...permitTitles,
+  ...fixedTitles,
   ...passingTitles,
   ...movementTitles,
   ...feeTitles,
