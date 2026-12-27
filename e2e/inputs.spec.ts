@@ -3,6 +3,16 @@ import { checkA11y, tabThrough } from './support.ts'
 test('質問の数値を個別に外せる。質問と外した値を送信・保存しない', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 845 })
   await page.goto('./#results', { waitUntil: 'networkidle' })
+  // Firefox can defer loading until the first sample is rendered, after
+  // networkidle. Load both faces before typing and keep the request check strict.
+  await expect(page.locator('#question-input')).toBeVisible()
+  await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load('600 16px LabSerif', '課税所得'),
+      document.fonts.load('600 16px Manrope', '7005000'),
+    ])
+    await document.fonts.ready
+  })
   // Chrome may re-request the site's icon on a change of view. Allow only
   // that exact same-origin resource, with no query, request body or method change.
   const icon = new URL('./mark.svg', page.url()).href
