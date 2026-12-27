@@ -146,7 +146,18 @@ function values(q: string, patterns: string[]) {
 }
 type Difference = { paceLimit: number; paceActual: number; paceOver: number }
 type ReadSpeeds = { facts: Facts; conflict?: Difference }
-function speeds(q: string): ReadSpeeds {
+function speeds(input: string): ReadSpeeds {
+  // 「時速10kmです」can stand alone, but a preceding field label determines
+  // its role. Strip only the redundant hourly prefix after a known label.
+  const q = input
+    .replace(
+      /(?:最高速度|制限速度|法定速度|制限)?(?:を|から)?(?:超え|越え)た(?:分|幅)(?=は|が|で|時速|毎時|\d)/g,
+      '超過幅',
+    )
+    .replace(
+      /((?:最高速度|法定速度|制限速度|速度制限|規制速度|制限|標識|上限|速度超過|速度オーバー|スピードオーバー|超過(?:速度|幅|分))(?:は|が|で|の)?)(?:時速|毎時)(?=\d)/g,
+      '$1',
+    )
   // Retain exact units. A post, ticket number, age, or annual salary cannot
   // be used as a speed. Ambiguous estimates and two different drivers need confirmation.
   if (
@@ -188,7 +199,7 @@ function speeds(q: string): ReadSpeeds {
     num +
       unit +
       edge +
-      '(?:出した|出して|で走|で運転|で通過|で捕ま|でつかま|で走行|で検挙|を出した|を出して|を出し)',
+      '(?:出した|出して|で走(?!行速度)|で運転|で通過|で捕ま|でつかま|で検挙|を出した|を出して|を出し)',
   ])
   const empty = { facts: {} }
   if (over.length > 1 || limit.length > 1 || actual.length > 1) return empty

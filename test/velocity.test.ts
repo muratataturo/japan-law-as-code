@@ -481,3 +481,30 @@ test('訂正していない第三者の速度と曖昧な値は超過幅の候�
     assert.equal(speedConflict(s), undefined)
   }
 })
+
+test('速度の項目名があるとき、時速という接頭語で超過分や制限を走行速度に変えない', () => {
+  for (const n of [1, 10, 30, 40, 50]) {
+    for (const label of [
+      '最高速度を超えた分',
+      '制限速度を越えた幅',
+      '法定速度を超えた分',
+      '超過幅',
+      '超過分',
+      '速度超過',
+    ]) {
+      const q = `${label}は時速${n}kmです`
+      assert.deepEqual(speedFacts(q), { paceMode: 'over', paceOver: n }, q)
+    }
+    for (const label of ['最高速度', '制限速度', '法定速度', '規制速度', '速度制限']) {
+      const q = `${label}は時速40kmで走行速度は時速${40 + n}kmです`
+      assert.deepEqual(speedFacts(q), { paceMode: 'pair', paceLimit: 40, paceActual: 40 + n }, q)
+      assert.deepEqual(speedFacts(q + `。超過幅は時速${n}kmです`), { paceMode: 'over', paceOver: n }, q)
+      assert.deepEqual(
+        speedConflict(q + `。超過幅は時速${n + 1}kmです`),
+        { paceLimit: 40, paceActual: 40 + n, paceOver: n + 1 },
+        q,
+      )
+    }
+  }
+  assert.deepEqual(speedFacts('超過分はおよそ時速10kmです'), {})
+})
