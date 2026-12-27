@@ -119,6 +119,8 @@ E2E_BROWSER=webkit npm run e2e
 
 CI では静的サイトをビルドし、Chromium・Firefox・WebKit の各環境で同じテストを2組に分けて実行します。3環境と判定・証明の検査をすべて通過した場合に、Chromium で検査した配信物を main への push 時だけ公開します。WebKit の検査は iPhone 実機での試験を含みません。
 
+単独・複合の両方を検証する場合は、公開した版のコミットに合わせて `npm run replay:all -- --online` を実行します。検査の途中で止まった場合は[中断した検査の再開方法](replay-all.md#検査が止まったら)を参照してください。
+
 [複合質問の再現](compound.md)は `npm run replay:compound -- --online --compare`、[12場面の画面幅の検査](interface.md#相談する)は `npm run gallery:compound -- --online --layout` で実行します。
 
 公開中の版と同じコミットでビルドした後、次のコマンドで接続先を変更できます。
