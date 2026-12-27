@@ -1,4 +1,18 @@
 {
+  "visitorKanagawa": {
+    "title": "神奈川県警察　外国免許切替の発給国滞在90日、必要書類と確認",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83046.html",
+    "sha256": "edd9c66e4712b65c38ed8a3b56c773a71f99255c0f75d1e286ae00ffa0f5ef1c",
+    "bytes": 33617,
+    "checked": "2026-12-27"
+  },
+  "visitorSwitch": {
+    "title": "警視庁　外国の運転免許証から日本の運転免許証への切替え（東京）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai05.html",
+    "sha256": "28f161108ee15415906d5b2d7a7728599c74c8842139a17816ce61b5e489e86b",
+    "bytes": 37416,
+    "checked": "2026-12-27"
+  },
   "visitorNotice": {
     "title": "警察庁　外国免許等関係事務取扱い要領（令和8年1月8日）",
     "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf",

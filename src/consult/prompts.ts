@@ -442,6 +442,21 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  swapstay: {
+    swapPermit: '今お持ちの外国免許はどれですか？',
+    swapClass: '日本で希望する免許の種類は？',
+    stayBasis: '免許を取得した後、発給国に通算3か月以上滞在したことを証明できますか？',
+    stayDays: '有効期間中の発給国での滞在は合計何日ですか？',
+  },
+  swapcheck: {
+    swapIssuer: 'どこで免許の交付を受けましたか？',
+    swapSpecial: '以前の日本の免許や、ほかの特例はありますか？',
+  },
+  swapmarks: {
+    swapPart: 'どの結果を確認しますか？',
+    swapCorrect: '知識確認で何問正解しましたか？',
+    swapScore: '技能確認の結果は何点ですか？',
+  },
   visitdocs: {
     visitorPaper: 'どの証書を日本で使いますか？',
     visitorForm: '国際運転免許証の発給元と様式を確認できましたか？',

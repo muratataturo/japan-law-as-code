@@ -18,6 +18,9 @@ const classes = {
   idp: 'ジュネーブ条約の附属書10',
   annex9: 'ジュネーブ条約の附属書9',
   local: '現地免許と日本語訳',
+  foreignPermit: '現地の免許',
+  correspondingClass: '希望する免許の種類',
+  provenResidence: '発給国での滞在期間',
   claim: '返還請求',
   none: '報告不要',
 } as Record<string, string>
@@ -30,6 +33,8 @@ type Unit =
   | 'か月'
   | '週'
   | '日'
+  | '問'
+  | '点'
   | '日分'
   | '回'
   | '分'
@@ -853,6 +858,18 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  swapstay: {
+    blockedAt: ['満たさない条件', '分類'],
+    covers: ['免許と滞在の条件に該当', '条件'],
+    confirmedDays: ['証明できる滞在', '日'],
+    stayGap: ['90日までの不足', '日'],
+  },
+  swapcheck: { knowledgeNeeded: ['知識確認が必要', '条件'], skillNeeded: ['技能確認が必要', '条件'] },
+  swapmarks: {
+    covers: ['入力した項目が基準に到達', '条件'],
+    correctGap: ['知識確認の不足', '問'],
+    skillGap: ['技能確認の不足', '点'],
+  },
   visituse: { covers: ['確認した利用条件に該当', '条件'] },
   visitdocs: { covers: ['この証書が対象', '条件'], termPaper: ['証書の種類', '分類'] },
   visitperiod: {

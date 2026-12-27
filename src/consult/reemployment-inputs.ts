@@ -88,7 +88,19 @@ export function rejobInputs(rule: Rule, text: string) {
   if (!base || base.length > 440 || /\d\s+\d/.test(base)) return facts
   const s = base.replace(/\s/g, '')
   if (unsupported.test(s) || outsidePeriod(s)) return { applicability: 'review' }
-  if (uncertain.test(s)) return facts
+  // An above/below threshold in a separate driving question does not
+  // express uncertainty about the number of payable days.
+  const benefitText = s
+    .split(/[。!?;]+/)
+    .filter(
+      (part) =>
+        !(
+          /外免切|外国免許切|知識確認|技能確認/.test(part) &&
+          !/再就職|日額|所定|支給残|給付|残り|離職|退職|[円歳才]/.test(part)
+        ),
+    )
+    .join('。')
+  if (uncertain.test(benefitText)) return facts
   if (
     /(?:支給率|給付率|何割か|割合|率)(?:だけ|のみ)/.test(s) &&
     !/(?:金額|支給額|見込額|いくら|何円)/.test(s)

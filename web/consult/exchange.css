@@ -1,0 +1,115 @@
+.exchange-score,
+.exchange-stages > div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--visit-line);
+  padding: 12px 14px;
+}
+.exchange-origin,
+.exchange-score > div:first-child,
+.exchange-number,
+.exchange-score > div:first-child span,
+.exchange-scale {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.exchange-origin {
+  font-size: 17px;
+  font-weight: 700;
+}
+.exchange-stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.exchange-stages > div {
+  align-content: start;
+  color: var(--visit-tone);
+  gap: 3px;
+}
+.exchange-stages small,
+.exchange-number small {
+  color: var(--visit-note);
+  font-size: 13px;
+}
+.exchange-stages > div[data-needed='true'] {
+  background: #e6effd;
+  border-color: #ccd9f2;
+  color: #244873;
+}
+.exchange-stages strong {
+  font-size: 16px;
+}
+.exchange-score {
+  --exchange-accent: var(--visit-tone);
+  --exchange-tint: var(--visit-tint);
+}
+.exchange-score[data-met='false'] {
+  --exchange-accent: #943c0a;
+  --exchange-tint: #ffecd5;
+}
+.exchange-score > div:first-child,
+.exchange-scale {
+  justify-content: space-between;
+}
+.exchange-score > div:first-child span {
+  font-weight: 700;
+  color: var(--exchange-accent);
+  background: var(--exchange-tint);
+  font-size: 12px;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.exchange-number {
+  align-items: baseline;
+  gap: 3px;
+}
+.exchange-number b {
+  font-size: 25px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.exchange-number small {
+  margin-left: auto;
+}
+.exchange-bar {
+  margin-top: 5px;
+  height: 8px;
+  border-radius: 6px;
+  position: relative;
+  background: #e3ebe9;
+}
+.exchange-bar span {
+  display: block;
+  border-radius: inherit;
+  background: var(--exchange-accent);
+  height: 100%;
+}
+.exchange-bar i {
+  position: absolute;
+  border-left: 2px solid var(--visit-ink);
+  width: 4px;
+  box-shadow: -1px 0 #fff;
+  top: -5px;
+  bottom: -5px;
+}
+.exchange-scale {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--visit-note);
+}
+@container (max-width:290px) {
+  .exchange-stages > div,
+  .exchange-score {
+    padding: 11px 9px;
+  }
+  .exchange-stages strong {
+    font-size: 14px;
+  }
+}

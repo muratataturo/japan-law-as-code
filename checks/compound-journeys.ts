@@ -17,6 +17,158 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'exchange-indiana',
+    question: '外免切替でインディアナ州の免許はどの試験が免除？知識確認で50問中45問正解なら足りる？',
+    cases: ['swapcheck-indiana', 'swapmarks-know'],
+  },
+  {
+    id: 'exchange-cali',
+    question:
+      'カリフォルニア州の免許で外免切替、初回の一般申請です。技能確認は免除される？技能69点は基準を満たす？',
+    cases: ['swapcheck-standard', 'swapmarks-under'],
+  },
+  {
+    id: 'exchange-canada',
+    question: 'カナダの免許を日本の免許に切り替え。通算した滞在期間の条件と免除になる試験を教えて',
+    cases: ['swapstay-standard', 'swapcheck-canada'],
+  },
+  {
+    id: 'exchange-korea',
+    question:
+      '韓国の免許を日本の運転免許に切り替えたい。免許取得後の発給国に通算3か月以上、証明できます。知識確認の免除と滞在の条件は？',
+    cases: ['swapstay-standard', 'swapcheck-korea'],
+  },
+  {
+    id: 'exchange-wa',
+    question: '外免切替でワシントン州の免許。滞在89日なら足りますか？実技も免除ですか？',
+    cases: ['swapstay-shortage', 'swapcheck-wa'],
+  },
+  {
+    id: 'exchange-taiwan',
+    question: '台湾の免許で外免切替の試験免除はありますか？年収5000万の税金も気になります。',
+    cases: ['swapcheck-taiwan', 'salary-50m'],
+  },
+  {
+    id: 'exchange-australia',
+    question: 'オーストラリアの免許を日本の免許に切替。実技免除の有無と取得後の滞在の条件は？',
+    cases: ['swapcheck-australia', 'swapstay-year'],
+  },
+  {
+    id: 'exchange-period',
+    question:
+      '外免切替したい。有効な現地の本免許で相当する第一種を希望。滞在期間と知識確認で何問必要か教えて',
+    cases: ['swapstay-standard', 'swapmarks-know'],
+  },
+  {
+    id: 'exchange-austria',
+    question: 'オーストリアの免許で外免切替の知識確認は免除？単独で運転できる暫定免許でも切替できる？',
+    cases: ['swapcheck-austria', 'swapstay-temporary'],
+  },
+  {
+    id: 'exchange-short',
+    question:
+      '神奈川で外免切替、免許取得後の有効期間中に発給国に通算89日滞在したことは証明できる。日数は足りる？技能確認は何点から？',
+    cases: ['swapstay-shortage', 'swapmarks-drive'],
+  },
+  {
+    id: 'exchange-both',
+    question:
+      '中国の免許で初回の一般申請。外免切替は試験免除になる？知識確認で45問正解、実技は70点。基準に届いた？',
+    cases: ['swapcheck-standard', 'swapmarks-both'],
+  },
+  {
+    id: 'exchange-texas',
+    question: 'テキサス州の免許で外免切替の免除と合格ラインを確認したい。知識50問中45問正解、技能確認69点。',
+    cases: ['swapcheck-standard', 'swapmarks-failed'],
+  },
+  {
+    id: 'exchange-three',
+    question: '外免切替の免許と滞在の条件、知識・技能確認の免除、正解数と実技の合格点をまとめて確認したい',
+    cases: ['swapstay-ninety', 'swapcheck-standard', 'swapmarks-both'],
+  },
+  {
+    id: 'exchange-ny',
+    question:
+      'ニューヨーク州の免許で外免切替。必要な滞在期間と試験免除を知りたい。知識確認44問正解、技能確認にも進める？',
+    cases: ['swapstay-over', 'swapcheck-standard', 'swapmarks-first'],
+  },
+  {
+    id: 'exchange-twelve',
+    question:
+      '外免切替、インディアナ州の免許で特例なし。発給国での滞在期間、免除と知識確認で45問正解した結果を知りたい',
+    cases: ['swapcheck-indiana', 'swapstay-standard', 'swapmarks-know'],
+  },
+  {
+    id: 'exchange-twoparts',
+    question: '外免切替で現地の滞在が短い。確認したいのは通算期間と知識確認の基準。50問中44問正解。',
+    cases: ['swapstay-short', 'swapmarks-low'],
+  },
+  {
+    id: 'exchange-income',
+    question:
+      'インディアナ州の免許を日本の免許に切り替えたい。知識確認と技能確認は免除？年収5,000万円の税金も。',
+    cases: ['swapcheck-indiana', 'salary-50m'],
+  },
+  {
+    id: 'exchange-france',
+    question: 'フランスの免許で外免切替。必要な発給国での滞在と免除の有無は？年収5000万の税金の内訳も。',
+    cases: ['swapstay-standard', 'swapcheck-france', 'salary-50m'],
+  },
+  {
+    id: 'exchange-tax',
+    question: '外免切替で50問中45問正解。年収5千万円のそれぞれの税金についても教えて',
+    cases: ['swapmarks-know', 'salary-50m'],
+  },
+  {
+    id: 'exchange-traffic',
+    question: '神奈川で外免切替の滞在日数を計算したい。年収5000万円ならそれぞれの税金はいくら？',
+    cases: ['swapstay-ninety', 'salary-50m'],
+  },
+  {
+    id: 'exchange-hawaii',
+    question: 'ハワイ州の免許で外免切替は知識確認免除？離職時29歳、賃金日額17000円の基本手当日額はいくら？',
+    cases: ['swapcheck-hawaii', 'jobdaily-mhlw'],
+  },
+  {
+    id: 'exchange-agent',
+    question:
+      '外免切替の技能確認70点は基準以上？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    cases: ['swapmarks-drive', 'rejob-nara-90'],
+  },
+  {
+    id: 'exchange-mixed',
+    question: '外免切替で45問正解、実技は69点。年収5000万の税金も確認したい。',
+    cases: ['swapmarks-failed', 'salary-50m'],
+  },
+  {
+    id: 'exchange-sum',
+    question:
+      '外免切替で取得後の発給国に通算3か月以上いて証明できます。試験の免除はある？知識確認は50問中45問正解です。',
+    cases: ['swapstay-standard', 'swapcheck-standard', 'swapmarks-know'],
+  },
+  {
+    id: 'exchange-arrival',
+    question: '国際免許で日本でいつまで運転できる？外免切替で必要な滞在期間と知識確認の免除は？',
+    cases: ['visitperiod-arrival', 'swapstay-standard', 'swapcheck-standard'],
+  },
+  {
+    id: 'exchange-dual',
+    question: '台湾の免許を日本で使うには？台湾の免許から日本の免許に切り替えるときの試験免除も聞きたい。',
+    cases: ['visitdocs-taiwan', 'swapcheck-taiwan'],
+  },
+  {
+    id: 'exchange-leap',
+    question:
+      '附属書10の国際免許の発給日は2024年2月29日。日本での運転可能期間は？外免切替で50問中45問正解なら大丈夫？',
+    cases: ['visitperiod-leap', 'swapmarks-know'],
+  },
+  {
+    id: 'exchange-triple',
+    question:
+      'フランスの運転免許証と発給国の領事機関の翻訳文。日本で使う書類はこれでいい？外免切替で知識確認は免除？年収5000万の税金は？',
+    cases: ['visitdocs-french', 'swapcheck-france', 'salary-50m'],
+  },
+  {
     id: 'visitor-german',
     question: 'ドイツの免許とADACの翻訳文で日本を運転する場合、必要な書類と運転期間は？',
     cases: ['visitdocs-german', 'visitperiod-long-local'],

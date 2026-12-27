@@ -17,6 +17,8 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  swapstay: { stayDays: [60, 89, 90, 120, 365] },
+  swapmarks: { swapCorrect: [44, 45, 50], swapScore: [65, 70, 80] },
   weekextra: Object.fromEntries(
     ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day) => [day, [0, 240, 420, 450, 480, 540]]),
   ),
@@ -595,9 +597,11 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
     const keys =
       key === 'district' && rule.id === 'garagearea'
         ? ['ward', 'town', 'unknown']
-        : key === 'prefecture'
-          ? ['東京都', '神奈川県', '大阪府', '愛知県', '福岡県']
-          : Object.keys(f.choices)
+        : key === 'swapIssuer'
+          ? ['tw', 'kr', 'de', 'hi', 'in', 'other', 'unknown']
+          : key === 'prefecture'
+            ? ['東京都', '神奈川県', '大阪府', '愛知県', '福岡県']
+            : Object.keys(f.choices)
     return keys
       .filter((v) => Object.hasOwn(f.choices, v))
       .map((value) => ({ value, label: f.choices[value] }))

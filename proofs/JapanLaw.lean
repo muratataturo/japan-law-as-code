@@ -5296,4 +5296,141 @@ theorem visit_on_limit (a l e : Nat) (ha : a ≤ l) (he : l ≤ e) :
   unfold visitThrough
   omega
 
+/-- Permit 0..2 empower the holder to drive alone, 3..5 do not establish
+a qualifying permit and 6 denotes uncertainty.  The vehicle is corresponding
+first class (0), outside it (1..2) or undetermined (3).  The day comparison
+assumes valid, documented stays and the Kanagawa 90-day convention. -/
+def swapStay (permit vehicle days : Nat) : Nat :=
+  if permit = 6 then 2
+  else if 3 ≤ permit then 0
+  else if vehicle = 3 then 2
+  else if vehicle = 0 ∧ 90 ≤ days then 1 else 0
+
+def swapDaysLeft (days : Nat) : Nat := 90 - days
+
+theorem swap_eligible (p c n : Nat) :
+    swapStay p c n = 1 ↔ p < 3 ∧ c = 0 ∧ 90 ≤ n := by
+  unfold swapStay
+  repeat' split
+  all_goals omega
+
+theorem swap_review (p c n : Nat) :
+    swapStay p c n = 2 ↔ p = 6 ∨ (p < 3 ∧ c = 3) := by
+  unfold swapStay
+  repeat' split
+  all_goals omega
+
+theorem swap_forbidden (p c n : Nat) (h : 3 ≤ p) (g : p < 6) :
+    swapStay p c n = 0 := by
+  unfold swapStay
+  repeat' split
+  all_goals omega
+
+theorem swap_wrong_class (p c n : Nat) (hp : p < 3) (hc : 0 < c) (hv : c < 3) :
+    swapStay p c n = 0 := by
+  unfold swapStay
+  repeat' split
+  all_goals omega
+
+theorem swap_stay_monotone (p c n d : Nat) (h : swapStay p c n = 1) :
+    swapStay p c (n+d) = 1 := by
+  rw [swap_eligible] at h ⊢
+  omega
+
+theorem swap_stay_total (p c a b : Nat) :
+    swapStay p c (a+b) = swapStay p c (b+a) := by rw [Nat.add_comm]
+
+theorem swap_stay_gap (n : Nat) : swapDaysLeft n = 0 ↔ 90 ≤ n := by
+  unfold swapDaysLeft
+  omega
+
+theorem swap_stay_least (n d : Nat) :
+    90 ≤ n+d ↔ swapDaysLeft n ≤ d := by
+  unfold swapDaysLeft
+  omega
+
+theorem swap_stay_edge :
+    swapStay 0 0 89 = 0 ∧ swapStay 0 0 90 = 1 ∧ swapDaysLeft 89 = 1 := by decide
+
+/-- Categories in the published list, not inferred nationalities. -/
+inductive SwapOrigin where
+  | bothWaived | skillWaived | regular | unknown
+
+def swapChecks : SwapOrigin → Bool → Nat
+  | .bothWaived, _ => 0
+  | .skillWaived, true => 1
+  | .regular, true => 2
+  | _, _ => 3
+
+theorem swap_both_waived (o : SwapOrigin) (normal : Bool) :
+    swapChecks o normal = 0 ↔ o = .bothWaived := by
+  cases o <;> cases normal <;> simp [swapChecks]
+
+theorem swap_skill_only (o : SwapOrigin) (normal : Bool) :
+    swapChecks o normal = 1 ↔ o = .skillWaived ∧ normal = true := by
+  cases o <;> cases normal <;> simp [swapChecks]
+
+theorem swap_ordinary (o : SwapOrigin) (normal : Bool) :
+    swapChecks o normal = 2 ↔ o = .regular ∧ normal = true := by
+  cases o <;> cases normal <;> simp [swapChecks]
+
+theorem swap_unknown_origin (normal : Bool) : swapChecks .unknown normal = 3 := by
+  cases normal <;> rfl
+
+theorem swap_extra (o : SwapOrigin) (h : o ≠ .bothWaived) : swapChecks o false = 3 := by
+  cases o <;> simp_all [swapChecks]
+
+theorem swap_order (o : SwapOrigin) (normal : Bool) :
+    swapChecks o normal < 4 := by cases o <;> cases normal <;> decide
+
+def swapGaps (answers points : Nat) : Nat × Nat := (45 - answers, 70 - points)
+def swapBoth (a b : Nat) : Bool :=
+  decide ((swapGaps a b).1 + (swapGaps a b).2 = 0)
+
+theorem swap_knowledge (a b : Nat) : (swapGaps a b).1 = 0 ↔ 45 ≤ a := by
+  simp only [swapGaps]
+  omega
+
+theorem swap_practical (a b : Nat) : (swapGaps a b).2 = 0 ↔ 70 ≤ b := by
+  simp only [swapGaps]
+  omega
+
+theorem swap_full_iff (a b : Nat) :
+    swapBoth a b = true ↔ 45 ≤ a ∧ 70 ≤ b := by
+  unfold swapBoth
+  rw [decide_eq_true_iff]
+  simp only [swapGaps]
+  omega
+
+theorem swap_no_compensation (a b : Nat) (h : a < 45 ∨ b < 70) :
+    swapBoth a b = false := by
+  unfold swapBoth
+  rw [decide_eq_false_iff_not]
+  simp only [swapGaps]
+  omega
+
+theorem swap_exact_edges :
+    swapBoth 44 100 = false ∧ swapBoth 50 69 = false ∧ swapBoth 45 70 = true := by decide
+
+theorem swap_score_monotone (a b x y : Nat) (h : swapBoth a b = true) :
+    swapBoth (a+x) (b+y) = true := by
+  rw [swap_full_iff] at h ⊢
+  omega
+
+theorem swap_deficits (a b x y : Nat) :
+    swapBoth (a+x) (b+y) = true ↔ (swapGaps a b).1 ≤ x ∧ (swapGaps a b).2 ≤ y := by
+  rw [swap_full_iff]
+  simp only [swapGaps]
+  omega
+
+theorem swap_gaps_bound (a b : Nat) :
+    (swapGaps a b).1 ≤ 45 ∧ (swapGaps a b).2 ≤ 70 := by
+  simp only [swapGaps]
+  omega
+
+theorem swap_remaining (a b : Nat) (ha : a ≤ 45) (hb : b ≤ 70) :
+    a + (swapGaps a b).1 = 45 ∧ b + (swapGaps a b).2 = 70 := by
+  simp only [swapGaps]
+  omega
+
 end JapanLaw

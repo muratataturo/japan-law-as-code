@@ -118,6 +118,14 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     .replace(/(?:です|でした)$/, '')
   if (!s) return fail('回答を入力するか、候補を選んでください。')
   if (
+    rule.id === 'swapcheck' &&
+    key === 'swapIssuer' &&
+    /^(?:アメリカ(?:合衆国)?|米国|USA|米国の免許|アメリカの免許|ワシントン)$/i.test(s)
+  )
+    return fail(
+      '米国は州によって扱いが変わります。免許を発給した州を選んでください。ワシントン州とワシントンDCも扱いが異なります。',
+    )
+  if (
     rule.id === 'visitperiod' &&
     key === 'termPaper' &&
     /^(?:外国の)?(?:国際(?:運転)?免許(?:証)?|IDP)$/i.test(s)
@@ -214,6 +222,15 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const unit = field.unit
     const label = field.label.normalize('NFKC').replace(/\s/g, '')
     if (s.startsWith(label)) s = s.slice(label.length).replace(/^(?:は|が|:)/, '')
+    if (rule.id === 'swapstay' && key === 'stayDays')
+      s = s.replace(/^(?:合計|通算)/, '').replace(/日間$/, '日')
+    if (rule.id === 'swapmarks' && key === 'swapCorrect')
+      s = s
+        .replace(/^50問中/, '')
+        .replace(/(?:正解|正答)(?:した)?$/, '')
+        .replace(/^(?:正解|正答)(?:は|が)?/, '')
+    if (rule.id === 'swapmarks' && key === 'swapScore')
+      s = s.replace(/^100点(?:満点)?中/, '').replace(/ポイント$/, '点')
     if (rule.id === 'visitweeks' && key === 'gestation') s = s.replace(/^妊娠(?:第)?/, '')
     if (rule.id === 'strikevote' && key === 'voteYes') s = s.replace(/票$/, '人')
     if (unit === '人') {

@@ -1,9 +1,12 @@
 import { fieldError, type Rule, type Facts } from '../engine.ts'
+import { drivingAndExchange } from '../router/exchange.ts'
+import { exchangeFacts, exchangeReplies } from './exchange-inputs.ts'
 import { visitorFacts, visitorReplies } from './visitor-inputs.ts'
 import { internationalIds } from '../router/international.ts'
 import { cargoNumber } from './cargo-inputs.ts'
 
 export const internationalReplies: Record<string, Record<string, string[]>> = {
+  ...exchangeReplies,
   ...visitorReplies,
   'idpissue.domesticClass': {
     car: ['普通', '普通免許', '普通自動車免許', '普通二種', '普通二種免許', '普通第一種', '普通一種'],
@@ -225,7 +228,10 @@ function picture(q: string, rule: Rule) {
 }
 export function internationalFacts(rule: Rule, text: string): Facts | undefined {
   if (!internationalIds.has(rule.id)) return
-  const visit = visitorFacts(rule.id, text)
+  const split = drivingAndExchange(text.normalize('NFKC').replace(/\s/g, ''))
+  const change = exchangeFacts(rule.id, split?.other ?? text)
+  if (change) return change
+  const visit = visitorFacts(rule.id, split?.driving ?? text)
   if (visit) return visit
   if (!text || unsure.test(text.normalize('NFKC').replace(/しか(?:持|も)って(?:い)?ない/g, 'しか'))) return {}
   const q = text.normalize('NFKC').replace(/\s/g, '')

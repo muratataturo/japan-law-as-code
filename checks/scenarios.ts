@@ -7,6 +7,7 @@ import { copiesSuites } from './copies.ts'
 import { cargoSuites } from './cargo.ts'
 import { roadsideSuites } from './roadside.ts'
 import { garageSuites } from './garage.ts'
+import { exchangeSuites } from './exchange.ts'
 import { visitorSuites } from './visitors.ts'
 import { internationalSuites } from './international.ts'
 import { dailySuite } from './basic-benefit.ts'
@@ -932,6 +933,7 @@ const suites: Suite[] = [
   ...roadsideSuites.map((s) => ({ ...s, source: 'checks/roadside.ts' })),
   ...garageSuites.map((s) => ({ ...s, source: 'checks/garage.ts' })),
   weeklySuite,
+  ...exchangeSuites,
   ...visitorSuites,
   ...internationalSuites,
   dailySuite,

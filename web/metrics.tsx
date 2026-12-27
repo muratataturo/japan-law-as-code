@@ -2,6 +2,7 @@ import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
 import { collectionIds } from '../src/router/collection.ts'
+import { ExchangeResult, showExchange } from './consult/exchange.tsx'
 import { VisitorResult } from './consult/visitors.tsx'
 import { PermitResult } from './consult/international.tsx'
 import { BasicBenefitResult } from './consult/basic-benefit.tsx'
@@ -16,6 +17,7 @@ import { metricLabel, metricValue, compareAmount } from './measurements.ts'
 export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
+  if (showExchange(d)) return <ExchangeResult decision={d} facts={facts} />
   if (
     (d.rule === 'visitperiod' && d.values.through) ||
     (d.rule === 'visitdocs' && (d.status === 'met' || d.status === 'unmet'))

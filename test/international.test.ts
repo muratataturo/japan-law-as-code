@@ -48,7 +48,6 @@ test('渡航・入国の向きと申請の目的が分からないときは選�
 })
 test('同じ免許の語を含む、別の申請・否定・他の資格を割り込ませない', () => {
   for (const s of [
-    '外国で国際免許を取得。日本の運転免許に切り替えたい',
     '教員免許で国際免許取れますか',
     '国際免許ではなく国内の免許を申請するには？',
     '国際免許を再交付する場合の費用',
@@ -67,6 +66,7 @@ test('同じ免許の語を含む、別の申請・否定・他の資格を割�
   }
   assert.deepEqual(selected('国際免許を持っていますが、日本ではいつまで使えますか'), ['visitperiod'])
   assert.deepEqual(selected('国際免許で日本で車を運転できる？'), [])
+  assert.deepEqual(advice('外国で国際免許を取得。日本の運転免許に切り替えたい'), ['swap-idp'])
   assert.deepEqual(advice('国際免許で日本で車を運転できる？'), ['idp-arrival'])
   assert.deepEqual(advice('海外旅行でレンタカーを借りたい。マイナ免許証だけで大丈夫？'), [
     'idp-abroad',
