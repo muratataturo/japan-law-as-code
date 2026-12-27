@@ -143,7 +143,12 @@ function marks(q: string) {
     )
   )
     return f
-  if (know && !/問中(?!\d+問)|(?:[0-9]+)(?:%|パーセント|割)(?:正解|正答)/.test(q)) {
+  if (
+    know &&
+    !/問中(?!(?:の)?(?:正解|正答)数(?:は|が|:)?\d+問|\d+問)|(?:[0-9]+)(?:%|パーセント|割)(?:正解|正答)/.test(
+      q,
+    )
+  ) {
     const n = unique(q, /(?:^|[^0-9.])([0-9]{1,3})問(?:に|を)?(?:正解|正答)/g, 50)
     const m = unique(q, /(?:正解|正答)(?:は|が|数は|数が)?([0-9]{1,3})問/g, 50)
     const any = n ?? m
@@ -190,6 +195,20 @@ function stay(q: string) {
   })
   if (category) f.swapClass = category
   if ((category && category !== 'first') || margin.test(q)) return f
+  // A recorded total can populate the days field. The user still chooses
+  // the evidence and the 90-day comparison before it is used.
+  const recorded =
+    /(?:証明|立証)できる(?:免許)?(?:発給|発行)(?:国|地域)(?:で|における)?(?:の)?(?:滞在の)?(?:通算|合計)(?:滞在)?日数(?:は|が|:)?([0-9]{1,5})日(?:間)?(?:です|でした)?(?:[。!?]|$)/.exec(
+      q,
+    )
+  if (
+    recorded &&
+    q.match(/[0-9]+日/g)?.length === 1 &&
+    !/取得前|前も|前を含|有効期間外|不足|証明できない|でな|訂正|仮定|かもしれ/.test(q) &&
+    Number(recorded[1]) <= 40000
+  ) {
+    f.stayDays = Number(recorded[1])
+  }
   const qualified =
     /(?:免許(?:取得|交付)後|免許を取った後|取得後)(?:、|の)?(?:に|で)?(?:免許の)?(?:有効期間(?:内|中)(?:に|の|、)?|有効な間に)?(?:免許)?(?:発給|発行|交付)(?:国|地域)(?:に|で|の)(?:の)?(?:滞在(?:期間|日数)?(?:は|が)?)?(?:合計|通算)?/.exec(
       q,

@@ -202,3 +202,21 @@ test('他の手続の日数や金額を使わず、複合28問で明示と空欄
   assert.deepEqual(proposals(getRule('rejob')!, q), { jobDaily: 4000, benefitDays: 90, daysLeft: 90 })
   assert.deepEqual(proposals(getRule('rejob')!, q.replace('残り90日', '残り90日以下')), {})
 })
+
+test('項目名で伝えた証明済みの日数と正解数を拾い、範囲や否定のある値は残さない', () => {
+  const days = '証明できる発給国での通算日数は60日です'
+  assert.deepEqual(proposals(stay, days), { stayDays: 60 })
+  for (const q of [
+    '取得前を含む' + days,
+    days.replace('60日', '約60日'),
+    days.replace('60日', '60日以上'),
+    days.replace('60日', '60日ではない'),
+    days + '。実は70日です',
+    days.replace('60日', '60日か61日'),
+  ])
+    assert.equal(proposals(stay, q).stayDays, undefined, q)
+  const q = '50問中の正解数は44問です'
+  assert.deepEqual(proposals(marks, q), { swapPart: 'knowledge', swapCorrect: 44 })
+  assert.equal(proposals(marks, q.replace('50問', '10問')).swapCorrect, undefined)
+  assert.equal(proposals(marks, q.replace('44問', '44問程度')).swapCorrect, undefined)
+})
