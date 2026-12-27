@@ -523,6 +523,13 @@ export function topicsFor(question: string): Intake {
   }
   const life = lifeRequests(s)
   medicalTopics(s, topics, notices, withheld, life)
+  if (
+    (life.hints.has('nhiloss') || life.hints.has('nhispan') || life.hints.has('nhiincome')) &&
+    !/更新|適法|違法|不当|予告|無期|正当|有効|無効|可否|許され|撤回|解雇でき|雇い?止め(?:は|が|を)/.test(s)
+  ) {
+    const notice = notices.findIndex((text) => text.startsWith('雇止めの可否'))
+    if (notice >= 0) notices.splice(notice, 1)
+  }
   for (const [id, label] of life.hints)
     if (billingIds.has(id) && !withheld.includes(id)) topics.set(id, label)
   // An employer's filing after a resignation does not by itself ask about the

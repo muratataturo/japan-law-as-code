@@ -207,6 +207,10 @@ test('手続・再加入・割合の説明と試算を区別し、他の制度�
   }
 })
 test('40件の複合相談で別の所得、日付、雇用保険の項目への混入を防ぐ', () => {
+  assert.deepEqual(picked('退職後は国保と任意継続のどちらが安い？'), [])
+  assert.deepEqual(picked('退職で国保の離職軽減を受けられる？任意継続と比較したい'), ['nhiloss'])
+  assert.equal(begin('雇い止めで国民健康保険の減免は受けられますか？').kind, 'dialog')
+  assert.ok(guidesFor('雇い止めは違法？国保料の離職軽減は対象？').some((g) => g.id === 'work-renewal'))
   assert.equal(pairs.length, 40)
   const fields = pairs.flatMap((x) => {
     const result = inspectQuestion(x)

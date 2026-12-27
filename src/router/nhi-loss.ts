@@ -24,6 +24,12 @@ export function lossRequest(
   stop: Set<string>,
 ) {
   if (
+    /任意継続/.test(q) &&
+    /どちら|どっち|比較|比べ|安い方/.test(q) &&
+    !/非自発|離職理由|失業軽減|軽減|減免|免除/.test(q)
+  )
+    return false
+  if (
     !separation.test(q) ||
     (!relief.test(q) &&
       !/(?:国保|国民健康保険料?).{0,15}(?:離職(?:理由|コード)|非自発的失業)|(?:離職(?:理由|コード)|非自発的失業).{0,15}(?:国保|国民健康保険)/.test(
