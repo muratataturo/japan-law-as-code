@@ -807,3 +807,106 @@
     min-height: 37px;
   }
 }
+.n9-round,
+.n9-review-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+.n9-round {
+  margin: 0 0 16px;
+}
+.n9-round nav {
+  padding: 3px;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 100%;
+  border-radius: 12px;
+  background: #e7eee9;
+}
+.n9-round nav a,
+.n9-review-links button {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: 650;
+  padding: 0 clamp(12px, 2vw, 20px);
+  min-height: 44px;
+  border-radius: 9px;
+  color: #36564c;
+  white-space: nowrap;
+}
+.n9-round nav a[aria-current] {
+  color: #114932;
+  background: #fff;
+  box-shadow: 0 1px 4px #183c2a1f;
+}
+.n9-round nav a:not([aria-current]):hover {
+  background: #f7faf8;
+}
+.n9-round > span {
+  font-size: 13px;
+  color: var(--quiet9);
+}
+.n9-round > span a {
+  color: var(--brand);
+  font-family: ui-monospace, monospace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.n9-review-links {
+  margin: -7px 0 28px;
+  padding: 14px var(--pad9);
+  background: #edf3f6;
+  border-radius: 13px;
+  color: #274558;
+}
+.n9-review-links div {
+  flex: 1 1 290px;
+}
+.n9-review-links strong {
+  font-size: 15px;
+}
+.n9-review-links p {
+  font-size: 14px;
+  line-height: 1.72;
+  margin: 3px 0 0;
+  text-wrap: pretty;
+}
+.n9-review-links button {
+  border: 1px solid #c4d5dd;
+  background: #fff;
+  color: #193c52;
+}
+.n9-review-links button:hover {
+  background: #fcfeff;
+  border-color: #194663;
+}
+.n9-entry .n9-postnote {
+  background: #eef4f7;
+  color: #1d4158;
+  padding: 14px 17px;
+  border-radius: 9px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+.n9-entry .n9-postnote strong {
+  display: block;
+  color: #144561;
+}
+@media (max-width: 540px) {
+  .n9-round nav,
+  .n9-review-links button {
+    width: 100%;
+  }
+  .n9-round nav a {
+    padding-inline: 6px;
+  }
+  .n9-round > span {
+    font-size: 12px;
+  }
+}

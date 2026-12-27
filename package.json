@@ -60,6 +60,7 @@
     "external:ninth": "node scripts/sample-ninth.ts",
     "external:ninth:practice": "node scripts/practice-ninth.ts",
     "external:ninth:replay": "node scripts/replay-ninth.ts first",
+    "external:ninth:confirm": "node scripts/replay-ninth.ts reserve",
     "external:eighth": "node scripts/sample-eighth.ts",
     "external:eighth:practice": "node scripts/practice-eighth.ts",
     "external:eighth:replay": "node scripts/replay-eighth.ts",

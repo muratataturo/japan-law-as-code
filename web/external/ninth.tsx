@@ -33,6 +33,7 @@ import {
   text9,
   ratio9,
   percent9,
+  method9,
   filters9,
 } from './ninth-data.ts'
 import NinthRecord, { Status9 } from './ninth-record.tsx'
@@ -185,11 +186,15 @@ function Snapshot({
               <External href={base + '/tree/' + data.report.candidate}>
                 対象版 {data.report.candidate.slice(0, 7)}
               </External>
-              <External href={base + '/blob/' + data.report.labels + '/docs/ninth-labels.md'}>
-                採点基準
-              </External>
+              <External href={base + '/blob/' + data.report.labels + method9(data.side)}>採点基準</External>
               <External href={github('docs/ninth-sample.md')}>全資料と除外記録</External>
-              <External href={github('docs/ninth-results.md')}>検証の再現</External>
+              <External
+                href={github(
+                  data.side === 'reserve' ? 'docs/ninth-confirm-results.md' : 'docs/ninth-results.md',
+                )}
+              >
+                検証の再現
+              </External>
             </div>
           </div>
         </details>
@@ -247,9 +252,11 @@ export default function Ninth({ data, group, initial }: Props) {
     ? ['all', 'direct', 'one', 'failed']
     : ['all', 'miss', 'extra', 'ask', 'field']
   const available = (Object.keys(filters9) as Filter9[]).filter((x) =>
-    paired
-      ? !['full', 'partial', 'clarify', 'outside', 'unsafe', 'ask', 'skip'].includes(x)
-      : !['one', 'aligned', 'changed'].includes(x),
+    x === 'annotated'
+      ? data.side === 'reserve'
+      : paired
+        ? !['full', 'partial', 'clarify', 'outside', 'unsafe', 'ask', 'skip'].includes(x)
+        : !['one', 'aligned', 'changed'].includes(x),
   )
   const total = (f: Filter9) => matched.filter((r) => matches9(r, f)).length
   function clear() {
@@ -270,6 +277,26 @@ export default function Ninth({ data, group, initial }: Props) {
           この分野に指定の記録がありません。<a href={data.root}>全分野に戻る</a>
         </p>
       )}
+      <div className="n9-round">
+        <nav aria-label="第9回の資料">
+          <a
+            aria-current={data.side === 'first' ? 'page' : undefined}
+            href={'#results/unknown/ninth' + (scope === 'single' ? '' : '/' + scope)}
+          >
+            初回 <strong>210問</strong>
+          </a>
+          <a
+            aria-current={data.side === 'reserve' ? 'page' : undefined}
+            href={'#results/unknown/ninth-confirm' + (scope === 'single' ? '' : '/' + scope)}
+          >
+            別資料 <strong>212問</strong>
+          </a>
+        </nav>
+        <span>
+          比較版 <a href={base + '/tree/' + data.report.reference}>{data.report.reference.slice(0, 7)}</a> →
+          対象版 <a href={base + '/tree/' + data.report.candidate}>{data.report.candidate.slice(0, 7)}</a>
+        </span>
+      </div>
       <nav className="n9-nav" aria-label="調べる分野">
         {keys9.map((k, i) => {
           const Icon = icons[i]
@@ -283,6 +310,19 @@ export default function Ninth({ data, group, initial }: Props) {
         })}
       </nav>
       <Snapshot data={data} rows={sourceRows} paired={paired} select={(k) => reset(k, true)} />
+      {data.side === 'reserve' && sourceRows.some((x) => matches9(x, 'annotated')) && (
+        <aside className="n9-review-links">
+          <div>
+            <strong>採点を読み解く</strong>
+            <p>期待した答えに別の案内が加わると不一致になります。採点後の見直しと元の判定を比べられます。</p>
+          </div>
+          <button type="button" onClick={() => reset('annotated', true)}>
+            注記のある{sourceRows.filter((x) => matches9(x, 'annotated')).length}
+            {unit}
+            <ArrowDownRight size={16} aria-hidden />
+          </button>
+        </aside>
+      )}
       <section className="n9-records" ref={list} tabIndex={-1} aria-label="質問と応答を探す">
         <div className="n9-head">
           <h2>

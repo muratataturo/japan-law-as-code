@@ -11,7 +11,17 @@ import {
 import { formatValue } from '../../src/consult/options.ts'
 import type { Comparison9, Grade9, Original9, Part9, Version9 } from '../../checks/external/ninth-grade.ts'
 import { base, CopyButton, Dialog, External, downloadJson } from '../ui.tsx'
-import { type Book9, type Study9, labels9, source9, tags9, outcome9, text9, topics9 } from './ninth-data.ts'
+import {
+  type Book9,
+  type Study9,
+  labels9,
+  source9,
+  gradingNote,
+  tags9,
+  outcome9,
+  text9,
+  topics9,
+} from './ninth-data.ts'
 import './ninth-record.css'
 
 export function Status9({ grade }: { grade: Grade9 }) {
@@ -195,6 +205,12 @@ function RecordPart({
         <p className="n9-gap">
           <strong>残る論点</strong>
           {t.gap}
+        </p>
+      )}
+      {gradingNote(t) && (
+        <p className="n9-gap n9-postnote">
+          <strong>採点後の注記</strong>
+          {gradingNote(t)} 事前の期待値と点数は変更していません。
         </p>
       )}
       {mismatch.length > 0 && showFields(mismatch)}
