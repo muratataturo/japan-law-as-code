@@ -62,7 +62,7 @@ test('支払・設置費・位置検索・別の主体・横断歩道を通過�
     '小学生の集団登校で歩く歩道のルールは？',
     '歩行者信号が点滅したときは斜め横断できる？',
     '左折車と横断中の自転車の優先順位は？',
-    '一時停止を無視したら減点は何点？',
+    '一時停止の道路標示の塗り直し費用は？',
     '止まれの標識の設置基準を教えて',
     '自動運転機能で止まれの標識を検出する方法は？',
     '高速道路は徐行の義務がありますか？',
@@ -87,6 +87,7 @@ test('支払・設置費・位置検索・別の主体・横断歩道を通過�
   assert.deepEqual(observe('歩行者は赤信号でも横断歩道を渡れる？').selected, ['lightphase'])
   assert.deepEqual(observe('路線バスが発車するとき後ろの車は優先する？').selected, ['busstart'])
   assert.deepEqual(observe('交差点で追い越しを禁止している範囲は？').selected, ['passzone'])
+  assert.deepEqual(observe('一時停止を無視したら減点は何点？').selected, ['stoprate'])
   assert.equal(negatives.length, 55)
   for (const q of negatives) assert.deepEqual(observe(q).selected, [], q)
   for (const i of [6, 24, 26, 27, 43, 45])

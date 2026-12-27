@@ -1,3 +1,4 @@
+import { jsonFile } from '../src/log-file.ts'
 import { ParkingTable } from './parking-table.tsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -526,7 +527,7 @@ export function ExamplePicker({
   )
 }
 export function downloadJson(data: unknown, filename: string) {
-  downloadFile(JSON.stringify(data, null, 2) + '\n', filename + '.json', 'application/json')
+  downloadFile(jsonFile(data), filename + '.json', 'application/json')
 }
 export function downloadFile(content: string, filename: string, type: string) {
   const a = document.createElement('a')

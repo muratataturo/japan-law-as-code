@@ -1,3 +1,4 @@
+import { jsonFile, maxLogBytes } from '../src/log-file.ts'
 import { readFileSync } from 'node:fs'
 import type { TaxChoice } from '../src/consult/plan/tax-sum.ts'
 import { issueLinked } from '../src/consult/plan/family-record.ts'
@@ -11,11 +12,11 @@ import { checkMessages, verifyFile } from '../src/check-log.ts'
 
 const [command, arg] = process.argv.slice(2)
 function output(data: unknown) {
-  console.log(JSON.stringify(data, null, 2))
+  process.stdout.write(jsonFile(data))
 }
-function load(path: string): unknown {
+function load(path: string, limit = 1_000_000): unknown {
   const bytes = readFileSync(path === '-' ? 0 : path)
-  if (bytes.byteLength > 1_000_000) throw new Error('1MB を超えるファイルです。')
+  if (bytes.byteLength > limit) throw new Error(limit / 1_000_000 + 'MB を超えるファイルです。')
   return JSON.parse(bytes.toString('utf8'))
 }
 try {
@@ -67,14 +68,14 @@ try {
       ),
     )
   } else if (command === 'compare') {
-    const raw = load(arg)
+    const raw = load(arg, maxLogBytes)
     const { kind, result } = await verifyFile(raw, engineId, undefined, consultId)
     if (result !== 'version' || kind === 'check' || kind === 'consult')
       throw Error('異なる版の判定ログまたはレビュー付き判定ログを指定してください。')
     const receipt = kind === 'receipt' ? raw : (raw as { receipt: unknown }).receipt
     output(await compareVersions(receipt, engineId))
   } else if (command === 'verify') {
-    const raw = load(arg)
+    const raw = load(arg, maxLogBytes)
     const { kind, result } = await verifyFile(raw, engineId, undefined, consultId)
     output({
       result,

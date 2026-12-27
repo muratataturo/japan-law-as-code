@@ -3,6 +3,7 @@ import test from 'node:test'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
+import { jsonFile } from '../src/log-file.ts'
 import { verifyFile, maxLogBytes } from '../src/check-log.ts'
 import { digest, replay } from '../src/receipt.ts'
 import { confirmedInputs, issueConsult, verifyConsult } from '../src/consult/plan/record.ts'
@@ -19,8 +20,9 @@ test('全テーマの記録が同じ入力から再現でき、履歴の容量�
     facts: examples.find((e) => e.rule === r.id && ['met', 'unmet', 'calculated'].includes(e.status))!.facts,
   }))
   const record = await issue([...entries, pay])
-  const file = JSON.stringify(record, null, 2)
-  assert.ok(Buffer.byteLength(file) + 1 <= maxLogBytes)
+  const file = jsonFile(record)
+  assert.ok(Buffer.byteLength(file) <= maxLogBytes)
+  assert.deepEqual(JSON.parse(file), record)
   assert.deepEqual(await verifyFile(JSON.parse(file), engineId, undefined, consultId), {
     kind: 'consult',
     result: 'match',
@@ -38,6 +40,20 @@ test('全テーマの記録が同じ入力から再現でき、履歴の容量�
     for (const id of step.sources) assert.match(t.references.sources[id].sha256, /^[a-f0-9]{64}$/)
   assert.deepEqual(await issue(JSON.parse(file).inputs), record)
 })
+test('ログ書き出しは改行込みのUTF-8バイトで境界を判定し、超過時は値を変えず空白を省く', () => {
+  const pretty = (data: unknown) => JSON.stringify(data, null, 2) + '\n'
+  const small = { label: '根拠と入力', value: 0 }
+  assert.equal(jsonFile(small), pretty(small))
+  const spare = maxLogBytes - Buffer.byteLength(pretty(small))
+  const edge = { ...small, label: small.label + '法'.repeat(Math.floor(spare / 3)) + 'a'.repeat(spare % 3) }
+  assert.equal(Buffer.byteLength(jsonFile(edge)), maxLogBytes)
+  const over = { ...edge, label: edge.label + 'b' }
+  const saved = jsonFile(over)
+  assert.ok(Buffer.byteLength(saved) <= maxLogBytes)
+  assert.equal(saved, JSON.stringify(over) + '\n')
+  assert.ok(JSON.parse(saved).label === over.label)
+})
+
 test('原文と未確定値を除外し、保留・0円・個別確認を分ける', async () => {
   const q = '自由記述を記録しない。年収5000万の税金と贈与税、休憩は？'
   let p = focusTopic(createPlan(q, ['salary', 'gift', 'break']), 'salary')
