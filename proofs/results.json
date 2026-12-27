@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 1178,
-  "rows": 3885096,
+  "theorems": 1194,
+  "rows": 3926372,
   "counts": {
+    "pointcarry": 41070,
+    "pointnotice": 200,
+    "pointdoc": 6,
     "sigrate": 27,
     "stoprate": 34,
     "gaprate": 27,
@@ -695,6 +698,9 @@
     "penwindow": 4384,
     "penyear": 2434,
     "period": 41629,
+    "pointcarry": 41070,
+    "pointdoc": 6,
+    "pointnotice": 200,
     "postpartum": 1460,
     "powercheck": 27,
     "pregend": 16,
@@ -824,6 +830,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "ff59a3731e0566cdcb8e8f1d12b55509b934c632de9812523a5b143e67c50ab4",
-  "witnessHash": "f06971cc66a97ecb8a50bc5f52285cf8f10ea4859b0ac0aec3e602e0726916d2"
+  "proofHash": "eff4bc9266fe6cb587c74175a994f82cf9c9dc08be8ca4ef4f89e7996a3ccc47",
+  "witnessHash": "d831dfe2dbf6f210fe1c5ce77419c0fcc1c6fce4126f816548ad3a0cf6625746"
 }

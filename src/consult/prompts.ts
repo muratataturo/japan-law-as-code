@@ -443,6 +443,20 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  pointcarry: {
+    creditGoal: '一般的な条件を読みますか？ それとも自分の条件で確認しますか？',
+    creditScope: '運転免許と違反について、どれが当てはまりますか？',
+    creditAfter: '前回の後、無事故・無違反でどれだけの期間が過ぎましたか？',
+    creditOld: '前回の違反1件は何点でしたか？',
+    creditBefore: '前回の直前まで、有効な免許で2年以上無事故・無違反・無処分でしたか？',
+    creditNew: '今回の違反1件は何点でしたか？',
+  },
+  pointdoc: { creditRecord: 'どの記録を確認したいですか？' },
+  pointnotice: {
+    creditNotice: '分かっている書面や、知りたい内容を選んでください。',
+    creditHistory: '行政処分の前歴は何回ですか？',
+    noticeTotal: '今回の違反を含めた累積点数は何点ですか？',
+  },
   speedfine: {
     paceUse: '通常の1件として反則金と基礎点数の表を見ますか？',
     paceMode: '最高速度を超えた分が分かりますか？ 2つの速度からも計算できます。',

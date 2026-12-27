@@ -1665,6 +1665,60 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'pointcarry': {
+      equal(raw.length, 6)
+      const creditAfter = y < 3 ? 'early' : y < 12 ? 'middle' : 'year'
+      const f = {
+        creditScope: 'simple',
+        creditGoal: u ? 'pair' : 'prior',
+        creditAfter,
+        ...(u || creditAfter === 'middle' ? { creditOld: z } : {}),
+        ...(creditAfter === 'middle' && z < 4 ? { creditBefore: x < 24 ? 'short' : 'clear' } : {}),
+        ...(u ? { creditNew: u } : {}),
+      }
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : v ? 'unmet' : 'met')
+      const carryReason = ['add', 'year', 'quarter'][v]
+      const creditTotal = Number(raw[5])
+      if (!u) equal(creditTotal, v ? 0 : z)
+      assert.deepEqual(
+        { ...d.values },
+        { carryReason, ...(u ? { creditedOld: creditTotal - u, creditTotal } : {}) },
+        line,
+      )
+      break
+    }
+    case 'pointnotice': {
+      equal(raw.length, 3)
+      const d = decide(kind, {
+        creditNotice: 'case',
+        creditHistory: x === 0 ? 'none' : x === 1 ? 'once' : 'more',
+        ...(x < 2 ? { noticeTotal: y } : {}),
+      })
+      equal(d.status, z ? 'met' : 'unmet')
+      equal(d.values.noticeBasis, ['none', 'once', 'outside', 'outside'][x])
+      break
+    }
+    case 'pointdoc': {
+      equal(raw.length, 2)
+      const d = decide(kind, {
+        creditRecord: ['current', 'history', 'both', 'clear', 'returned', 'other'][x],
+      })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.pointCertificate, [undefined, 'current', 'history', 'both', 'clear'][y])
+      if (y)
+        equal(
+          d.headline,
+          [
+            '',
+            '累積点数等証明書',
+            '運転記録証明書',
+            '累積点数等証明書 と 運転記録証明書',
+            '無事故・無違反証明書',
+          ][y],
+        )
+      break
+    }
     case 'sigrate':
     case 'stoprate':
     case 'gaprate':
@@ -4080,6 +4134,9 @@ try {
     assert.equal(counts[id], 13)
   for (const id of ['sigrate', 'gaprate', 'winkrate']) assert.equal(counts[id], 27)
   for (const id of ['stoprate']) assert.equal(counts[id], 34)
+  assert.equal(counts.pointcarry, 37 * 37 * 5 * 6)
+  assert.equal(counts.pointnotice, 200)
+  assert.equal(counts.pointdoc, 6)
   assert.equal(counts.speedfine, 2 * 6 * 500 + 300 * 501)
   assert.equal(counts.followgap, 3)
   assert.equal(counts.highgap, 298 + 2 * 7)

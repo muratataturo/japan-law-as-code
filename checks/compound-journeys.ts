@@ -1,6 +1,7 @@
 import { spacingJourneys } from './spacing-consult.ts'
 import { velocityJourneys } from './velocity-consult.ts'
 import { offencesJourneys } from './offences-consult.ts'
+import { creditsJourneys } from './credits-consult.ts'
 import { passingJourneys } from './passing-consult.ts'
 import { movementJourneys } from './manoeuvre-consult.ts'
 import { reliefJourneys } from './pension-relief-consult.ts'
@@ -29,6 +30,7 @@ export const journeys: Journey[] = [
   ...spacingJourneys,
   ...velocityJourneys,
   ...offencesJourneys,
+  ...creditsJourneys,
   ...passingJourneys,
   ...movementJourneys,
   ...feeJourneys,

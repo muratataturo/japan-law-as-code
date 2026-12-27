@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { CreditBadge, showCredits } from './credits.tsx'
 import { OffenceBadge, OffenceNotice, showOffence } from './offences.tsx'
 import { VelocityNotice, showVelocity, VelocityBadge } from './velocity.tsx'
 import { SpacingNotice, SpacingBadge, showSpacing } from './spacing.tsx'
@@ -305,7 +306,9 @@ export function PlanBoard({
                     <span className="plan-label">
                       <strong>{rule.name}</strong>
                       {complete ? (
-                        showOffence(decision) ? (
+                        showCredits(decision) ? (
+                          <CreditBadge d={decision} />
+                        ) : showOffence(decision) ? (
                           <OffenceBadge />
                         ) : showVelocity(decision) ? (
                           <VelocityBadge d={decision} />

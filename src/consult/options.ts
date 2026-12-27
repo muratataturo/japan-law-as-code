@@ -258,6 +258,8 @@ const values: Record<string, Record<string, number[]>> = {
   carebreak: { familyCount: [1, 2, 3], careUsed: [0, 1, 3, 5] },
   careleave: { careDays: [14, 30, 60, 93, 94], careTimes: [1, 2, 3, 4] },
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
+  pointcarry: { creditOld: [1, 2, 3, 4, 5], creditNew: [1, 2, 3, 4, 5] },
+  pointnotice: { noticeTotal: [1, 2, 3, 4, 5, 6] },
   speedfine: {
     paceOver: [10, 15, 20, 25, 30, 35, 40, 50],
     paceLimit: [30, 40, 50, 60, 80, 100],

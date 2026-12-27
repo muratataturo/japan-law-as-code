@@ -1,17 +1,17 @@
 {
-  "engineId": "cebc4da0db92245a6ea60d2fadfafead6c0adf98b7daeb790bfed89a2bf9973e",
-  "overall": 13380189,
+  "engineId": "3607a51222300a15b6b7801748e54b499620f9f58675dcee762f6cac1a08d9d1",
+  "overall": 13380676,
   "counts": {
-    "unmet": 3078236,
-    "met": 3640774,
-    "review": 547712,
-    "missing": 36505,
-    "invalid": 414908,
-    "calculated": 5662054
+    "unmet": 3078435,
+    "met": 3640784,
+    "review": 547728,
+    "missing": 36538,
+    "invalid": 415040,
+    "calculated": 5662151
   },
-  "examples": 4957,
-  "exampleDigest": "6f63233d5295f32e4112e0f0f0ff5aa66e27a8a2a87cf632529e6cc5953ca731",
-  "scenariosHash": "90f55752051108411758476655386ea569dc0cdc3c3efc2b637eab08659de36c",
+  "examples": 5017,
+  "exampleDigest": "1d77f75a1fcf43949d6534e370dfd84b9c12699f0e42146da591651aaa878382",
+  "scenariosHash": "cdfe670de2405839eda32c35dcaa1aaf3c31d1b4855c481804867625e0ca3acf",
   "results": [
     {
       "rule": "wage",
@@ -5380,6 +5380,85 @@
         "traffic.20.3",
         "trafficOrder.33_2.3",
         "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "pointcarry",
+      "source": "checks/credits.ts",
+      "method": "前回の1〜5点と今回の1〜5点の全組に、前後の各期間を当てる。警視庁の2つの条件の該当と非該当、期間不明、古い入力の残存を検査。",
+      "rows": 248,
+      "counts": {
+        "calculated": 91,
+        "review": 12,
+        "invalid": 109,
+        "missing": 26,
+        "met": 6,
+        "unmet": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "invalid": 3,
+        "missing": 6,
+        "met": 8,
+        "unmet": 10
+      },
+      "sequenceHash": "635ffe9c7e691815f4e67f447f40b4ac75330e38c342f959d44696a62bb4e55f",
+      "refs": [
+        "traffic.103.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.38.5"
+      ]
+    },
+    {
+      "rule": "pointdoc",
+      "source": "checks/credits.ts",
+      "method": "証明書の3用途、両方、返納後、未確認の全選択肢と入力の欠落・範囲外。",
+      "rows": 12,
+      "counts": {
+        "calculated": 4,
+        "review": 2,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "288087306e8d3c881cbe52911c84dc1f4fe828dd7ebfdc74b59e688565fcc238",
+      "refs": [
+        "safetyCenter.29.1",
+        "safetyCenterRules.9.1"
+      ]
+    },
+    {
+      "rule": "pointnotice",
+      "source": "checks/credits.ts",
+      "method": "施行規則第8条の表にある2区分と累積1〜99点を全件照合。前歴2回以上、名称不明、対象と対象外の境界、不要欄も確認。",
+      "rows": 227,
+      "counts": {
+        "unmet": 195,
+        "met": 4,
+        "missing": 5,
+        "invalid": 19,
+        "review": 2,
+        "calculated": 2
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 4,
+        "missing": 100,
+        "invalid": 101,
+        "review": 210,
+        "calculated": 211
+      },
+      "sequenceHash": "9065ebbcc9661e6d149fd98e03288e49b5bb36673b41d31a76d08c89da1e0e1b",
+      "refs": [
+        "safetyCenter.29.1",
+        "safetyCenterRules.8.1",
+        "trafficOrder.33_2.3"
       ]
     },
     {

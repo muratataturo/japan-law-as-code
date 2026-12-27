@@ -888,6 +888,17 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  pointcarry: {
+    carryReason: ['前回分の扱い', '分類'],
+    creditedOld: ['加算する前回分', '点'],
+    creditTotal: ['2件での合計', '点'],
+  },
+  pointdoc: { pointCertificate: ['証明書の用途', '分類'] },
+  pointnotice: {
+    noticeBasis: ['確認した内容', '分類'],
+    noticeFrom: ['通知対象の下限', '点'],
+    noticeTo: ['通知対象の上限', '点'],
+  },
   speedfine: {
     streetFrom: ['一般道路で反則対象外となる超過幅', 'km/h'],
     expressFrom: ['高速道路で反則対象外となる超過幅', 'km/h'],
@@ -1109,6 +1120,25 @@ export function compareAmount(rule: string, key: string) {
   )
 }
 const roadLabels: Record<string, Record<string, string>> = {
+  pointcarry: {
+    conditions: '累積の原則と除外条件',
+    year: '1年で加算なし',
+    quarter: '前2年・1〜3点・後3か月で加算なし',
+    add: '加算する',
+  },
+  pointdoc: {
+    current: '現在の点数',
+    history: '違反・事故・処分の記録',
+    both: '点数と過去の記録',
+    clear: '無事故・無違反の期間',
+  },
+  pointnotice: {
+    letter: '届いた書面への対応',
+    list: '前歴ごとの通知対象',
+    none: '前歴なし',
+    once: '前歴1回',
+    outside: '前歴2回以上',
+  },
   tramstop: { stop: '後方で停止', slow: '左を徐行できる例外' },
   busstart: { yield: '進路変更を妨げない', abrupt: '急な操作が必要な場合の例外', signal: '発進の合図なし' },
   passcut: { insert: '前への割込みを禁止', across: '前を横切るのを禁止', side: '横に並ぶだけ' },

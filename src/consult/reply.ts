@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { creditReplies, creditReply } from './credits.ts'
 import { offenceReplies } from './offences.ts'
 import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
@@ -244,6 +245,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       Object.hasOwn(field.choices, 'other')
     )
       return { kind: 'answer', value: 'other' }
+    if (field.type === 'choice' && Object.hasOwn(creditReplies, rule.id + '.' + key)) {
+      for (const value of ['unknown', 'unsure', 'special', 'other'])
+        if (Object.hasOwn(field.choices, value)) return { kind: 'answer', value }
+    }
     if (rule.id === 'nhibill' && (key === 'filedExit' || key === 'familyNhi'))
       return { kind: 'answer', value: 'unknown' }
     return { kind: 'skip' }
@@ -262,7 +267,9 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (v === undefined && renewalAgeField(rule.id, key)) v = renewalAgeReply(key, s)
     if (v === undefined && rule.id === 'crashyears' && key === 'elapsed') v = certificatePeriod(s)
     if (v === undefined && rule.id === 'svcqual' && key === 'period') v = periodReply(s)
+    if (v === undefined && Object.hasOwn(creditReplies, rule.id + '.' + key)) v = creditReply(key, s)
     const replies =
+      creditReplies[rule.id + '.' + key] ??
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       offenceReplies[rule.id + '.' + key] ??

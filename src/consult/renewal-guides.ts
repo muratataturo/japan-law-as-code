@@ -84,7 +84,15 @@ export function renewalGuides(q: string) {
     return found
   }
   if (pastDeadline.test(q) && !notExpired.test(q)) {
-    if (!/罰金|罰則|欠格|失効させ|返納|違反点数/.test(q)) found.add('renew-expired')
+    if (
+      !/罰金|罰則|欠格|失効させ|返納|違反点数/.test(q) &&
+      !(
+        /点数|減点/.test(q) &&
+        /失効していた|失効していました/.test(q) &&
+        !/再取得|期限切れでも|更新の|更新は|運転しても/.test(q)
+      )
+    )
+      found.add('renew-expired')
     return found
   }
   if (notExpired.test(q) && /切れそう|経過しそう|更新方法|もうすぐ|更新を忘れない/.test(q))

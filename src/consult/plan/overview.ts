@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { creditIds } from '../../router/credits.ts'
 import { offenceIds } from '../../router/offences.ts'
 import { spacingIds } from '../../router/spacing.ts'
 import { passingIds } from '../../router/passing.ts'
@@ -530,6 +531,23 @@ const notes: Record<string, Overview> = {
   jobwait: [
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
+  ],
+  pointcarry: [
+    '原則は今回と過去3年以内の違反の点数を合計します。免許の有効な期間と前後の無違反期間により前回分を加算しない場合もあります。違反歴は残ります。',
+    'trafficOrder.33_2.3',
+    'trafficOrder.38.5',
+    'traffic.103.1',
+  ],
+  pointdoc: [
+    '現在の点数には累積点数等証明書、違反・事故・行政処分の履歴には運転記録証明書があります。この画面で本人の点数は照会できません。',
+    'safetyCenter.29.1',
+    'safetyCenterRules.9.1',
+  ],
+  pointnotice: [
+    '累積点数通知書は違反後の累積点数と行政処分の前歴によって通知の対象が決まります。手元の書面の正式名を確認してください。',
+    'safetyCenterRules.8.1',
+    'safetyCenter.29.1',
+    'trafficOrder.33_2.3',
   ],
   sigrate: [
     '赤色等と点滅は金額が異なります。黄色の灯火でも、安全に停止できない場合などの違反の成否はここでは判断しません。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
@@ -2520,6 +2538,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    creditIds.has(id) ||
     offenceIds.has(id) ||
     id === 'speedfine' ||
     spacingIds.has(id) ||

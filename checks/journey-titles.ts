@@ -1,6 +1,7 @@
 import { spacingTitles } from './spacing-consult.ts'
 import { velocityTitles } from './velocity-consult.ts'
 import { offencesTitles } from './offences-consult.ts'
+import { creditsTitles } from './credits-consult.ts'
 import { passingTitles } from './passing-consult.ts'
 import { movementTitles } from './manoeuvre-consult.ts'
 import { reliefTitles } from './pension-relief-consult.ts'
@@ -12,6 +13,7 @@ export const titles: Record<string, string> = {
   ...spacingTitles,
   ...velocityTitles,
   ...offencesTitles,
+  ...creditsTitles,
   ...passingTitles,
   ...movementTitles,
   ...feeTitles,
