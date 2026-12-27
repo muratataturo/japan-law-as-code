@@ -109,7 +109,7 @@ const rows: Row[] = [
     },
   },
   {
-    id: 'lane-left',
+    id: 'lane-sign-left',
     title: '左折に必要な場合と通常の優先違反',
     question: '左折のためにバス専用レーンに入るのはいい？それと路線バス等優先通行帯違反の反則金はいくら？',
     cases: ['buslane-left', 'priorityrate-car'],
@@ -304,7 +304,7 @@ const rows: Row[] = [
     },
   },
   {
-    id: 'lane-works',
+    id: 'lane-sign-works',
     title: '避けられない工事と手に持つスマホ',
     question: '普通車で工事でやむを得ず右折専用レーンを直進していい？それと普通車のながらスマホの反則金は？',
     cases: ['arrowlane-works', 'phonefine-holding-car'],
@@ -476,7 +476,7 @@ const rows: Row[] = [
     },
   },
   {
-    id: 'lane-two',
+    id: 'lane-sign-two',
     title: '自転車と大型車で異なる通行帯',
     question: '自転車の指定通行区分違反と大型車のけん引自動車本線車道通行帯違反は何点？',
     cases: ['arrowrate-bike', 'towrate-large'],
@@ -548,7 +548,7 @@ const rows: Row[] = [
     },
   },
   {
-    id: 'lane-unknown',
+    id: 'lane-sign-unknown',
     title: 'ラベルが分からない車と路面の指定',
     question: 'バス優先レーンの対象車両は？交差点の車線ごとの進行方向を守る必要がある？',
     cases: ['buslane-vehicle', 'arrowlane-unseen'],

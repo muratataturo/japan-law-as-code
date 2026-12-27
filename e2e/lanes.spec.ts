@@ -131,7 +131,7 @@ test('給与・通行の可否・仮定した反則金を分け、比較例の�
 })
 for (const [name, keys] of [
   ['給与・通行方法と反則金、車種ごとの問合せ', ['lane-trio', 'lane-mixed', 'lane-full']],
-  ['優先と専用、左折と通行帯違反', ['lane-priority', 'lane-only', 'lane-left']],
+  ['優先と専用、左折と通行帯違反', ['lane-priority', 'lane-only', 'lane-sign-left']],
   ['原付の二段階右折、直進、右左折', ['lane-turn', 'lane-straight', 'lane-short']],
   ['けん引と重量、速度超過の数値を切り分ける', ['lane-slow', 'lane-marked', 'lane-ton']],
   ['通行帯の指定と現場の例外を確認し、複数違反は合算しない', ['lane-all', 'lane-joint', 'lane-emergency']],
