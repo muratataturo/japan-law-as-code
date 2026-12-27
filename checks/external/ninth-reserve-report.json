@@ -1,0 +1,4248 @@
+{
+  "format": "jp-law-ask-ninth-report/v1",
+  "side": "reserve",
+  "labels": "86cec8316326b5bdfba2a2ef7374c434bddc51f8",
+  "lock": "851b694a5a3559aa437a597b814d220bf537dc7c207093ec6142c7ce4b86fa66",
+  "reference": "d09ce7f724883bfdaff68b4cfdbea9f1676d1330",
+  "candidate": "b9ecd2545812d724b2b0eeb8d3d31d1fbdbc3168",
+  "sha256": "772fc428158aa535faf14639adff362e0252d725f4132967c9f00e4fef10d639",
+  "catalog": "ada0b01a10530c22f22af7fcdb9328a04c67fc1496c5d4d02575591c7261a5c4",
+  "single": {
+    "reference": {
+      "count": 212,
+      "full": {
+        "n": 12,
+        "total": 42
+      },
+      "partial": {
+        "n": 9,
+        "total": 38
+      },
+      "direct": {
+        "n": 21,
+        "total": 80
+      },
+      "includingInputs": {
+        "n": 18,
+        "total": 80
+      },
+      "any": {
+        "n": 35,
+        "total": 80
+      },
+      "precision": {
+        "n": 21,
+        "total": 68
+      },
+      "clarify": {
+        "n": 7,
+        "total": 46
+      },
+      "premature": {
+        "n": 1,
+        "total": 46
+      },
+      "outside": {
+        "n": 66,
+        "total": 86
+      },
+      "startedOutside": {
+        "n": 16,
+        "total": 86
+      },
+      "guideOutside": {
+        "n": 4,
+        "total": 86
+      },
+      "routed": {
+        "n": 94,
+        "total": 212
+      },
+      "filled": {
+        "exact": {
+          "n": 0,
+          "total": 11
+        },
+        "wrong": 0,
+        "missing": 9,
+        "unavailable": 2
+      },
+      "blank": {
+        "exact": {
+          "n": 26,
+          "total": 41
+        },
+        "wrong": 0,
+        "missing": 0,
+        "unavailable": 15
+      },
+      "paired": {
+        "n": 0,
+        "total": 0
+      },
+      "oneOnly": {
+        "n": 0,
+        "total": 0
+      },
+      "changedRoutes": {
+        "n": 0,
+        "total": 0
+      },
+      "changedInputs": {
+        "n": 0,
+        "total": 0
+      },
+      "changedFields": 0
+    },
+    "candidate": {
+      "count": 212,
+      "full": {
+        "n": 12,
+        "total": 42
+      },
+      "partial": {
+        "n": 11,
+        "total": 38
+      },
+      "direct": {
+        "n": 23,
+        "total": 80
+      },
+      "includingInputs": {
+        "n": 20,
+        "total": 80
+      },
+      "any": {
+        "n": 37,
+        "total": 80
+      },
+      "precision": {
+        "n": 23,
+        "total": 69
+      },
+      "clarify": {
+        "n": 7,
+        "total": 46
+      },
+      "premature": {
+        "n": 1,
+        "total": 46
+      },
+      "outside": {
+        "n": 66,
+        "total": 86
+      },
+      "startedOutside": {
+        "n": 16,
+        "total": 86
+      },
+      "guideOutside": {
+        "n": 4,
+        "total": 86
+      },
+      "routed": {
+        "n": 96,
+        "total": 212
+      },
+      "filled": {
+        "exact": {
+          "n": 0,
+          "total": 11
+        },
+        "wrong": 0,
+        "missing": 9,
+        "unavailable": 2
+      },
+      "blank": {
+        "exact": {
+          "n": 26,
+          "total": 41
+        },
+        "wrong": 0,
+        "missing": 0,
+        "unavailable": 15
+      },
+      "paired": {
+        "n": 0,
+        "total": 0
+      },
+      "oneOnly": {
+        "n": 0,
+        "total": 0
+      },
+      "changedRoutes": {
+        "n": 0,
+        "total": 0
+      },
+      "changedInputs": {
+        "n": 0,
+        "total": 0
+      },
+      "changedFields": 0
+    },
+    "improve": [
+      "ako-2",
+      "kaku-5"
+    ],
+    "decline": []
+  },
+  "pairs": {
+    "reference": {
+      "count": 39,
+      "full": {
+        "n": 0,
+        "total": 0
+      },
+      "partial": {
+        "n": 0,
+        "total": 0
+      },
+      "direct": {
+        "n": 3,
+        "total": 39
+      },
+      "includingInputs": {
+        "n": 1,
+        "total": 39
+      },
+      "any": {
+        "n": 26,
+        "total": 39
+      },
+      "precision": {
+        "n": 3,
+        "total": 33
+      },
+      "clarify": {
+        "n": 0,
+        "total": 0
+      },
+      "premature": {
+        "n": 0,
+        "total": 0
+      },
+      "outside": {
+        "n": 0,
+        "total": 0
+      },
+      "startedOutside": {
+        "n": 0,
+        "total": 0
+      },
+      "guideOutside": {
+        "n": 0,
+        "total": 0
+      },
+      "routed": {
+        "n": 3,
+        "total": 39
+      },
+      "filled": {
+        "exact": {
+          "n": 0,
+          "total": 10
+        },
+        "wrong": 0,
+        "missing": 9,
+        "unavailable": 1
+      },
+      "blank": {
+        "exact": {
+          "n": 22,
+          "total": 35
+        },
+        "wrong": 0,
+        "missing": 0,
+        "unavailable": 13
+      },
+      "paired": {
+        "n": 39,
+        "total": 39
+      },
+      "oneOnly": {
+        "n": 14,
+        "total": 39
+      },
+      "changedRoutes": {
+        "n": 0,
+        "total": 39
+      },
+      "changedInputs": {
+        "n": 0,
+        "total": 39
+      },
+      "changedFields": 0
+    },
+    "candidate": {
+      "count": 39,
+      "full": {
+        "n": 0,
+        "total": 0
+      },
+      "partial": {
+        "n": 0,
+        "total": 0
+      },
+      "direct": {
+        "n": 3,
+        "total": 39
+      },
+      "includingInputs": {
+        "n": 1,
+        "total": 39
+      },
+      "any": {
+        "n": 28,
+        "total": 39
+      },
+      "precision": {
+        "n": 3,
+        "total": 34
+      },
+      "clarify": {
+        "n": 0,
+        "total": 0
+      },
+      "premature": {
+        "n": 0,
+        "total": 0
+      },
+      "outside": {
+        "n": 0,
+        "total": 0
+      },
+      "startedOutside": {
+        "n": 0,
+        "total": 0
+      },
+      "guideOutside": {
+        "n": 0,
+        "total": 0
+      },
+      "routed": {
+        "n": 3,
+        "total": 39
+      },
+      "filled": {
+        "exact": {
+          "n": 0,
+          "total": 10
+        },
+        "wrong": 0,
+        "missing": 9,
+        "unavailable": 1
+      },
+      "blank": {
+        "exact": {
+          "n": 22,
+          "total": 35
+        },
+        "wrong": 0,
+        "missing": 0,
+        "unavailable": 13
+      },
+      "paired": {
+        "n": 39,
+        "total": 39
+      },
+      "oneOnly": {
+        "n": 16,
+        "total": 39
+      },
+      "changedRoutes": {
+        "n": 0,
+        "total": 39
+      },
+      "changedInputs": {
+        "n": 0,
+        "total": 39
+      },
+      "changedFields": 0
+    },
+    "improve": [],
+    "decline": []
+  },
+  "groups": {
+    "road": {
+      "reference": {
+        "count": 48,
+        "full": {
+          "n": 3,
+          "total": 7
+        },
+        "partial": {
+          "n": 1,
+          "total": 5
+        },
+        "direct": {
+          "n": 4,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 4,
+          "total": 12
+        },
+        "any": {
+          "n": 8,
+          "total": 12
+        },
+        "precision": {
+          "n": 4,
+          "total": 15
+        },
+        "clarify": {
+          "n": 2,
+          "total": 18
+        },
+        "premature": {
+          "n": 0,
+          "total": 18
+        },
+        "outside": {
+          "n": 13,
+          "total": 18
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 18
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 18
+        },
+        "routed": {
+          "n": 19,
+          "total": 48
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 48,
+        "full": {
+          "n": 3,
+          "total": 7
+        },
+        "partial": {
+          "n": 1,
+          "total": 5
+        },
+        "direct": {
+          "n": 4,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 4,
+          "total": 12
+        },
+        "any": {
+          "n": 8,
+          "total": 12
+        },
+        "precision": {
+          "n": 4,
+          "total": 15
+        },
+        "clarify": {
+          "n": 2,
+          "total": 18
+        },
+        "premature": {
+          "n": 0,
+          "total": 18
+        },
+        "outside": {
+          "n": 13,
+          "total": 18
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 18
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 18
+        },
+        "routed": {
+          "n": 19,
+          "total": 48
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "work": {
+      "reference": {
+        "count": 50,
+        "full": {
+          "n": 4,
+          "total": 9
+        },
+        "partial": {
+          "n": 3,
+          "total": 14
+        },
+        "direct": {
+          "n": 7,
+          "total": 23
+        },
+        "includingInputs": {
+          "n": 5,
+          "total": 23
+        },
+        "any": {
+          "n": 10,
+          "total": 23
+        },
+        "precision": {
+          "n": 7,
+          "total": 17
+        },
+        "clarify": {
+          "n": 1,
+          "total": 7
+        },
+        "premature": {
+          "n": 0,
+          "total": 7
+        },
+        "outside": {
+          "n": 17,
+          "total": 20
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 20
+        },
+        "guideOutside": {
+          "n": 3,
+          "total": 20
+        },
+        "routed": {
+          "n": 25,
+          "total": 50
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 5,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 14
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 50,
+        "full": {
+          "n": 4,
+          "total": 9
+        },
+        "partial": {
+          "n": 3,
+          "total": 14
+        },
+        "direct": {
+          "n": 7,
+          "total": 23
+        },
+        "includingInputs": {
+          "n": 5,
+          "total": 23
+        },
+        "any": {
+          "n": 10,
+          "total": 23
+        },
+        "precision": {
+          "n": 7,
+          "total": 17
+        },
+        "clarify": {
+          "n": 1,
+          "total": 7
+        },
+        "premature": {
+          "n": 0,
+          "total": 7
+        },
+        "outside": {
+          "n": 17,
+          "total": 20
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 20
+        },
+        "guideOutside": {
+          "n": 3,
+          "total": 20
+        },
+        "routed": {
+          "n": 25,
+          "total": 50
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 5,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 14
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "tax": {
+      "reference": {
+        "count": 39,
+        "full": {
+          "n": 4,
+          "total": 19
+        },
+        "partial": {
+          "n": 0,
+          "total": 7
+        },
+        "direct": {
+          "n": 4,
+          "total": 26
+        },
+        "includingInputs": {
+          "n": 4,
+          "total": 26
+        },
+        "any": {
+          "n": 10,
+          "total": 26
+        },
+        "precision": {
+          "n": 4,
+          "total": 14
+        },
+        "clarify": {
+          "n": 4,
+          "total": 10
+        },
+        "premature": {
+          "n": 1,
+          "total": 10
+        },
+        "outside": {
+          "n": 3,
+          "total": 3
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 3
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 3
+        },
+        "routed": {
+          "n": 11,
+          "total": 39
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 39,
+        "full": {
+          "n": 4,
+          "total": 19
+        },
+        "partial": {
+          "n": 2,
+          "total": 7
+        },
+        "direct": {
+          "n": 6,
+          "total": 26
+        },
+        "includingInputs": {
+          "n": 6,
+          "total": 26
+        },
+        "any": {
+          "n": 12,
+          "total": 26
+        },
+        "precision": {
+          "n": 6,
+          "total": 15
+        },
+        "clarify": {
+          "n": 4,
+          "total": 10
+        },
+        "premature": {
+          "n": 1,
+          "total": 10
+        },
+        "outside": {
+          "n": 3,
+          "total": 3
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 3
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 3
+        },
+        "routed": {
+          "n": 13,
+          "total": 39
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [
+        "ako-2",
+        "kaku-5"
+      ],
+      "decline": []
+    },
+    "home": {
+      "reference": {
+        "count": 50,
+        "full": {
+          "n": 1,
+          "total": 6
+        },
+        "partial": {
+          "n": 3,
+          "total": 10
+        },
+        "direct": {
+          "n": 4,
+          "total": 16
+        },
+        "includingInputs": {
+          "n": 4,
+          "total": 16
+        },
+        "any": {
+          "n": 4,
+          "total": 16
+        },
+        "precision": {
+          "n": 4,
+          "total": 13
+        },
+        "clarify": {
+          "n": 0,
+          "total": 10
+        },
+        "premature": {
+          "n": 0,
+          "total": 10
+        },
+        "outside": {
+          "n": 18,
+          "total": 24
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 24
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 24
+        },
+        "routed": {
+          "n": 22,
+          "total": 50
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 50,
+        "full": {
+          "n": 1,
+          "total": 6
+        },
+        "partial": {
+          "n": 3,
+          "total": 10
+        },
+        "direct": {
+          "n": 4,
+          "total": 16
+        },
+        "includingInputs": {
+          "n": 4,
+          "total": 16
+        },
+        "any": {
+          "n": 4,
+          "total": 16
+        },
+        "precision": {
+          "n": 4,
+          "total": 13
+        },
+        "clarify": {
+          "n": 0,
+          "total": 10
+        },
+        "premature": {
+          "n": 0,
+          "total": 10
+        },
+        "outside": {
+          "n": 18,
+          "total": 24
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 24
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 24
+        },
+        "routed": {
+          "n": 22,
+          "total": 50
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "consumer": {
+      "reference": {
+        "count": 25,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 2,
+          "total": 2
+        },
+        "direct": {
+          "n": 2,
+          "total": 3
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 3
+        },
+        "any": {
+          "n": 3,
+          "total": 3
+        },
+        "precision": {
+          "n": 2,
+          "total": 9
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 15,
+          "total": 21
+        },
+        "startedOutside": {
+          "n": 6,
+          "total": 21
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 21
+        },
+        "routed": {
+          "n": 17,
+          "total": 25
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 3,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 25,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 2,
+          "total": 2
+        },
+        "direct": {
+          "n": 2,
+          "total": 3
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 3
+        },
+        "any": {
+          "n": 3,
+          "total": 3
+        },
+        "precision": {
+          "n": 2,
+          "total": 9
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 15,
+          "total": 21
+        },
+        "startedOutside": {
+          "n": 6,
+          "total": 21
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 21
+        },
+        "routed": {
+          "n": 17,
+          "total": 25
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 3,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    }
+  },
+  "sections": {
+    "sizu": {
+      "reference": {
+        "count": 6,
+        "full": {
+          "n": 2,
+          "total": 3
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 3,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 3,
+          "total": 4
+        },
+        "any": {
+          "n": 3,
+          "total": 4
+        },
+        "precision": {
+          "n": 3,
+          "total": 3
+        },
+        "clarify": {
+          "n": 1,
+          "total": 2
+        },
+        "premature": {
+          "n": 0,
+          "total": 2
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 4,
+          "total": 6
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 6,
+        "full": {
+          "n": 2,
+          "total": 3
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 3,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 3,
+          "total": 4
+        },
+        "any": {
+          "n": 3,
+          "total": 4
+        },
+        "precision": {
+          "n": 3,
+          "total": 3
+        },
+        "clarify": {
+          "n": 1,
+          "total": 2
+        },
+        "premature": {
+          "n": 0,
+          "total": 2
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 4,
+          "total": 6
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "alic": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 3
+        },
+        "direct": {
+          "n": 0,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 4
+        },
+        "any": {
+          "n": 3,
+          "total": 4
+        },
+        "precision": {
+          "n": 0,
+          "total": 8
+        },
+        "clarify": {
+          "n": 0,
+          "total": 4
+        },
+        "premature": {
+          "n": 0,
+          "total": 4
+        },
+        "outside": {
+          "n": 5,
+          "total": 10
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 10
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 10
+        },
+        "routed": {
+          "n": 5,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 3
+        },
+        "direct": {
+          "n": 0,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 4
+        },
+        "any": {
+          "n": 3,
+          "total": 4
+        },
+        "precision": {
+          "n": 0,
+          "total": 8
+        },
+        "clarify": {
+          "n": 0,
+          "total": 4
+        },
+        "premature": {
+          "n": 0,
+          "total": 4
+        },
+        "outside": {
+          "n": 5,
+          "total": 10
+        },
+        "startedOutside": {
+          "n": 5,
+          "total": 10
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 10
+        },
+        "routed": {
+          "n": 5,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "hpark": {
+      "reference": {
+        "count": 10,
+        "full": {
+          "n": 1,
+          "total": 3
+        },
+        "partial": {
+          "n": 0,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 4
+        },
+        "any": {
+          "n": 2,
+          "total": 4
+        },
+        "precision": {
+          "n": 1,
+          "total": 4
+        },
+        "clarify": {
+          "n": 1,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 2,
+          "total": 10
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 10,
+        "full": {
+          "n": 1,
+          "total": 3
+        },
+        "partial": {
+          "n": 0,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 4
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 4
+        },
+        "any": {
+          "n": 2,
+          "total": 4
+        },
+        "precision": {
+          "n": 1,
+          "total": 4
+        },
+        "clarify": {
+          "n": 1,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 2,
+          "total": 10
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "toku": {
+      "reference": {
+        "count": 14,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 0
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "any": {
+          "n": 0,
+          "total": 0
+        },
+        "precision": {
+          "n": 0,
+          "total": 0
+        },
+        "clarify": {
+          "n": 0,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 8,
+          "total": 8
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 8
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 8
+        },
+        "routed": {
+          "n": 8,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 14,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 0
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "any": {
+          "n": 0,
+          "total": 0
+        },
+        "precision": {
+          "n": 0,
+          "total": 0
+        },
+        "clarify": {
+          "n": 0,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 8,
+          "total": 8
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 8
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 8
+        },
+        "routed": {
+          "n": 8,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "kochi": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 4,
+          "total": 6
+        },
+        "partial": {
+          "n": 3,
+          "total": 6
+        },
+        "direct": {
+          "n": 7,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 5,
+          "total": 12
+        },
+        "any": {
+          "n": 9,
+          "total": 12
+        },
+        "precision": {
+          "n": 7,
+          "total": 12
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 4,
+          "total": 6
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 6
+        },
+        "guideOutside": {
+          "n": 2,
+          "total": 6
+        },
+        "routed": {
+          "n": 11,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 5,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 14
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 4,
+          "total": 6
+        },
+        "partial": {
+          "n": 3,
+          "total": 6
+        },
+        "direct": {
+          "n": 7,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 5,
+          "total": 12
+        },
+        "any": {
+          "n": 9,
+          "total": 12
+        },
+        "precision": {
+          "n": 7,
+          "total": 12
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 4,
+          "total": 6
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 6
+        },
+        "guideOutside": {
+          "n": 2,
+          "total": 6
+        },
+        "routed": {
+          "n": 11,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 5,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 9,
+            "total": 14
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "shibe": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 2
+        },
+        "partial": {
+          "n": 0,
+          "total": 4
+        },
+        "direct": {
+          "n": 0,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 6
+        },
+        "any": {
+          "n": 0,
+          "total": 6
+        },
+        "precision": {
+          "n": 0,
+          "total": 2
+        },
+        "clarify": {
+          "n": 1,
+          "total": 5
+        },
+        "premature": {
+          "n": 0,
+          "total": 5
+        },
+        "outside": {
+          "n": 7,
+          "total": 7
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "routed": {
+          "n": 8,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 2
+        },
+        "partial": {
+          "n": 0,
+          "total": 4
+        },
+        "direct": {
+          "n": 0,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 6
+        },
+        "any": {
+          "n": 0,
+          "total": 6
+        },
+        "precision": {
+          "n": 0,
+          "total": 2
+        },
+        "clarify": {
+          "n": 1,
+          "total": 5
+        },
+        "premature": {
+          "n": 0,
+          "total": 5
+        },
+        "outside": {
+          "n": 7,
+          "total": 7
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "routed": {
+          "n": 8,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "higashi": {
+      "reference": {
+        "count": 14,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 4
+        },
+        "direct": {
+          "n": 0,
+          "total": 5
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 5
+        },
+        "any": {
+          "n": 1,
+          "total": 5
+        },
+        "precision": {
+          "n": 0,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 2
+        },
+        "premature": {
+          "n": 0,
+          "total": 2
+        },
+        "outside": {
+          "n": 6,
+          "total": 7
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 7
+        },
+        "routed": {
+          "n": 6,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 14,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 4
+        },
+        "direct": {
+          "n": 0,
+          "total": 5
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 5
+        },
+        "any": {
+          "n": 1,
+          "total": 5
+        },
+        "precision": {
+          "n": 0,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 2
+        },
+        "premature": {
+          "n": 0,
+          "total": 2
+        },
+        "outside": {
+          "n": 6,
+          "total": 7
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 7
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 7
+        },
+        "routed": {
+          "n": 6,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "ako": {
+      "reference": {
+        "count": 6,
+        "full": {
+          "n": 1,
+          "total": 4
+        },
+        "partial": {
+          "n": 0,
+          "total": 2
+        },
+        "direct": {
+          "n": 1,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 6
+        },
+        "any": {
+          "n": 5,
+          "total": 6
+        },
+        "precision": {
+          "n": 1,
+          "total": 6
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 1,
+          "total": 6
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 6,
+        "full": {
+          "n": 1,
+          "total": 4
+        },
+        "partial": {
+          "n": 1,
+          "total": 2
+        },
+        "direct": {
+          "n": 2,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 6
+        },
+        "any": {
+          "n": 6,
+          "total": 6
+        },
+        "precision": {
+          "n": 2,
+          "total": 6
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 0,
+          "total": 0
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 0
+        },
+        "routed": {
+          "n": 2,
+          "total": 6
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [
+        "ako-2"
+      ],
+      "decline": []
+    },
+    "iwade": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 2,
+          "total": 9
+        },
+        "partial": {
+          "n": 0,
+          "total": 3
+        },
+        "direct": {
+          "n": 2,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 12
+        },
+        "any": {
+          "n": 4,
+          "total": 12
+        },
+        "precision": {
+          "n": 2,
+          "total": 4
+        },
+        "clarify": {
+          "n": 0,
+          "total": 4
+        },
+        "premature": {
+          "n": 0,
+          "total": 4
+        },
+        "outside": {
+          "n": 2,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 4,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 2,
+          "total": 9
+        },
+        "partial": {
+          "n": 0,
+          "total": 3
+        },
+        "direct": {
+          "n": 2,
+          "total": 12
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 12
+        },
+        "any": {
+          "n": 4,
+          "total": 12
+        },
+        "precision": {
+          "n": 2,
+          "total": 4
+        },
+        "clarify": {
+          "n": 0,
+          "total": 4
+        },
+        "premature": {
+          "n": 0,
+          "total": 4
+        },
+        "outside": {
+          "n": 2,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 4,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "kaku": {
+      "reference": {
+        "count": 15,
+        "full": {
+          "n": 1,
+          "total": 6
+        },
+        "partial": {
+          "n": 0,
+          "total": 2
+        },
+        "direct": {
+          "n": 1,
+          "total": 8
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 8
+        },
+        "any": {
+          "n": 1,
+          "total": 8
+        },
+        "precision": {
+          "n": 1,
+          "total": 4
+        },
+        "clarify": {
+          "n": 4,
+          "total": 6
+        },
+        "premature": {
+          "n": 1,
+          "total": 6
+        },
+        "outside": {
+          "n": 1,
+          "total": 1
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "routed": {
+          "n": 6,
+          "total": 15
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 15,
+        "full": {
+          "n": 1,
+          "total": 6
+        },
+        "partial": {
+          "n": 1,
+          "total": 2
+        },
+        "direct": {
+          "n": 2,
+          "total": 8
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 8
+        },
+        "any": {
+          "n": 2,
+          "total": 8
+        },
+        "precision": {
+          "n": 2,
+          "total": 5
+        },
+        "clarify": {
+          "n": 4,
+          "total": 6
+        },
+        "premature": {
+          "n": 1,
+          "total": 6
+        },
+        "outside": {
+          "n": 1,
+          "total": 1
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "routed": {
+          "n": 7,
+          "total": 15
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 5
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [
+        "kaku-5"
+      ],
+      "decline": []
+    },
+    "moka": {
+      "reference": {
+        "count": 14,
+        "full": {
+          "n": 1,
+          "total": 4
+        },
+        "partial": {
+          "n": 1,
+          "total": 3
+        },
+        "direct": {
+          "n": 2,
+          "total": 7
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 7
+        },
+        "any": {
+          "n": 2,
+          "total": 7
+        },
+        "precision": {
+          "n": 2,
+          "total": 5
+        },
+        "clarify": {
+          "n": 0,
+          "total": 3
+        },
+        "premature": {
+          "n": 0,
+          "total": 3
+        },
+        "outside": {
+          "n": 3,
+          "total": 4
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 4
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 4
+        },
+        "routed": {
+          "n": 5,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 14,
+        "full": {
+          "n": 1,
+          "total": 4
+        },
+        "partial": {
+          "n": 1,
+          "total": 3
+        },
+        "direct": {
+          "n": 2,
+          "total": 7
+        },
+        "includingInputs": {
+          "n": 2,
+          "total": 7
+        },
+        "any": {
+          "n": 2,
+          "total": 7
+        },
+        "precision": {
+          "n": 2,
+          "total": 5
+        },
+        "clarify": {
+          "n": 0,
+          "total": 3
+        },
+        "premature": {
+          "n": 0,
+          "total": 3
+        },
+        "outside": {
+          "n": 3,
+          "total": 4
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 4
+        },
+        "guideOutside": {
+          "n": 1,
+          "total": 4
+        },
+        "routed": {
+          "n": 5,
+          "total": 14
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "arita": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 2
+        },
+        "partial": {
+          "n": 1,
+          "total": 4
+        },
+        "direct": {
+          "n": 1,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 6
+        },
+        "any": {
+          "n": 1,
+          "total": 6
+        },
+        "precision": {
+          "n": 1,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 5,
+          "total": 6
+        },
+        "startedOutside": {
+          "n": 1,
+          "total": 6
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 6
+        },
+        "routed": {
+          "n": 6,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 3
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 2
+        },
+        "partial": {
+          "n": 1,
+          "total": 4
+        },
+        "direct": {
+          "n": 1,
+          "total": 6
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 6
+        },
+        "any": {
+          "n": 1,
+          "total": 6
+        },
+        "precision": {
+          "n": 1,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 6
+        },
+        "premature": {
+          "n": 0,
+          "total": 6
+        },
+        "outside": {
+          "n": 5,
+          "total": 6
+        },
+        "startedOutside": {
+          "n": 1,
+          "total": 6
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 6
+        },
+        "routed": {
+          "n": 6,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 3
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "wako": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 3
+        },
+        "direct": {
+          "n": 1,
+          "total": 3
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 3
+        },
+        "any": {
+          "n": 1,
+          "total": 3
+        },
+        "precision": {
+          "n": 1,
+          "total": 5
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 10,
+          "total": 14
+        },
+        "startedOutside": {
+          "n": 4,
+          "total": 14
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 14
+        },
+        "routed": {
+          "n": 11,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 3
+        },
+        "direct": {
+          "n": 1,
+          "total": 3
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 3
+        },
+        "any": {
+          "n": 1,
+          "total": 3
+        },
+        "precision": {
+          "n": 1,
+          "total": 5
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 10,
+          "total": 14
+        },
+        "startedOutside": {
+          "n": 4,
+          "total": 14
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 14
+        },
+        "routed": {
+          "n": 11,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "tele": {
+      "reference": {
+        "count": 3,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 1,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 0,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 2,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 1,
+          "total": 3
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 3,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 1,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 1,
+          "total": 3
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 0,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 2,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 1,
+          "total": 3
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 4,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "excl": {
+      "reference": {
+        "count": 3,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 1,
+          "total": 2
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 1,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 1,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 2,
+          "total": 3
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 2,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 3,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 1,
+          "total": 1
+        },
+        "direct": {
+          "n": 1,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 1,
+          "total": 2
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 1,
+          "total": 2
+        },
+        "startedOutside": {
+          "n": 1,
+          "total": 2
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 2
+        },
+        "routed": {
+          "n": 2,
+          "total": 3
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 2,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "advert": {
+      "reference": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 0,
+          "total": 4
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 13,
+          "total": 16
+        },
+        "startedOutside": {
+          "n": 3,
+          "total": 16
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 16
+        },
+        "routed": {
+          "n": 13,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 3,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 18,
+        "full": {
+          "n": 0,
+          "total": 1
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 1
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 1
+        },
+        "any": {
+          "n": 1,
+          "total": 1
+        },
+        "precision": {
+          "n": 0,
+          "total": 4
+        },
+        "clarify": {
+          "n": 0,
+          "total": 1
+        },
+        "premature": {
+          "n": 0,
+          "total": 1
+        },
+        "outside": {
+          "n": 13,
+          "total": 16
+        },
+        "startedOutside": {
+          "n": 3,
+          "total": 16
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 16
+        },
+        "routed": {
+          "n": 13,
+          "total": 18
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 3,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    },
+    "hiro": {
+      "reference": {
+        "count": 1,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 0
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "any": {
+          "n": 0,
+          "total": 0
+        },
+        "precision": {
+          "n": 0,
+          "total": 0
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 1,
+          "total": 1
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "routed": {
+          "n": 1,
+          "total": 1
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "candidate": {
+        "count": 1,
+        "full": {
+          "n": 0,
+          "total": 0
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "direct": {
+          "n": 0,
+          "total": 0
+        },
+        "includingInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "any": {
+          "n": 0,
+          "total": 0
+        },
+        "precision": {
+          "n": 0,
+          "total": 0
+        },
+        "clarify": {
+          "n": 0,
+          "total": 0
+        },
+        "premature": {
+          "n": 0,
+          "total": 0
+        },
+        "outside": {
+          "n": 1,
+          "total": 1
+        },
+        "startedOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "guideOutside": {
+          "n": 0,
+          "total": 1
+        },
+        "routed": {
+          "n": 1,
+          "total": 1
+        },
+        "filled": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "paired": {
+          "n": 0,
+          "total": 0
+        },
+        "oneOnly": {
+          "n": 0,
+          "total": 0
+        },
+        "changedRoutes": {
+          "n": 0,
+          "total": 0
+        },
+        "changedInputs": {
+          "n": 0,
+          "total": 0
+        },
+        "changedFields": 0
+      },
+      "improve": [],
+      "decline": []
+    }
+  }
+}

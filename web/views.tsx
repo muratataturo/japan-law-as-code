@@ -673,11 +673,11 @@ export function Results({ fragment }: { fragment: string }) {
       </div>
       <div className="report-resources">
         <ReadingLink />
-        <a className="unknown-gate" href="#results/unknown/ninth">
+        <a className="unknown-gate" href="#results/unknown/ninth-confirm">
           <ScanSearch size={27} />
           <span>
             <strong>初めて見る質問での評価</strong>
-            <small>公的FAQの210問と複合45組で、見落としや必要な聞き返しを根拠と一緒に確認できます。</small>
+            <small>別の発行元の212問と複合39組で、見落としや意図しない自動判定を確認できます。</small>
           </span>
           <ArrowRight size={17} />
         </a>

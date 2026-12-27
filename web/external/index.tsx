@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const NinthConfirm = lazy(() => import('./ninth-confirm.tsx'))
 const Ninth = lazy(() => import('./ninth-first.tsx'))
 const Eighth = lazy(() => import('./eighth-audit.tsx'))
 const EighthConfirm = lazy(() => import('./eighth-confirm.tsx'))
@@ -73,7 +74,7 @@ function Sessions({ links, active }: Pick<ReturnType<typeof assessment>, 'links'
 export default function ExternalResults({ fragment }: { fragment: string }) {
   const { key: active, name: key, id, child, title, description, links } = assessment(fragment)
   const eighth = active === 'eighth' || active === 'eighth-confirm'
-  const ninth = active === 'ninth'
+  const ninth = active === 'ninth' || active === 'ninth-confirm'
   const current = ninth || eighth || active === 'sixth' || active === 'seventh'
   const local = active === 'try',
     study = active === 'retrieval',
@@ -134,7 +135,9 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
       </div>
       {!local && !current && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'ninth' ? (
+        {active === 'ninth-confirm' ? (
+          <NinthConfirm group={id} initial={child} key={id ?? 'single'} />
+        ) : active === 'ninth' ? (
           <Ninth group={id} initial={child} key={id ?? 'single'} />
         ) : active === 'eighth-confirm' ? (
           <EighthConfirm group={id} initial={child} key={id ?? 'single'} />

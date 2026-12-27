@@ -12,7 +12,8 @@ import policy from '../checks/external/ninth-policy.json' with { type: 'json' }
 import { ninthObserver } from './ninth-version.ts'
 
 const args = process.argv.slice(2)
-const side = 'first'
+const side = args[0] === '--confirm' ? 'reserve' : 'first'
+if (side === 'reserve') args.shift()
 assert(
   !args.length ||
     (args.length === 2 && args[0] === '--details' && /^\.local\/[a-zA-Z0-9_-]+\.jsonl$/.test(args[1])),
