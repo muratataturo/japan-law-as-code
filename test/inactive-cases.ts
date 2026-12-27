@@ -4,6 +4,23 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['carlamp-stale', { hidden: ['lampVehicle'], status: 'calculated', values: { lampDuty: 0 } }],
+  [
+    'carlamp-cross',
+    {
+      hidden: ['lampAhead'],
+      status: 'calculated',
+      values: { lampDuty: 1, head: 1, side: 1, tail: 1, plate: 1 },
+    },
+  ],
+  ['parklamp-wrong', { hidden: ['parkPlace'], status: 'calculated', values: { parkLamp: 1, lit: 0 } }],
+  ['parklamp-after', { hidden: ['parkPlace'], status: 'calculated', values: { lit: 1 } }],
+  [
+    'lowbeam-stale',
+    { hidden: ['beamCd'], status: 'calculated', values: { dimSituation: 1, dimMethod: 'dip' } },
+  ],
+  ['lowbeam-optional', { hidden: ['darkRange'], status: 'review', values: {} }],
+  ['mudsplash-stale', { hidden: ['sprayWhen'], status: 'calculated', values: { sprayDuty: 0 } }],
   ['buslane-stale', { hidden: ['busFlow'], status: 'calculated', values: { busApplies: 1, busAvoid: 1 } }],
   ['buslane-stale-sign', { hidden: ['busKind'], status: 'calculated', values: { busApplies: 0 } }],
   ['arrowlane-stale', { hidden: ['arrowWhy'], status: 'calculated', values: { arrowApplies: 0 } }],

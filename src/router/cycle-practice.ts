@@ -112,7 +112,8 @@ export function practiceAnswers(text: string, add: (id: keyof typeof cyclePracti
     if (!cycling && car.test(q)) {
       const scene = issue(q)
       if (scene === 'turn') add('car-corner')
-      if (scene === 'lamp') add('car-lights')
+      if (scene === 'lamp' && !/高速|自動車専用|駐車|停車|対向車|ハイビーム|ロービーム|減光/.test(text))
+        add('car-lights')
     }
     if (
       /青信号|信号(?:機)?(?:の色)?(?:が|は)青/.test(q) &&

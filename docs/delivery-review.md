@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [佐賀県警・追突防止](https://www.police.pref.saga.jp/koutsu/jikoboshi/_6705.html) | 終端の配信日時コメント89バイトの有無、または日時19文字 | コメントなしは21,576バイトの確認版だけ。定型のコメントを補った指紋が以前の記録と一致すること。付いている場合は実在する日時、ファイル名、位置、空白まで検査 |
 | [自動車安全運転センター・交通事故証明書](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx) | 隠し項目 `__VIEWSTATE` の値の長さが63,848字と64,908字。他のバイトは同一 | 122,591バイトと123,651バイトの2版に限定。値を取り除いて判定する処理は使わず、2版とも全体のSHA-256を照合 |
+| [中野区・国保加入](https://www.city.tokyo-nakano.lg.jp/kurashi/hoken/tetsuduki/kanyu.html) | 「類似ページ」4件の有無とリンク先・表示文。30,836バイト版の285行目の直後に22行を挿入した2版を確認。案内本文は一致 | 元の版と31,691・31,814バイトの2版をそれぞれURL、全長、HTML全体のSHA-256で識別。欄の読み飛ばしはしない |
 | [西東京市・公的年金の特別徴収](https://www.city.nishitokyo.lg.jp/kurasi/zeikin/kozinsiminzei/nenkintokucyo.html) | 「よくある質問」のリンクと見出し3組だけが変化 | 38,006バイトと38,080バイトの2版の全体の指紋を照合。次の組合せは要確認 |
 | [広島市・通勤手当](https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html) | 末尾の外部スクリプトのURLの2変数が変更 | 新しく観測した `ns=5` は当該ページの46,573バイト全体が確認版に一致した場合に限定。既存の32件の照合で許す値の範囲は維持 |
 | 厚生労働省の[教育訓練](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00045.html)、[最低賃金](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43880.html)、[雇用保険Q&A](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000139508.html) | 既知のHTMLコメント11・11・9か所と空白文字参照4・0・72個の書式 | URLごとに決めた位置・個数・書式を検査し、保存時の書式に戻した全バイトの長さと指紋を照合 |

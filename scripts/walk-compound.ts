@@ -52,7 +52,12 @@ export async function walkCompound(page: Page, j: Journey) {
         rule.id === 'jobdaily' && key === 'basis'
           ? optionsFor(rule, key, proposals(rule, j.question)).find((x) => x.value === answer)!.label
           : formatValue(field, answer)
-      if (rule.id === 'garagearea' && key === 'district')
+      const signals = page.getByRole('group', { name: '横断歩道の信号と手信号', exact: true })
+      if (rule.id === 'crossyield' && key === 'state' && (await signals.count())) {
+        // The prompt states pedestrian intent. The remaining question is about signals.
+        const signal = answer === 'review' ? '信号または手信号がある' : 'どちらもない'
+        await signals.getByRole('button', { name: signal, exact: true }).click()
+      } else if (rule.id === 'garagearea' && key === 'district')
         await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(answer))
       else if (key === 'swapIssuer')
         await page.getByLabel('発給国・地域・州の一覧から選ぶ', { exact: true }).selectOption(String(answer))

@@ -94,7 +94,7 @@ test('装備・交差点・安全確認の質問に、無関係な年齢や走�
   for (const [id, examplesForGuide] of Object.entries(examples))
     for (const q of examplesForGuide) {
       assert.deepEqual(ids(q), [id], q)
-      assert.deepEqual(observe(q).selected, [], q)
+      assert.deepEqual(observe(q).selected, id === 'car-lights' ? ['carlamp'] : [], q)
       assert.equal(clarify(q), undefined, q)
     }
 })
@@ -158,7 +158,7 @@ test('右折と点灯は車種を推定せず、元の質問を維持して分�
       assert.equal(clarify(text), undefined)
     }
     assert.deepEqual(observe(bike).selected, [rule], q)
-    assert.deepEqual(observe(car).selected, [], q)
+    assert.deepEqual(observe(car).selected, guide === 'car-lights' ? ['carlamp'] : [], q)
     assert.deepEqual(ids(car), [guide], q)
   }
 })

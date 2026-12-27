@@ -556,7 +556,11 @@ export function clarify(text: string): Clarification | undefined {
           : '交差点で右折するときの通行位置や曲がり方が変わります。',
       options: [
         { label: '自転車', hint: '一般のペダル式自転車', question: '自転車で、' + text },
-        { label: '普通乗用車', hint: '一般道を走る普通乗用車', question: '普通乗用車で、' + text },
+        {
+          label: '普通乗用車',
+          hint: vehicle === 'lamp' ? 'ほかの車を引いていない普通乗用車' : '一般道を走る普通乗用車',
+          question: '普通乗用車で、' + text,
+        },
       ],
     }
   }

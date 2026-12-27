@@ -1,17 +1,17 @@
 {
-  "engineId": "2aa51434d244559d26ce6f9fb83568936984f5c5ae45fa9186239c149aa7521b",
-  "overall": 13443227,
+  "engineId": "11cdaf3ed1529c94a5cc9756da8798d698018569fd768e6fcd79efc66ee5c721",
+  "overall": 13595562,
   "counts": {
     "unmet": 3078540,
     "met": 3640881,
-    "review": 556897,
-    "missing": 45695,
-    "invalid": 422180,
-    "calculated": 5699034
+    "review": 566023,
+    "missing": 55307,
+    "invalid": 450827,
+    "calculated": 5803984
   },
-  "examples": 5278,
-  "exampleDigest": "15b06cbc22aaea3b5b1ff2561a854ffeba2a07b6b739315cfcc7505596447503",
-  "scenariosHash": "d375c1b47b4ba57c6926de36ed1aebca56dfe08232a33316f8bc4106a5c02c05",
+  "examples": 5360,
+  "exampleDigest": "7bf561507842d9a37023b1c9e1f3c648ae7f163cc2497fcad1ebbdfe6c9c1e57",
+  "scenariosHash": "7b36dcabf21832c34312ff6ac3ce3112652898acb6ea5392c3bb6cc194674ab2",
   "results": [
     {
       "rule": "wage",
@@ -5869,6 +5869,106 @@
         "traffic.75_8_2.2",
         "traffic.75_8_2.3",
         "traffic.75_8_2.4"
+      ]
+    },
+    {
+      "rule": "carlamp",
+      "source": "checks/lighting.ts",
+      "method": "昼の視界と夜のトンネル照明を0〜1,000mの全整数と上限で比較。道路区分・けん引の向き・原付、不要になった入力も照合。",
+      "rows": 10089,
+      "counts": {
+        "review": 507,
+        "invalid": 3545,
+        "missing": 514,
+        "calculated": 5523
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 2,
+        "missing": 6,
+        "calculated": 7
+      },
+      "sequenceHash": "11b04cc67a5be5d293d24e0acd5af2aa7355c35934c0451d9f615cf1d4d31e89",
+      "refs": [
+        "traffic.52.1",
+        "trafficOrder.18.1",
+        "trafficOrder.18.3",
+        "trafficOrder.19.1"
+      ]
+    },
+    {
+      "rule": "parklamp",
+      "source": "checks/lighting.ts",
+      "method": "幅員1〜1,000cmの全整数と上限、昼の視界と夜、点灯中の灯火・照明・停止表示器材。高速で一般道の例外を入力した場合を別に検査。",
+      "rows": 70086,
+      "counts": {
+        "calculated": 27374,
+        "review": 8609,
+        "missing": 9068,
+        "invalid": 25035
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 3,
+        "invalid": 6
+      },
+      "sequenceHash": "2e4f890c5f9f3f3a0450570261dac94aca20f2be3ed257f7b6f0ba145c6cfa9a",
+      "refs": [
+        "traffic.52.1",
+        "traffic.75_11.1",
+        "trafficOrder.18.2",
+        "trafficOrder.19.1",
+        "trafficOrder.27_6.1"
+      ]
+    },
+    {
+      "rule": "lowbeam",
+      "source": "checks/lighting.ts",
+      "method": "行き違い・直後と妨げ、装備ごとの光度1〜12,000cdと上限。トロリーバスは光度を使わない。暗い場所の2種類の視界条件も照合。",
+      "rows": 72132,
+      "counts": {
+        "calculated": 72048,
+        "review": 5,
+        "missing": 25,
+        "invalid": 54
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 4,
+        "invalid": 17
+      },
+      "sequenceHash": "edfc5c5abe910c287d7b4d380b376dee0e619d960ee54aeef5c8c90ef178eb42",
+      "refs": [
+        "traffic.52.1",
+        "traffic.52.2",
+        "traffic.70.1",
+        "trafficOrder.19.1",
+        "trafficOrder.20.1"
+      ]
+    },
+    {
+      "rule": "mudsplash",
+      "source": "checks/lighting.ts",
+      "method": "路面4通りと対策・事後の相談。対策の例を違反の認定に変えず、不要な組み合わせは拒否。",
+      "rows": 28,
+      "counts": {
+        "missing": 5,
+        "calculated": 5,
+        "review": 5,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 2,
+        "review": 3,
+        "invalid": 8
+      },
+      "sequenceHash": "b3ac8364f808c74f027ff1582370b8ecfaebf3a4d5a948565cdf733aa9de6d32",
+      "refs": [
+        "traffic.70.1",
+        "traffic.71.1"
       ]
     },
     {
