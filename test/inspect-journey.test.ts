@@ -58,3 +58,11 @@ test('内容・質問順・ハッシュ・版が異なるときは一致と表�
   await assert.rejects(inspectJourney(ref, 'old', consultId))
   await assert.rejects(inspectJourney(ref, engineId, 'new'))
 })
+test('質問文の候補を後の回答で取り下げた理由と、判定に使った値を分ける', async () => {
+  const row = capture.rows.find((x) => x.id === 'space-cut-jam')!
+  const r = await inspectJourney(row, engineId, consultId)
+  const s = r.segment.find((t) => t.id === 'passcut')!.steps.find((s) => s.key === 'queueMove')!
+  assert.match(s.value, /割/)
+  assert.match(s.via ?? '', /最終判定では不使用/)
+  assert.equal(Object.hasOwn(r.record.inputs.find((i) => i.id === 'passcut')!.facts, 'queueMove'), false)
+})

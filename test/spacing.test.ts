@@ -284,3 +284,17 @@ test('危険性の高い文字列は先に案内し、過去の相談やネッ�
   ])
     assert.equal(emergency(q), undefined, q)
 })
+test('右方の交差道路と後続車を分け、間隔の説明だけで別の質問を作らない', () => {
+  assert.deepEqual(selected('交差点で右から来る車に道を譲る必要は？同乗する子のチャイルドシートも必要？'), [
+    'junction',
+    'childseat',
+  ])
+  assert.deepEqual(selected('この図の無信号の横断歩道で追い越しできますか？\n補足　車間距離は20m'), [
+    'crosspass',
+  ])
+  assert.deepEqual(selected('横断歩道の手前で追い越せますか？車間距離は20mでいい？'), [
+    'crosspass',
+    'followgap',
+  ])
+  assert.deepEqual(selected('後続車に道を譲るときに左に寄る条件は？'), ['yieldpass'])
+})

@@ -45,6 +45,13 @@ export async function inspectJourney(row: Snapshot, engine: string, consult: str
         : key in start.facts
           ? '質問から'
           : undefined
+      // A proposed value can disappear after a conditional follow-up.
+      // Keep the proposal visible, but do not attribute it to the final decision.
+      if (Object.hasOwn(start.facts, key) && !Object.hasOwn(e.facts, key)) {
+        const value = formatValue(field, start.facts[key])
+        delete base[key]
+        return { key, label, value, via: '質問からの候補・最終判定では不使用' }
+      }
       const value = formatValue(field, e.facts[key])
       base[key] = e.facts[key]
       return { key, label, value, via }

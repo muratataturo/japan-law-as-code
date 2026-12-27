@@ -51,7 +51,7 @@ const bus =
   /(?<!貸切|観光|通学|通園|高速|スクール)バスの?発(?:進|車)(?=を妨|に譲|の保護|を優先)|路線バス|乗合(?:バス|自動車)|バス停|停留所.{0,14}バス/
 const rail = /路面電車|市電|都電|電停/
 const caught =
-  /後続車が(?:来|き|近づ)|(?:車|トラック|クルマ)が追い?[つ付]い(?:た|てき)|追い?[付つ]かれ|追い?[越こ]され|追い?[抜ぬ]かれ|後(?:続|ろ|方)(?:の|から|に)(?:他の)?(?:速い|早い)?(?:普通車|乗用車|車|クルマ|トラック|自動車)(?:が|に|から)|後ろから.{0,14}追い?[付つ]|車に(?:道|進路)を譲/
+  /後続車が(?:来|き|近づ)|(?:車|トラック|クルマ)が追い?[つ付]い(?:た|てき)|追い?[付つ]かれ|追い?[越こ]され|追い?[抜ぬ]かれ|後(?:続|ろ|方)(?:の|から|に)(?:他の)?(?:速い|早い)?(?:普通車|乗用車|車|クルマ|トラック|自動車)(?:が|に|から)|後ろから.{0,14}追い?[付つ]|後続車に(?:道|進路)を譲/
 const left = /譲|ゆず|左に|左(?:側端|端|側)に|寄せ|寄ら|寄り|寄る|進路をあけ|どく|道をあけ|避ける|余地/
 const gain =
   /加速|増速|スピードを?(?:上|あ)げ|速度を?(?:増|上|あ)げ?|速く(?:して|走)|アクセル|スピードアップ|速め|追い?越され(?:る時|ている間)(?:に|は|の)?速度/
@@ -68,6 +68,20 @@ function clean(text: string) {
 export function spacingScope(q: string) {
   return !international.test(q) && !different.test(q) && !notDriving.test(q) && !tailDanger(q)
 }
+// A distance supplied as a fact about another manoeuvre (notably in
+// a caption for a missing photo) is not a new request under arts 26–27.
+function gapAsMeasurement(q: string) {
+  if (!/横断歩道|交差点|追い?越し|踏切|一時停止|自転車横断帯|左折|右折|車線変更/.test(q)) return false
+  if (
+    /(?:車間(?:距離|時間)?|前車との距離)(?:の|を|も|は|が|って|について)?(?:ど|何|知|確認|義務|目安|保持|必要|教|不保持|ルール|足り|詰め)|車間.{0,14}(?:十分|いい|よい|適切|大丈夫|足りる|保つ|空ける|あける|必要|安全|違反|短い|長い|ですか|[?？])/.test(
+      q,
+    )
+  )
+    return false
+  return /(?:^|補足|[。、「?])(?:前車との|前の車との)?車間(?:距離)?(?:は|が|を|=|:)?(?:およそ|約)?[0-9０-９一二三四五六七八九十百.]+(?:cm|m|メートル|センチ)(?:です|だ|ある|あります|でした|程度|くらい)?(?:[。、「!]|$)/i.test(
+    q,
+  )
+}
 export function spacingRequests(text: string) {
   const q = clean(text)
   const map = new Map<string, string>()
@@ -78,6 +92,7 @@ export function spacingRequests(text: string) {
   }
   if (
     gapWords.test(q) &&
+    !gapAsMeasurement(q) &&
     !/車間距離の?表示板の(?:設置|数|場所|位置)|車間距離を測る(?:機械|機器|アプリ)|検知器|駐車枠|駐車場|駐車時|停車中の車間|電車間|時間帯の間隔|バスの運行間隔|車間距離計|測定機|撮影距離|鉄道|列車|新幹線|電車の間隔|車間距離を撮影|スペースの間隔|車間距離の?ステッカー|車間トラブルの?相談先/.test(
       q,
     )
@@ -218,6 +233,11 @@ export function spacingContext(text: string, requested: Map<string, string>) {
     )
       ignored.add('lanechange')
   }
+  if (
+    has('yieldpass', 'passgain') &&
+    !/指定通行区分|合図|ウ[ィイ]ンカ|右折|左折|車線変更|進路変更|レーンチェンジ/.test(q)
+  )
+    ignored.add('laneassist')
   if (has('yieldpass', 'passgain') && !/車線変更|進路変更|合図|何秒/.test(q)) {
     ignored.add('lanechange')
     ignored.add('siglane')
